@@ -1,6 +1,53 @@
 {
-  "updatedAt": "2026-11-28T17:35:29.519Z",
+  "updatedAt": "2026-11-29T17:54:50.974Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-1007-978-3-032-45954-1-50",
+      "title": "How GenAI Reshapes Software Testing: Changes in Process and Roles",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Yue Zhao",
+        "Binish Tanveer",
+        "Jelena Zdravkovic"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-11-28",
+      "source": "Crossref",
+      "venue": "Lecture Notes in Computer Science",
+      "doi": "https://doi.org/10.1007/978-3-032-45954-1_50",
+      "url": "https://doi.org/10.1007/978-3-032-45954-1_50",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-11-29T17:54:50.974Z"
+    },
+    {
+      "id": "doi-doi-org-10-5281-zenodo-24628271",
+      "title": "Replication Package for \"DeFlip: Towards Actionable and Feasible Guidance for Software Defect Prediction\"",
+      "abstract": "Replication package of DeFlip: Towards Actionable and Feasible Guidance for Software Defect Prediction (Empirical Software Engineering, manuscript EMSE-D-25-00958). The package contains the data sets, the trained models, the saved outputs of the six compared techniques (LIME, LIME-HPO, TimeLIME, SQAPlanner, PyExplainer, CfExplainer), the code of the evaluation procedure and of DeFlip, one result row per evaluated plan and per warning, and the scripts that rebuild every table and figure of the paper. The README maps each part of the paper to the code that implements it, lists all parameters, and gives example commands for re-running DeFlip and the evaluation on individual warnings. Code: MIT License. Data and results: CC BY 4.0.",
+      "authors": [
+        "Gichan Lee",
+        "Joonwoo Lee",
+        "Scott Uk-Jin Lee"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-11-28",
+      "source": "OpenAlex",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.24628271",
+      "url": "https://doi.org/10.5281/zenodo.24628271",
+      "topics": [
+        "Computer science",
+        "Replication (statistics)",
+        "Software",
+        "Code (set theory)",
+        "Table (database)",
+        "Scripting language"
+      ],
+      "query": "software defect prediction",
+      "discoveredAt": "2026-11-29T17:54:50.974Z"
+    },
     {
       "id": "doi-doi-org-10-38124-ijisrt-26nov573",
       "title": "A Review of Cross-Project and Just-in-Time Software Defect Prediction with Lessons from Real-World Failures",
