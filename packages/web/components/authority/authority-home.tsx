@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, Bug, CalendarClock, Clock3, Github, Microscope, Wrench } from "lucide-react";
-import { author, authorNames } from "@/content/site";
+import { ArrowRight, ArrowUpRight, BookOpen, Bug, CalendarClock, Clock3, FolderGit2, Github, Linkedin, Microscope, Wrench } from "lucide-react";
+import { author, authorNames, qaLab } from "@/content/site";
 import { challenge, formatRelease, isSolutionReleased } from "@/lib/authority/challenge";
 import { featuredLabs, latestPost, projects } from "@/lib/authority/content";
 import { formatDate } from "@/lib/blog-posts";
@@ -9,6 +9,7 @@ import { LABS_ENABLED } from "@/lib/product/features";
 import { allPosts } from "@/lib/blog/all-posts";
 import { getLibraryStats } from "@/lib/reference-library";
 import { toolGuides } from "@/lib/tool-guides";
+import { LinkedInCta } from "@/components/authority/linkedin-cta";
 
 // Home do site de autoridade: quem construiu, o que construiu e onde acompanhar.
 // Todo o conteúdo vem de content/ (site.ts, featured-labs.json, challenge.json,
@@ -30,6 +31,7 @@ const pillars = () => [
   { href: "/blog", icon: BookOpen, title: "Artigos", count: allPosts.length, unit: allPosts.length === 1 ? "artigo" : "artigos", text: "Textos práticos sobre testes, investigação de bugs e as decisões que fazem um produto ser confiável." },
   { href: "/ferramentas", icon: Wrench, title: "Guias de ferramentas", count: toolGuides.length, unit: "guias", text: "Documentação oficial, cursos gratuitos e vídeos selecionados para estudar as ferramentas que o mercado de QA usa." },
   { href: "/biblioteca", icon: Microscope, title: "Biblioteca de QA", count: getLibraryStats().total, unit: "referências", text: "Livros, artigos fundamentais, normas e pesquisa recente sobre qualidade de software, com trilhas de leitura e citações prontas." },
+  { href: "/explorar?tipo=projeto#resultados", icon: FolderGit2, title: "Projetos", count: projects.length, unit: projects.length === 1 ? "projeto" : "projetos", text: "Veja o que foi construído, as tecnologias usadas e as perguntas que ajudam a avaliar a qualidade de cada projeto." },
 ];
 
 export function AuthorityHome() {
@@ -50,9 +52,10 @@ export function AuthorityHome() {
               <Link href="/labs" data-event="start_lab" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-brand-accent px-6 text-base font-bold text-[#14110b] transition-colors hover:bg-brand-accent/90">Começar um lab <ArrowRight className="size-4" aria-hidden="true" /></Link>
               <Link href="/desafio" className="inline-flex min-h-12 items-center gap-2 rounded-md border border-brand-accent/50 px-6 text-base font-bold text-brand-accent transition-colors hover:bg-brand-accent/10"><Bug className="size-4" aria-hidden="true" />Desafio da semana</Link>
             </> : <>
-              <Link href="/blog" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-brand-accent px-6 text-base font-bold text-[#14110b] transition-colors hover:bg-brand-accent/90">Ler o blog <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <Link href="/explorar" className="inline-flex min-h-12 items-center gap-2 rounded-md bg-brand-accent px-6 text-base font-bold text-[#14110b] transition-colors hover:bg-brand-accent/90">Explorar o acervo <ArrowRight className="size-4" aria-hidden="true" /></Link>
               <Link href="/ferramentas" className="inline-flex min-h-12 items-center gap-2 rounded-md border border-brand-accent/50 px-6 text-base font-bold text-brand-accent transition-colors hover:bg-brand-accent/10">Ver os guias</Link>
             </>}
+            <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm font-semibold text-foreground hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><Linkedin className="size-4" aria-hidden="true" />Siga o QA Lab no LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only">(abre em nova aba)</span></a>
           </div>
         </div>
         <Link href={author.aboutHref} data-testid="author-byline" className="group flex items-center gap-5 rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand-accent/60 lg:flex-col lg:items-start">
@@ -68,8 +71,8 @@ export function AuthorityHome() {
     <div className="mx-auto grid max-w-6xl gap-16 px-5 py-14 sm:px-8 sm:py-20">
       {!LABS_ENABLED && <section aria-labelledby="pillars-title">
         <SectionHead id="pillars-title" kicker="Objetivo" title="O que você encontra aqui" />
-        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">Qualidade de software é mais que executar testes: é fazer boas perguntas, escolher o que vale verificar e comunicar riscos. O conteúdo daqui está organizado em três frentes.</p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">{pillars().map((item) => <li key={item.href}>
+        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">Qualidade de software é mais que executar testes: é fazer boas perguntas, escolher o que vale verificar e comunicar riscos. Explore artigos, referências, ferramentas e projetos em um só acervo.</p>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{pillars().map((item) => <li key={item.href}>
           <Link href={item.href} className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-brand-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             <span className="flex items-center justify-between"><item.icon className="size-6 text-brand-accent" aria-hidden="true" /><ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-brand-accent" aria-hidden="true" /></span>
             <span className="font-display mt-5 text-4xl leading-none text-brand-accent">{item.count}<span className="ml-2 font-sans text-sm font-medium normal-case text-muted-foreground">{item.unit}</span></span>
@@ -129,6 +132,7 @@ export function AuthorityHome() {
           </div>
         </li>)}</ul>
       </section>}
+      <LinkedInCta />
     </div>
   </main>;
 }

@@ -23,6 +23,7 @@ const NAV: NavLink[] = [
     { href: "/labs", label: "Labs", match: under("/labs") },
     { href: "/desafio", label: "Desafio da semana", match: under("/desafio") },
   ] : []),
+  { href: "/explorar", label: "Explorar", match: under("/explorar") },
   { href: "/blog", label: "Blog", match: under("/blog") },
   { href: "/ferramentas", label: "Ferramentas", match: under("/ferramentas") },
   { href: "/biblioteca", label: "Biblioteca", match: under("/biblioteca") },

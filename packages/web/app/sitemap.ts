@@ -3,6 +3,7 @@ import { allPosts as posts } from "@/lib/blog/all-posts";
 import { qaTools } from "@/lib/qa-tools";
 import { toolGuides } from "@/lib/tool-guides";
 import { readingPaths, references } from "@/lib/reference-library";
+import { studyPaths } from "@/lib/study-paths";
 import { isLabPath, isMentorshipPath, LABS_ENABLED, MENTORSHIP_ENABLED } from "@/lib/product/features";
 
 // Cursos que os guias de ferramenta recomendam; sem repetir a mesma trilha.
@@ -22,6 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/desafio`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/explorar`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/explorar/comparar`, changeFrequency: "monthly", priority: 0.6 },
+    ...studyPaths.map((path) => ({ url: `${baseUrl}/explorar/percursos/${path.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${baseUrl}/conteudo`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/labs`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/trilhas`, changeFrequency: "monthly", priority: 0.7 },

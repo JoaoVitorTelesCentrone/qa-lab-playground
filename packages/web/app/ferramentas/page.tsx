@@ -41,6 +41,7 @@ export default function ToolsPage() {
     <header className="max-w-2xl">
       <h1 className="text-4xl font-extrabold tracking-[-.04em] sm:text-5xl">Ferramentas de QA</h1>
       <p className="mt-4 text-base leading-7 text-muted-foreground">Escolha o que precisa para planejar, testar ou investigar.</p>
+      <Link href="/explorar/comparar" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-accent hover:underline">Comparar ferramentas do acervo</Link>
     </header>
 
     {LABS_ENABLED && <section aria-labelledby="tools-main-title" className="mt-10">

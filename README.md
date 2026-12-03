@@ -23,6 +23,12 @@ Acesse `http://localhost:3000` (ou a porta exibida pelo script de desenvolviment
 
 ## Rotas principais
 
+- `/explorar` — busca unificada de artigos, referências, guias de ferramentas e projetos; filtra por tipo e propõe perguntas de análise.
+- `/explorar/analisar?item=...` — caderno de análise por material, salvo no navegador e exportável em Markdown.
+- `/explorar/percursos/:slug` — percursos por tema com leituras, atividades e progresso salvo no navegador.
+- `/explorar/comparar` — quadro para comparar até três guias de ferramentas por uso, foco, documentação e prática disponível.
+- `/explorar/caderno` — índice das análises salvas e do avanço nos percursos neste navegador.
+- `/explorar/projetos/analisar` — fichas de avaliação de projetos com riscos, estratégia de teste e evidências; salvas no navegador e exportáveis em Markdown.
 - `/` — página inicial e jornada do aluno.
 - `/labs` — catálogo de Labs liberados.
 - `/labs/:number` — briefing, ambiente de prática e entrega de evidência; Labs agendados vão para a lista de interesse.
