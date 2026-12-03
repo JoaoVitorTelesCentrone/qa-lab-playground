@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { FlaskConical, FolderOpen, LogOut, Menu, UserRound } from "lucide-react";
+import { FlaskConical, FolderOpen, LogOut, Menu, Search, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -23,11 +23,11 @@ const NAV: NavLink[] = [
     { href: "/labs", label: "Labs", match: under("/labs") },
     { href: "/desafio", label: "Desafio da semana", match: under("/desafio") },
   ] : []),
-  { href: "/explorar", label: "Explorar", match: under("/explorar") },
-  { href: "/blog", label: "Blog", match: under("/blog") },
-  { href: "/ferramentas", label: "Ferramentas", match: under("/ferramentas") },
-  { href: "/biblioteca", label: "Biblioteca", match: under("/biblioteca") },
-  { href: "/sobre", label: "Sobre", match: under("/sobre") },
+  { href: "/blog", label: "Blog", hint: "Artigos sobre testes e investigação", match: under("/blog") },
+  { href: "/ferramentas", label: "Ferramentas", hint: "Guias de estudo das ferramentas de QA", match: under("/ferramentas") },
+  { href: "/biblioteca", label: "Biblioteca", hint: "Livros, normas e pesquisa, com citações", match: under("/biblioteca") },
+  { href: "/explorar", label: "Explorar", hint: "Busque em todo o acervo e siga percursos", match: under("/explorar") },
+  { href: "/sobre", label: "Sobre", hint: "Quem faz o QA Lab", match: under("/sobre") },
 ];
 const MENTORSHIP: NavLink = { href: "/mentoria", label: "Mentoria", match: under("/mentoria") };
 const items = () => MENTORSHIP_ENABLED ? [...NAV, MENTORSHIP] : NAV;
@@ -42,10 +42,23 @@ const topItem = (active: boolean) => cn(
 function MobileLink({ item, pathname, onNavigate }: { item: NavLink; pathname: string; onNavigate: () => void }) {
   const current = item.match(pathname);
   return <Link href={item.href} onClick={onNavigate} aria-current={current ? "page" : undefined}
-    className={cn("flex min-h-11 items-center justify-between rounded-sm px-3 text-base font-medium transition-colors hover:bg-accent", current ? "bg-accent text-primary" : "text-foreground")}>
-    {item.label}
-    {current && <span className="text-xs font-normal text-muted-foreground">Você está aqui</span>}
+    className={cn("flex min-h-14 flex-col justify-center rounded-sm px-3 py-2 transition-colors hover:bg-accent", current ? "bg-accent" : "")}>
+    <span className={cn("flex items-center justify-between text-base font-semibold", current ? "text-primary" : "text-foreground")}>
+      {item.label}
+      {current && <span className="text-xs font-normal text-muted-foreground">Você está aqui</span>}
+    </span>
+    {item.hint && <span className="mt-0.5 text-sm text-muted-foreground">{item.hint}</span>}
   </Link>;
+}
+
+/** Busca no acervo inteiro: leva para /explorar?q=. Funciona sem JavaScript. */
+function SiteSearch({ id, className, onSubmit }: { id: string; className?: string; onSubmit?: () => void }) {
+  return <form action="/explorar" method="get" role="search" aria-label="Busca do site" onSubmit={onSubmit} className={cn("relative", className)}>
+    <label htmlFor={id} className="sr-only">Buscar no site</label>
+    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+    <input id={id} name="q" type="search" placeholder="Buscar artigos, guias, referências" maxLength={120} autoComplete="off"
+      className="h-10 w-full rounded-md border border-border bg-card pl-9 pr-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground hover:border-muted-foreground/60 focus-visible:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
+  </form>;
 }
 
 export function SiteHeader() {
@@ -56,7 +69,7 @@ export function SiteHeader() {
 
   return (
     <header className="qa-site-header sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex h-11 shrink-0 items-center gap-2.5" aria-label="QA Lab, início">
             <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
@@ -68,7 +81,11 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          {!pathname.startsWith("/explorar") && <>
+            <SiteSearch id="site-search" className="hidden w-72 xl:block" />
+            <Link href="/explorar" aria-label="Buscar no site" className="hidden size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:flex xl:hidden"><Search className="size-5" aria-hidden="true" /></Link>
+          </>}
           {ACCOUNTS_ENABLED && <div className="hidden sm:block"><AccountNav account={account} /></div>}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -84,6 +101,7 @@ export function SiteHeader() {
               <nav aria-label="Navegação principal" className="grid gap-1">
                 {items().map((item) => <MobileLink key={item.href} item={item} pathname={pathname} onNavigate={close} />)}
               </nav>
+              <SiteSearch id="site-search-mobile" onSubmit={close} />
 
               {ACCOUNTS_ENABLED && <div className="mt-auto grid gap-2 border-t border-border pt-5">
                 {account.authenticated ? <>

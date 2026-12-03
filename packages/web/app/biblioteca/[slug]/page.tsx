@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { AlertTriangle, ArrowLeft, ArrowUpRight, Lightbulb, Route, Wrench } from "lucide-react";
 import { Byline } from "@/components/authority/byline";
 import { CitationBox } from "@/components/biblioteca/citation-box";
-import { AccessTag, KindBadge, LevelTag, ReferenceCard, Tag, focusRing, kickerClass } from "@/components/biblioteca/library-ui";
+import { AccessTag, KindBadge, LevelTag, ReferenceCard, Tag, focusRing } from "@/components/biblioteca/library-ui";
 import { SITE_URL } from "@/content/site";
 import {
   authorLine,
@@ -172,8 +172,7 @@ export default async function ReferencePage({ params }: PageProps) {
     </div>
 
     {related.length > 0 && <section aria-labelledby="leia-tambem" className="mt-16 border-t border-border pt-10">
-      <p className={kickerClass}>Continue</p>
-      <h2 id="leia-tambem" className="font-display mt-2 text-2xl uppercase">Leia também</h2>
+      <h2 id="leia-tambem" className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Leia também</h2>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((entry) => <li key={entry.id}><ReferenceCard entry={entry} /></li>)}
       </ul>

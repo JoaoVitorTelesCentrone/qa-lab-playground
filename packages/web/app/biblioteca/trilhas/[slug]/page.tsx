@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Byline } from "@/components/authority/byline";
-import { AccessTag, KindBadge, focusRing, kickerClass } from "@/components/biblioteca/library-ui";
+import { AccessTag, KindBadge, focusRing } from "@/components/biblioteca/library-ui";
 import { authorLine, findReadingPath, levelLabel, pathReferences, readingPaths } from "@/lib/reference-library";
 import { cn } from "@/lib/utils";
 
@@ -38,11 +38,10 @@ export default async function ReadingPathPage({ params }: PageProps) {
     </Link>
 
     <header className="mt-6 border-b border-border pb-8">
-      <p className={kickerClass}>Trilha de leitura · {levelLabel(path.level)}</p>
-      <h1 className="qa-page-title mt-3 text-4xl leading-tight sm:text-5xl">{path.title}</h1>
+      <h1 className="qa-page-title text-4xl leading-tight sm:text-5xl">{path.title}</h1>
       <p className="mt-4 text-lg leading-8">{path.audience}</p>
       <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">{path.description}</p>
-      <p className="mt-4 font-mono text-xs text-muted-foreground">{steps.length} leituras, nesta ordem</p>
+      <p className="mt-4 text-sm text-muted-foreground">Trilha de leitura · {levelLabel(path.level)} · {steps.length} leituras, nesta ordem</p>
       <Byline label="Trilha montada por" className="mt-5" />
     </header>
 

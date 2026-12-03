@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, Search, X } from "lucide-react";
 import { Byline } from "@/components/authority/byline";
-import { EntryRow, KindBadge, ReferenceCard, focusRing, kickerClass, kindStyle } from "@/components/biblioteca/library-ui";
+import { EntryRow, KindBadge, focusRing, kindStyle } from "@/components/biblioteca/library-ui";
+import { PageHero, SectionHeading, container } from "@/components/site/page-kit";
 import { researchSources } from "@/lib/research-library";
 import {
   filterLibrary,
@@ -122,17 +123,12 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
     ? "Nenhuma referência encontrada"
     : hasFilters ? `${count} ${filtered.length === 1 ? "encontrada" : "encontradas"}` : `${count} no acervo`;
 
-  return <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+  return <main className={cn(container, "pb-16 sm:pb-24")}>
     {/* ── Abertura ── */}
-    <header className="border-b border-border pb-10">
-      <p className={kickerClass}>Biblioteca de QA</p>
-      <h1 className="qa-page-title mt-3 max-w-4xl text-4xl leading-tight text-foreground sm:text-6xl">
-        O que ler para testar melhor, do clássico ao que saiu este mês.
-      </h1>
-      <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground">
-        Livros, artigos fundamentais, normas, guias abertos e pesquisa recente sobre qualidade de software.
-        Cada referência curada tem resumo, ideias principais, como aplicar no trabalho e citação pronta em ABNT, APA e BibTeX.
-      </p>
+    <PageHero
+      title="O que ler para testar melhor"
+      lead="Livros, artigos fundamentais, normas, guias abertos e pesquisa recente sobre qualidade de software, do clássico ao que saiu este mês. Cada referência curada tem resumo, ideias principais, como aplicar no trabalho e citação pronta em ABNT, APA e BibTeX."
+    >
       <Byline label="Curadoria de" className="mt-6" />
 
       <form action="/biblioteca#acervo" method="get" role="search" aria-label="Buscar na biblioteca" className="mt-7 flex max-w-2xl gap-2">
@@ -141,40 +137,38 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input id="library-hero-q" name="q" type="search" placeholder="Ex.: testes instáveis, cobertura, acessibilidade" autoComplete="off" className={cn(fieldClass, "min-h-12 pl-9")} />
         </span>
-        <button type="submit" className={cn("inline-flex min-h-12 items-center justify-center bg-brand-accent px-5 text-sm font-bold text-background transition-colors hover:bg-brand-accent/90", focusRing)}>Buscar</button>
+        <button type="submit" className={cn("inline-flex min-h-12 items-center justify-center rounded-md bg-brand-accent px-5 text-sm font-bold text-background transition-colors hover:bg-brand-accent/90", focusRing)}>Buscar</button>
       </form>
 
       <nav aria-label="Estantes" className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {libraryKinds.map((kind) => {
           const style = kindStyle[kind.id];
-          return <Link key={kind.id} href={libraryHref({ tipo: kind.id })} className={cn("group border border-border bg-card p-4 transition-colors hover:border-brand-accent/60", focusRing)}>
-            <span className={cn("flex items-center gap-2 text-3xl font-bold", style.text)}><style.icon className="size-5" aria-hidden="true" />{stats.byKind[kind.id]}</span>
+          return <Link key={kind.id} href={libraryHref({ tipo: kind.id })} className={cn("group rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
+            <span className={cn("flex items-center gap-2 font-display text-4xl leading-none tabular-nums", style.text)}><style.icon className="size-5" aria-hidden="true" />{stats.byKind[kind.id]}</span>
             <span className="mt-1 block text-sm font-semibold">{kind.plural}</span>
             <span className="mt-1 hidden text-xs leading-5 text-muted-foreground sm:block">{kind.description}</span>
           </Link>;
         })}
       </nav>
-    </header>
+    </PageHero>
 
     {/* ── Trilhas ── */}
-    <section aria-labelledby="trilhas-title" className="mt-12">
-      <p className={kickerClass}>Por onde começar</p>
-      <h2 id="trilhas-title" className="font-display mt-2 text-2xl uppercase sm:text-3xl">Trilhas de leitura</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Sequências curtas, em ordem, com o motivo de cada leitura estar naquele lugar.</p>
-      <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <section aria-labelledby="trilhas-title" className="mt-14">
+      <SectionHeading id="trilhas-title" title="Trilhas de leitura" description="Por onde começar: sequências curtas, em ordem, com o motivo de cada leitura estar naquele lugar." />
+      <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 lg:grid-cols-3">
         {readingPaths.map((path) => {
           const steps = pathReferences(path);
           return <li key={path.slug}>
-            <Link href={`/biblioteca/trilhas/${path.slug}`} className={cn("group flex h-full flex-col border border-border bg-card p-5 transition-colors hover:border-brand-accent/60", focusRing)}>
+            <Link href={`/biblioteca/trilhas/${path.slug}`} className={cn("group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
               <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span className="border border-border px-1.5 py-0.5 font-medium">{levelLabel(path.level)}</span>
-                <span className="font-mono">{steps.length} leituras</span>
+                <span className="font-semibold text-brand-accent">{levelLabel(path.level)}</span>
+                <span>{steps.length} leituras</span>
               </span>
               <span className="mt-3 text-lg font-semibold leading-snug group-hover:text-brand-accent">{path.title}</span>
               <span className="mt-1 text-sm leading-6 text-muted-foreground">{path.audience}</span>
               <ol className="mt-4 space-y-1 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
-                {steps.slice(0, 3).map((step, index) => <li key={step.ref} className="truncate"><span className="font-mono">{index + 1}.</span> {step.reference.title}</li>)}
-                {steps.length > 3 && <li className="font-mono">+ {steps.length - 3}</li>}
+                {steps.slice(0, 3).map((step, index) => <li key={step.ref} className="truncate"><span className="tabular-nums">{index + 1}.</span> {step.reference.title}</li>)}
+                {steps.length > 3 && <li>e mais {steps.length - 3}</li>}
               </ol>
               <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand-accent">Ver trilha <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
             </Link>
@@ -184,23 +178,25 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
     </section>
 
     {/* ── Essenciais ── */}
-    <section aria-labelledby="essenciais-title" className="mt-14 border border-brand-accent/40 bg-card p-5 sm:p-6">
-      <p className={kickerClass}>Em destaque</p>
-      <h2 id="essenciais-title" className="font-display mt-2 text-2xl uppercase sm:text-3xl">Os essenciais</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Se der para ler só {essentialEntries.length} coisas sobre qualidade de software, comece por estas.</p>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {essentialEntries.map((entry, index) => <li key={entry.id} className={index >= 6 ? "hidden sm:block" : undefined}><ReferenceCard entry={entry} /></li>)}
-      </ul>
-      {essentialEntries.length > 6 && <Link href="/biblioteca#acervo" className={cn("mt-4 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-accent sm:hidden", focusRing)}>Ver os outros {essentialEntries.length - 6} no acervo <ArrowRight className="size-4" aria-hidden="true" /></Link>}
+    <section aria-labelledby="essenciais-title" className="mt-20">
+      <SectionHeading id="essenciais-title" title="Os essenciais" description={`Se der para ler só ${essentialEntries.length} coisas sobre qualidade de software, comece por estas.`} />
+      <ol className="mt-6 grid border-t border-border md:grid-cols-2 md:gap-x-10">
+        {essentialEntries.map((entry, index) => <li key={entry.id} className="border-b border-border">
+          <Link href={entry.href} className={cn("group grid min-h-16 grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 py-4", focusRing)}>
+            <span className="font-display pt-0.5 text-xl leading-none text-muted-foreground tabular-nums group-hover:text-brand-accent">{index + 1}</span>
+            <span className="min-w-0">
+              <span className="block font-semibold leading-snug transition-colors group-hover:text-brand-accent">{entry.title}</span>
+              <span className="mt-1 block truncate text-sm text-muted-foreground">{[entry.authors, entry.year].filter(Boolean).join(" · ")}</span>
+            </span>
+            <KindBadge kind={entry.kind} className="mt-0.5" />
+          </Link>
+        </li>)}
+      </ol>
     </section>
 
     {/* ── Acervo ── */}
-    <section id="acervo" aria-labelledby="acervo-title" className="mt-14 scroll-mt-24">
-      <p className={kickerClass}>Acervo</p>
-      <h2 id="acervo-title" className="font-display mt-2 text-2xl uppercase sm:text-3xl">Explore as {stats.total} referências</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-        Busque por título, autoria, tema ou DOI, em português ou inglês. Combine com tipo, tema e nível.
-      </p>
+    <section id="acervo" aria-labelledby="acervo-title" className="mt-20 scroll-mt-24">
+      <SectionHeading id="acervo-title" title={`Explore as ${stats.total} referências`} description="Busque por título, autoria, tema ou DOI, em português ou inglês. Combine com tipo, tema e nível." />
 
       <form
         key={JSON.stringify(criteria)}
@@ -208,7 +204,7 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
         method="get"
         role="search"
         aria-label="Filtrar o acervo"
-        className="mt-5 grid gap-3 border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-6 lg:items-end"
+        className="mt-6 grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-6 lg:items-end"
       >
         <label htmlFor="library-q" className="grid gap-1.5 text-sm font-medium text-foreground sm:col-span-2 lg:col-span-2">
           Buscar no acervo
@@ -237,7 +233,7 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
         <p data-testid="library-count" role="status" className="text-sm leading-6 text-muted-foreground">{resultLabel}{details ? ` ${details}` : ""}.</p>
-        <span className="font-mono text-xs text-muted-foreground">Mostrando {shown.length} de {filtered.length}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">Mostrando {shown.length} de {filtered.length}</span>
       </div>
 
       {shown.length > 0
@@ -252,7 +248,7 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
         <Link href={libraryHref({ ...filters, visible: Math.min(visible + LOAD_MORE_STEP, filtered.length) })} className={cn("inline-flex min-h-12 items-center justify-center gap-2 border border-brand-accent/50 px-6 text-sm font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-background", focusRing)}>
           Carregar mais <ArrowDown className="size-4" aria-hidden="true" />
         </Link>
-        <p className="font-mono text-xs text-muted-foreground">Mais {Math.min(LOAD_MORE_STEP, filtered.length - shown.length)} referências</p>
+        <p className="text-xs text-muted-foreground">Mais {Math.min(LOAD_MORE_STEP, filtered.length - shown.length)} referências</p>
       </div>}
     </section>
 

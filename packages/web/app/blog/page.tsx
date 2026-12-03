@@ -87,7 +87,7 @@ export default function BlogPage() {
   const featured = postBySlug.get("qa-antes-de-executar-testes") ?? posts[0];
   return (
     <main className="qa-blog qa-editorial-home">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 lg:pb-24 lg:pt-12">
+      <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 lg:pb-24">
         <BlogIndex sections={buildSections()} featured={featured} />
         <div className="mt-16"><CollaborateCta /></div>
       </div>

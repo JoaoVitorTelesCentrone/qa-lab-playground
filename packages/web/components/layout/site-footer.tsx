@@ -1,7 +1,8 @@
 "use client";
 
-// Rodapé enxuto: só navegação. O slogan e o tagline que moravam aqui não
-// diziam nada que a home já não diga melhor.
+// Rodapé: mapa do site. Quem chega ao fim de uma página encontra aqui o
+// caminho para as outras áreas do acervo, para quem faz o QA Lab e para os
+// canais do projeto.
 //
 // Client component por causa de uma coisa só: a lista de rotas sem rodapé.
 // O catálogo de Labs é uma tela de duas colunas com a coluna da esquerda fixa,
@@ -9,32 +10,63 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { OnboardingLink } from "@/components/onboarding/floating-onboarding";
 import { LABS_ENABLED, MENTORSHIP_ENABLED } from "@/lib/product/features";
-import { qaLab } from "@/content/site";
-
-const LINKEDIN_URL = qaLab.linkedin;
+import { author, authorNames, qaLab } from "@/content/site";
 
 /** Rotas que renderizam sem rodapé. Comparação exata: /labs/101 continua com ele. */
 const WITHOUT_FOOTER = ["/labs"];
+
+const linkClass = "inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{children}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only"> (abre em nova aba)</span></a>;
+}
 
 export function SiteFooter() {
   const pathname = usePathname() ?? "/";
   if (WITHOUT_FOOTER.includes(pathname)) return null;
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 text-sm text-muted-foreground sm:px-8">
-        <span>© {new Date().getFullYear()} QA Lab</span>
-        <nav aria-label="Rodapé" className="flex flex-wrap items-center gap-x-5">
-          {LABS_ENABLED && <OnboardingLink className="inline-flex min-h-11 items-center transition hover:text-foreground">Primeiros passos</OnboardingLink>}
-          {MENTORSHIP_ENABLED && <>
-            <Link href="/planos" className="inline-flex min-h-11 items-center transition hover:text-foreground">Planos</Link>
-            <Link href="/mentoria" className="inline-flex min-h-11 items-center transition hover:text-foreground">Mentoria</Link>
-          </>}
-          <Link href="/privacidade" className="inline-flex min-h-11 items-center transition hover:text-foreground">Privacidade</Link>
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center transition hover:text-foreground">LinkedIn<span className="sr-only"> (abre em nova aba)</span></a>
+    <footer className="mt-8 border-t border-border bg-card/40">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
+        <div className="col-span-2 max-w-sm md:col-span-1">
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="QA Lab, início">
+            <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
+            <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">QA Lab</span>
+          </Link>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">Artigos, guias de ferramentas e referências para estudar qualidade de software com base em evidência.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Feito por <Link href={author.aboutHref} className="font-semibold text-foreground underline-offset-4 hover:text-brand-accent hover:underline">{authorNames}</Link>.</p>
+        </div>
+
+        <nav aria-label="Rodapé: conteúdo">
+          <h2 className="text-sm font-semibold text-foreground">Conteúdo</h2>
+          <ul className="mt-2 grid">
+            <li><Link href="/blog" className={linkClass}>Blog</Link></li>
+            <li><Link href="/ferramentas" className={linkClass}>Ferramentas</Link></li>
+            <li><Link href="/biblioteca" className={linkClass}>Biblioteca</Link></li>
+            <li><Link href="/explorar" className={linkClass}>Explorar o acervo</Link></li>
+            {LABS_ENABLED && <li><OnboardingLink className={linkClass}>Primeiros passos</OnboardingLink></li>}
+            {MENTORSHIP_ENABLED && <>
+              <li><Link href="/planos" className={linkClass}>Planos</Link></li>
+              <li><Link href="/mentoria" className={linkClass}>Mentoria</Link></li>
+            </>}
+          </ul>
         </nav>
+
+        <nav aria-label="Rodapé: projeto">
+          <h2 className="text-sm font-semibold text-foreground">Projeto</h2>
+          <ul className="mt-2 grid">
+            <li><Link href={author.aboutHref} className={linkClass}>Sobre</Link></li>
+            <li><ExternalLink href={qaLab.linkedin}>LinkedIn</ExternalLink></li>
+            <li><ExternalLink href={author.links.github}>GitHub</ExternalLink></li>
+            <li><Link href="/privacidade" className={linkClass}>Privacidade</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground sm:px-8">© {new Date().getFullYear()} QA Lab</p>
       </div>
     </footer>
   );

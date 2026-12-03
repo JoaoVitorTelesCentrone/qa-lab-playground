@@ -12,18 +12,17 @@ export const kindStyle: Record<LibraryKind, { icon: typeof BookOpen; text: strin
 };
 
 export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-export const kickerClass = "text-sm font-semibold uppercase tracking-[0.18em] text-brand-accent";
 
 export function KindBadge({ kind, className }: { kind: LibraryKind; className?: string }) {
   const style = kindStyle[kind];
-  return <span className={cn("inline-flex items-center gap-1.5 border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide", style.text, style.border, className)}>
+  return <span className={cn("inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs font-semibold uppercase tracking-wide", style.text, style.border, className)}>
     <style.icon className="size-3.5" aria-hidden="true" />{kindLabel(kind)}
   </span>;
 }
 
 export function Tag({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "open" }) {
   return <span className={cn(
-    "inline-flex items-center border px-1.5 py-0.5 text-[11px] font-medium",
+    "inline-flex items-center border px-1.5 py-0.5 text-xs font-medium",
     tone === "open" ? "border-primary/40 text-primary" : "border-border text-muted-foreground",
   )}>{children}</span>;
 }
@@ -46,11 +45,11 @@ export function EntryRow({ entry }: { entry: LibraryEntry }) {
   // O link cobre o card inteiro pelo ::after, sem aninhar elementos interativos.
   const linkClass = cn("after:absolute after:inset-0 hover:text-brand-accent", focusRing);
 
-  return <article className="group relative grid gap-3 border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-5 sm:p-5">
+  return <article className="group relative grid gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04] sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-5 sm:p-5">
     <div className="flex items-center gap-2 sm:flex-col sm:items-start">
       <KindBadge kind={entry.kind} />
-      <span className="font-mono text-xs text-muted-foreground">{entry.year}</span>
-      {entry.essential && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-copper"><Star className="size-3" aria-hidden="true" />Essencial</span>}
+      <span className="text-xs text-muted-foreground tabular-nums">{entry.year}</span>
+      {entry.essential && <span className="inline-flex items-center gap-1 text-xs font-semibold text-copper"><Star className="size-3" aria-hidden="true" />Essencial</span>}
     </div>
     <div className="min-w-0">
       <h3 className="text-base font-semibold leading-snug sm:text-lg">
@@ -71,10 +70,10 @@ export function EntryRow({ entry }: { entry: LibraryEntry }) {
 
 /** Card compacto para destaques e "leia também". */
 export function ReferenceCard({ entry, note }: { entry: LibraryEntry; note?: string }) {
-  return <Link href={entry.href} className={cn("group flex h-full flex-col border border-border bg-card p-4 transition-colors hover:border-brand-accent/60", focusRing)}>
+  return <Link href={entry.href} className={cn("group flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
     <span className="flex items-center justify-between gap-2">
       <KindBadge kind={entry.kind} />
-      <span className="font-mono text-xs text-muted-foreground">{entry.year}</span>
+      <span className="text-xs text-muted-foreground tabular-nums">{entry.year}</span>
     </span>
     <span className="mt-3 font-semibold leading-snug group-hover:text-brand-accent">{entry.title}</span>
     <span className="mt-1 text-xs text-muted-foreground">{entry.authors}</span>

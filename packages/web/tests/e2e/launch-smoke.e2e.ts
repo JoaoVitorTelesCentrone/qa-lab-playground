@@ -19,7 +19,7 @@ test("@smoke home apresenta o autor, os CTAs e as seções de autoridade", async
   const main = page.locator("main");
   await expect(main.getByRole("link", { name: "Start a lab", exact: true })).toHaveAttribute("href", "/labs");
   await expect(main.getByRole("link", { name: "Desafio da semana", exact: true })).toHaveAttribute("href", "/desafio");
-  for (const name of ["Escolha um bug para caçar", "Do blog", "O que eu construí"]) {
+  for (const name of ["Escolha um bug para caçar", "Do blog", "O que a gente construiu"]) {
     await expect(main.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   await expect(main.getByRole("heading", { level: 2, name: /Find the \d+ bugs/ })).toBeVisible();

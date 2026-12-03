@@ -7,6 +7,7 @@ import type { BlogPost } from "@/lib/blog-posts";
 import { BlogEventCapture } from "@/components/blog/blog-event";
 import { formatShortDate } from "@/lib/format-date";
 import { LABS_ENABLED } from "@/lib/product/features";
+import { displayTitle } from "@/components/site/page-kit";
 
 export type BlogIndexArticle = Pick<BlogPost, "slug" | "titulo" | "resumo" | "tempoLeitura" | "tags" | "editorial" | "publishedAt">;
 export type BlogIndexSeries = {
@@ -64,7 +65,7 @@ export function BlogIndex({ sections, featured }: Props) {
     <div>
       <header className="qa-editorial-home-hero">
         <div>
-          <h1>Aprenda QA investigando situações reais.</h1>
+          <h1 className={displayTitle}>Aprenda QA investigando situações reais</h1>
           <p>{LABS_ENABLED ? "Este caderno transforma perguntas de qualidade em exemplos, passos de investigação e práticas que você pode levar para o QA Lab." : "Este caderno transforma perguntas de qualidade em exemplos, passos de investigação e práticas que você pode aplicar no seu trabalho."}</p>
           <Link href={`/blog/${featured.slug}`} className="qa-editorial-start">
             Começar por: {featured.titulo}<ArrowDown className="size-4" aria-hidden="true" />

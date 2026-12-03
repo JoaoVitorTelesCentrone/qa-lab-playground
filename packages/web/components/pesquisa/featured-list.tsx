@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export type FeaturedItem = { title: string; meta: string; href: string; external?: boolean };
 
-const rowClass = "group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border border-border bg-muted px-4 py-3 transition-colors hover:border-brand-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-4";
+const rowClass = "group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border bg-card px-4 py-3.5 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-4";
 
 /**
  * Destaque de acesso rápido: poucas linhas numeradas, cada uma um link inteiro.
@@ -14,10 +14,10 @@ export function FeaturedList({ items, linkLabel }: { items: FeaturedItem[]; link
     <ol className="space-y-2">
       {items.map((item, index) => {
         const content = <>
-          <span className="font-mono text-xs text-muted-foreground">{index + 1}</span>
+          <span className="font-display w-6 text-center text-2xl leading-none text-brand-accent tabular-nums">{index + 1}</span>
           <span className="min-w-0">
             <span className="line-clamp-2 text-base font-medium leading-snug">{item.title}</span>
-            <span className="mt-0.5 block font-mono text-xs text-muted-foreground">{item.meta}</span>
+            <span className="mt-0.5 block text-sm text-muted-foreground">{item.meta}</span>
           </span>
           <span className="flex items-center gap-1 text-xs font-semibold text-brand-accent">
             <span className="hidden sm:inline">{linkLabel}</span>
