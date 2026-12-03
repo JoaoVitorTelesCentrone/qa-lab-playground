@@ -21,21 +21,25 @@ test("@smoke post do blog é assinado pelo autor", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Compartilhar no LinkedIn/ })).toBeVisible();
 });
 
-test("@smoke /sobre tem trajetória, stack, projetos e os links do autor", async ({ page }) => {
+test("@smoke /sobre apresenta os autores, projetos e links do QA Lab", async ({ page }) => {
   await page.goto("/sobre");
-  await expect(page.getByRole("heading", { level: 1, name: "Engenheiro de Automação de QA" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Quem faz o QA Lab" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "João Centrone" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Gustavo Alves" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Do playground à biblioteca" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Com o que eu trabalho" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "O que eu construí" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Com o que a gente trabalha" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "O que a gente construiu" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "QA Lab Playground" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Vamos conversar" })).toBeVisible();
-  // O footer tem outro link "LinkedIn" (página da empresa): olhar só os perfis do autor.
-  const profiles = page.getByRole("navigation", { name: "Perfis" });
-  await expect(profiles.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/joao-centrone");
-  await expect(profiles.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /^https:\/\/github\.com\//);
+  // O footer tem outro link "LinkedIn" (página da empresa): olhar só os perfis de cada pessoa.
+  const joao = page.getByRole("navigation", { name: "Perfis de João Centrone" });
+  await expect(joao.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/joao-centrone");
+  await expect(joao.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /^https:\/\/github\.com\//);
+  const gustavo = page.getByRole("navigation", { name: "Perfis de Gustavo Alves" });
+  await expect(gustavo.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/gustavo-alves-83b621243/");
   const authors = page.getByTestId("project-authors");
   await expect(authors.getByRole("link", { name: "Gustavo Alves" })).toHaveAttribute("href", "https://www.linkedin.com/in/gustavo-alves-83b621243/");
-  await expect(page.getByRole("link", { name: /QA Lab no LinkedIn/ })).toHaveAttribute("href", "https://www.linkedin.com/company/qa-lab-oficial/");
+  await expect(page.getByRole("link", { name: "QA Lab no LinkedIn", exact: true })).toHaveAttribute("href", "https://www.linkedin.com/company/qa-lab-oficial/");
   const jsonLd = await page.locator('script[type="application/ld+json"]').evaluate((element) => element.textContent);
-  expect(jsonLd).toContain('"@type":"ProfilePage"');
+  expect(jsonLd).toContain('"@type":"AboutPage"');
 });

@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, Download, Github, Linkedin, Microscope, TestTube2 } from "lucide-react";
-import { author, coAuthorsJsonLd, projectAuthors, qaLab, qaLabJsonLd, SITE_URL } from "@/content/site";
+import { author, authorNames, coAuthorsJsonLd, projectAbout, projectAuthors, qaLab, qaLabJsonLd, SITE_URL } from "@/content/site";
 import { projects } from "@/lib/authority/content";
 import { getLibraryStats } from "@/lib/reference-library";
 
 // Página de confiança do site: quem construiu, como trabalha e onde encontrar
-// o trabalho. A trajetória é a do projeto, porque o repositório não tem datas
-// de carreira verificadas. Foto, CV e talks entram quando o João fornecer.
+// o trabalho. O QA Lab é feito por João Centrone e Gustavo Alves, e os dois
+// aparecem com o mesmo destaque. Os dados de cada um vêm de content/site.ts;
+// campo que estiver null (bio, GitHub, CV) simplesmente não aparece.
 export const metadata: Metadata = {
-  title: `Sobre ${author.name}`,
-  description: `${author.name}, ${author.title}. Conheça a trajetória do QA Lab, a stack e os projetos por trás do site.`,
+  title: `Sobre ${authorNames}`,
+  description: `${authorNames}, as pessoas por trás do QA Lab. Conheça a trajetória do projeto, a stack e o que construímos.`,
   alternates: { canonical: author.aboutHref },
   openGraph: {
-    title: `Sobre ${author.name}`,
-    description: `${author.name}, ${author.title}. A trajetória, a stack e os projetos por trás do QA Lab.`,
+    title: `Sobre ${authorNames}`,
+    description: `${authorNames}. A trajetória, a stack e os projetos por trás do QA Lab.`,
     url: author.aboutHref,
     type: "website",
     locale: "pt_BR",
@@ -53,18 +54,21 @@ export default function AboutPage() {
   ];
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: {
-      "@type": "Person",
-      name: author.name,
-      jobTitle: author.title,
-      description: author.shortBio,
-      image: `${SITE_URL}${author.photo}`,
-      url: `${SITE_URL}${author.aboutHref}`,
-      sameAs: [author.links.linkedin, author.links.github],
-      knowsAbout: author.about.stack,
-      worksFor: qaLabJsonLd,
-    },
+    "@type": "AboutPage",
+    url: `${SITE_URL}${author.aboutHref}`,
+    mainEntity: [
+      {
+        "@type": "Person",
+        name: author.name,
+        jobTitle: author.title,
+        description: author.shortBio,
+        image: `${SITE_URL}${author.photo}`,
+        sameAs: [author.links.linkedin, author.links.github],
+        knowsAbout: author.about.stack,
+        worksFor: qaLabJsonLd,
+      },
+      ...coAuthorsJsonLd.map((person) => ({ ...person, worksFor: qaLabJsonLd })),
+    ],
     about: { ...qaLabJsonLd, founder: [{ "@type": "Person", name: author.name }, ...coAuthorsJsonLd] },
   };
 
@@ -72,20 +76,41 @@ export default function AboutPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
     <header className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end">
-      <Image src={author.photo} alt={`Foto de ${author.name}`} width={160} height={160} unoptimized priority className="size-32 rounded-full border-2 border-brand-accent object-cover sm:size-40" />
+      <div className="flex -space-x-6" aria-hidden="true">
+        {projectAuthors.map((person) => <Image key={person.name} src={person.photo} alt="" width={160} height={160} unoptimized priority className="size-28 rounded-full border-2 border-brand-accent bg-background object-cover sm:size-36" />)}
+      </div>
       <div>
-        <p className={kickerClass}>{author.name}</p>
-        <h1 className="font-display mt-2 text-5xl uppercase leading-[0.95] sm:text-6xl">{author.title}</h1>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{author.about.intro}</p>
-        <nav aria-label="Perfis" className="mt-7 flex flex-wrap gap-3">
-          <a href={author.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}><Linkedin className="size-4" aria-hidden="true" />LinkedIn</a>
-          <a href={author.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}><Github className="size-4" aria-hidden="true" />GitHub</a>
-          {author.cv && <a href={author.cv} download className={linkClass}><Download className="size-4" aria-hidden="true" />Baixar currículo</a>}
-        </nav>
+        <p className={kickerClass}>{authorNames}</p>
+        <h1 className="font-display mt-2 text-5xl uppercase leading-[0.95] sm:text-6xl">Quem faz o QA Lab</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{projectAbout.intro}</p>
       </div>
     </header>
 
-    <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+    <section aria-labelledby="pessoas-title" className="mt-12">
+      <p className={kickerClass}>Pessoas</p>
+      <h2 id="pessoas-title" className={sectionTitleClass}>Quem está por trás</h2>
+      <ul data-testid="project-people" className="mt-6 grid gap-4 md:grid-cols-2">
+        {projectAuthors.map((person) => <li key={person.name}>
+          <article className="flex h-full flex-col rounded-xl border border-border bg-card p-5 sm:p-6">
+            <div className="flex items-center gap-4">
+              <Image src={person.photo} alt={`Foto de ${person.name}`} width={80} height={80} unoptimized className="size-16 rounded-full border-2 border-brand-accent object-cover sm:size-20" />
+              <div>
+                <h3 className="text-xl font-semibold">{person.name}</h3>
+                <p className="mt-1 text-sm font-medium text-brand-accent">{person.title}</p>
+              </div>
+            </div>
+            {person.shortBio && <p className="mt-4 text-sm leading-7 text-muted-foreground">{person.shortBio}</p>}
+            <nav aria-label={`Perfis de ${person.name}`} className="mt-auto flex flex-wrap gap-3 pt-5">
+              <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}><Linkedin className="size-4" aria-hidden="true" />LinkedIn</a>
+              {person.github && <a href={person.github} target="_blank" rel="noopener noreferrer" className={linkClass}><Github className="size-4" aria-hidden="true" />GitHub</a>}
+              {person.name === author.name && author.cv && <a href={author.cv} download className={linkClass}><Download className="size-4" aria-hidden="true" />Baixar currículo</a>}
+            </nav>
+          </article>
+        </li>)}
+      </ul>
+    </section>
+
+    <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
       <div className="space-y-14">
         <section aria-labelledby="trajetoria-title">
           <p className={kickerClass}>Trajetória</p>
@@ -113,8 +138,8 @@ export default function AboutPage() {
 
         <section aria-labelledby="stack-title">
           <p className={kickerClass}>Stack</p>
-          <h2 id="stack-title" className={sectionTitleClass}>Com o que eu trabalho</h2>
-          <p className={bodyClass}>{author.about.stackNote}</p>
+          <h2 id="stack-title" className={sectionTitleClass}>Com o que a gente trabalha</h2>
+          <p className={bodyClass}>Tecnologias com que mantemos o QA Lab Playground, o produto, os testes e o conteúdo deste site.</p>
           <ul aria-label="Tecnologias" className="mt-5 flex flex-wrap gap-2">
             {author.about.stack.map((item) => <li key={item} className="rounded-md border border-border bg-card px-3 py-1.5 font-mono text-xs text-muted-foreground">{item}</li>)}
           </ul>
@@ -122,7 +147,7 @@ export default function AboutPage() {
 
         <section aria-labelledby="projetos-title">
           <p className={kickerClass}>Projetos</p>
-          <h2 id="projetos-title" className={sectionTitleClass}>O que eu construí</h2>
+          <h2 id="projetos-title" className={sectionTitleClass}>O que a gente construiu</h2>
           <ul className="mt-6 grid gap-4">
             {projects.map((project) => <li key={project.slug}>
               <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
@@ -147,12 +172,11 @@ export default function AboutPage() {
       <aside aria-labelledby="contato-title" className="h-fit rounded-xl border border-brand-accent/40 bg-card p-6 lg:sticky lg:top-24">
         <p className={kickerClass}>Contato</p>
         <h2 id="contato-title" className="font-display mt-2 text-2xl uppercase leading-none">Vamos conversar</h2>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">{author.about.contactNote}</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">Para conversar sobre QA, automação ou o QA Lab, fale com a gente no LinkedIn. O código do projeto está no GitHub.</p>
         <div className="mt-5 grid gap-2">
           <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className={actionClass}><Linkedin className="size-4" aria-hidden="true" />QA Lab no LinkedIn<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>
-          <a href={author.links.linkedin} target="_blank" rel="noopener noreferrer" className={actionClass}><Linkedin className="size-4" aria-hidden="true" />LinkedIn<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>
-          <a href={author.links.github} target="_blank" rel="noopener noreferrer" className={actionClass}><Github className="size-4" aria-hidden="true" />GitHub<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>
-          {author.cv && <a href={author.cv} download className={actionClass}><Download className="size-4" aria-hidden="true" />Baixar currículo<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>}
+          {projectAuthors.map((person) => <a key={person.name} href={person.linkedin} target="_blank" rel="noopener noreferrer" className={actionClass}><Linkedin className="size-4" aria-hidden="true" />{person.name}<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>)}
+          <a href={author.links.github} target="_blank" rel="noopener noreferrer" className={actionClass}><Github className="size-4" aria-hidden="true" />GitHub do projeto<ArrowUpRight className="ml-auto size-4" aria-hidden="true" /></a>
         </div>
       </aside>
     </div>

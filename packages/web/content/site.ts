@@ -45,19 +45,49 @@ export const qaLab = {
   linkedin: "https://www.linkedin.com/company/qa-lab-oficial/",
 } as const;
 
+/** Uma pessoa do projeto, como aparece na /sobre e na byline. */
+export type ProjectAuthor = {
+  name: string;
+  title: string;
+  photo: string;
+  linkedin: string;
+  github: string | null;
+  /** Quando for null, o card da /sobre mostra só nome, cargo e links. */
+  shortBio: string | null;
+};
+
 /** Coautores do projeto, além do `author`. */
-export const coAuthors = [
-  { name: "Gustavo Alves", linkedin: "https://www.linkedin.com/in/gustavo-alves-83b621243/" },
-] as const;
+export const coAuthors: readonly ProjectAuthor[] = [
+  {
+    name: "Gustavo Alves",
+    /** TODO(Gustavo): trocar pelo cargo real (ex.: "Analista de QA"). */
+    title: "Coautor do QA Lab",
+    /**
+     * TODO(Gustavo): trocar pela foto real (ex.: /author/gustavo-alves.jpg, quadrada,
+     * pelo menos 400×400). Enquanto isso, um monograma em SVG.
+     */
+    photo: "/author/gustavo-alves.svg",
+    linkedin: "https://www.linkedin.com/in/gustavo-alves-83b621243/",
+    /** TODO(Gustavo): colocar o GitHub, se quiser aparecer na /sobre. */
+    github: null,
+    /** TODO(Gustavo): 1 ou 2 frases sobre o trabalho dele. */
+    shortBio: null,
+  },
+];
 
 /** Todos os autores do projeto, na ordem de exibição. */
-export const projectAuthors = [
-  { name: author.name, linkedin: author.links.linkedin },
+export const projectAuthors: readonly ProjectAuthor[] = [
+  { name: author.name, title: author.title, photo: author.photo, linkedin: author.links.linkedin, github: author.links.github, shortBio: author.shortBio },
   ...coAuthors,
-] as const;
+];
+
+/** Texto de abertura da /sobre, que fala pelos dois. */
+export const projectAbout = {
+  intro: "A gente quer transformar qualidade de software em algo que se possa ver: um bug reproduzível, uma evidência anexada, uma decisão de teste explicada.",
+} as const;
 
 /** Coautores como schema.org Person, para somar ao `author` no JSON-LD. */
-export const coAuthorsJsonLd = coAuthors.map((person) => ({ "@type": "Person", name: person.name, sameAs: [person.linkedin] }));
+export const coAuthorsJsonLd = coAuthors.map((person) => ({ "@type": "Person", name: person.name, sameAs: [person.linkedin, ...(person.github ? [person.github] : [])] }));
 
 /** O QA Lab como schema.org Organization (publisher). */
 export const qaLabJsonLd = { "@type": "Organization", name: qaLab.name, url: SITE_URL, sameAs: [qaLab.linkedin] };
