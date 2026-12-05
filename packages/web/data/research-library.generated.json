@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T18:03:05.250Z",
+  "updatedAt": "2026-12-05T18:03:26.673Z",
   "items": [
     {
       "id": "doi-doi-org-10-1007-978-3-032-45954-1-50",
@@ -925,6 +925,25 @@
       ],
       "query": "software defect prediction",
       "discoveredAt": "2026-10-17T12:59:24.497Z"
+    },
+    {
+      "id": "doi-doi-org-10-14445-22312803-ijctt-v74i8p109",
+      "title": "Enhancing Software Maintainability in Object-Oriented Systems: An Empirical Study of Inheritance, Function Overriding and Function Overloading",
+      "abstract": "Software metrics are widely used to improve the productivity and quality of software because they provide quantitative insight into the reliability and maintainability of a system. This paper presents a comparative empirical study of two closely related object-oriented (OO) polymorphism mechanisms — function overriding (used together with inheritance) and function overloading — and examines how each affects the run-time complexity, and therefore the maintainability, of Java programs. Two independent case studies were designed around a simple shape-area calculation problem. In the first case study, a class hierarchy that uses inheritance together with function overriding was compared against a functionally equivalent hierarchy that avoids overriding. In the second case study, a class that uses function overloading was compared against a functionally equivalent class that avoids overloading. Each program was executed repeatedly, and its running time was recorded using System.nanoTime(). The results show that, in both case studies, the version that uses the polymorphic construct (overriding or overloading) has a higher mean execution time and a higher Line-of-Code (LOC) count than its non-polymorphic counterpart, which is interpreted as an increase in run-time complexity. Since the complexity of this kind is a recognised proxy for maintenance effort, the paper argues that the convenience gained from overriding and overloading at design time carries a measurable maintainability cost that should be weighed explicitly during object-oriented design. The paper also reports a correction to an arithmetic labelling error present in the author's own earlier working data, recomputes the correct per-run averages, and discusses the threats to validity of the study together with directions for future work.",
+      "authors": [
+        "Ramveer Gurjar"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-10-13",
+      "source": "Semantic Scholar",
+      "venue": "International Journal of Computer Trends and Technology",
+      "doi": "https://doi.org/10.14445/22312803/ijctt-v74i8p109",
+      "url": "https://doi.org/10.14445/22312803/ijctt-v74i8p109",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-05T18:03:26.673Z"
     },
     {
       "id": "arxiv-arxiv-org-abs-2610-16594v1",
@@ -3333,6 +3352,25 @@
       ],
       "query": "software defect prediction",
       "discoveredAt": "2026-10-23T14:15:48.716Z"
+    },
+    {
+      "id": "doi-doi-org-10-29284-dzpeet26",
+      "title": "AI-Assisted Automated Program Repair For Improving Software Reliability and Maintainability",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "S. R. Kasarla"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-05-05",
+      "source": "Semantic Scholar",
+      "venue": "International journal of advances in signal and image sciences",
+      "doi": "https://doi.org/10.29284/dzpeet26",
+      "url": "https://doi.org/10.29284/dzpeet26",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-05T18:03:26.673Z"
     },
     {
       "id": "doi-doi-org-10-30572-2018-kje-170209",
