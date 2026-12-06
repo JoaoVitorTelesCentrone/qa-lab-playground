@@ -9,6 +9,7 @@ import { FloatingOnboarding } from "@/components/onboarding/floating-onboarding"
 import { firstLab as launchFirstLab, labLabel } from "@/lib/playground/catalog";
 import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { LABS_ENABLED } from "@/lib/product/features";
+import { Analytics } from "@vercel/analytics/next";
 
 // Identidade QA Lab: Plus Jakarta Sans no texto, Anton nos títulos de destaque.
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Pular para o conteúdo
         </a>
         <AttributionCapture />
+        <Analytics />
         {LABS_ENABLED ? <FloatingOnboarding lab={tourLab}>{site}</FloatingOnboarding> : site}
       </body>
     </html>
