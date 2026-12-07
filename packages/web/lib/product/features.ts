@@ -20,17 +20,7 @@ export const ACCOUNTS_ENABLED = MENTORSHIP_ENABLED || process.env.FEATURE_ACCOUN
  */
 export const FULL_BLOG_ENABLED = process.env.FEATURE_FULL_BLOG === "true";
 
-export const PUBLIC_BLOG_SLUGS = [
-  // Duas trilogias completas no lançamento enxuto: QA do Zero e Bug report.
-  "qa-antes-de-executar-testes",
-  "da-regra-ao-caso-de-teste",
-  "primeiro-plano-de-testes-enxuto",
-  "bug-report-reproduzivel",
-  "investigando-bugs-intermitentes",
-  "evidencia-util-em-bug-report",
-  // Leitura avulsa de fundamentos.
-  "gargalo-do-teste-qa-de-bombeiro-a-parceiro-estrategico",
-];
+export const PUBLIC_BLOG_SLUGS = ["the-three-faces-of-qa-2027"];
 
 export function isPublicPost(slug: string) {
   return FULL_BLOG_ENABLED || PUBLIC_BLOG_SLUGS.includes(slug);

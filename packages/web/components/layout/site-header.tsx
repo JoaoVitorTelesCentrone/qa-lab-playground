@@ -1,5 +1,8 @@
 "use client";
+import { useT } from "@/components/i18n/language-provider";
 
+
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -40,28 +43,31 @@ const topItem = (active: boolean) => cn(
 );
 
 function MobileLink({ item, pathname, onNavigate }: { item: NavLink; pathname: string; onNavigate: () => void }) {
+  const t = useT();
   const current = item.match(pathname);
   return <Link href={item.href} onClick={onNavigate} aria-current={current ? "page" : undefined}
     className={cn("flex min-h-14 flex-col justify-center rounded-sm px-3 py-2 transition-colors hover:bg-accent", current ? "bg-accent" : "")}>
     <span className={cn("flex items-center justify-between text-base font-semibold", current ? "text-primary" : "text-foreground")}>
-      {item.label}
-      {current && <span className="text-xs font-normal text-muted-foreground">Você está aqui</span>}
+      {t(item.label)}
+      {current && <span className="text-xs font-normal text-muted-foreground">{t("Você está aqui")}</span>}
     </span>
-    {item.hint && <span className="mt-0.5 text-sm text-muted-foreground">{item.hint}</span>}
+    {item.hint && <span className="mt-0.5 text-sm text-muted-foreground">{t(item.hint)}</span>}
   </Link>;
 }
 
 /** Busca no acervo inteiro: leva para /explorar?q=. Funciona sem JavaScript. */
 function SiteSearch({ id, className, onSubmit }: { id: string; className?: string; onSubmit?: () => void }) {
-  return <form action="/explorar" method="get" role="search" aria-label="Busca do site" onSubmit={onSubmit} className={cn("relative", className)}>
-    <label htmlFor={id} className="sr-only">Buscar no site</label>
+  const t = useT();
+  return <form action="/explorar" method="get" role="search" aria-label={t("Busca do site")} onSubmit={onSubmit} className={cn("relative", className)}>
+    <label htmlFor={id} className="sr-only">{t("Buscar no site")}</label>
     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-    <input id={id} name="q" type="search" placeholder="Buscar artigos, guias, referências" maxLength={120} autoComplete="off"
+    <input id={id} name="q" type="search" placeholder={t("Buscar artigos, guias, referências")} maxLength={120} autoComplete="off"
       className="h-10 w-full rounded-md border border-border bg-card pl-9 pr-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground hover:border-muted-foreground/60 focus-visible:border-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
   </form>;
 }
 
 export function SiteHeader() {
+  const t = useT();
   const pathname = usePathname() ?? "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const account = useAccount(ACCOUNTS_ENABLED && isSupabaseConfigured());
@@ -71,45 +77,46 @@ export function SiteHeader() {
     <header className="qa-site-header sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex min-w-0 items-center gap-6">
-          <Link href="/" className="flex h-11 shrink-0 items-center gap-2.5" aria-label="QA Lab, início">
+          <Link href="/" className="flex h-11 shrink-0 items-center gap-2.5" aria-label={t("QA Lab, início")}>
             <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
-            <span className="text-lg font-semibold tracking-[-0.02em]">QA Lab</span>
+            <span className="text-lg font-semibold tracking-[-0.02em]">{t("QA Lab")}</span>
           </Link>
 
-          <nav className="hidden items-center lg:flex" aria-label="Navegação principal">
-            {items().map((item) => <Link key={item.href} href={item.href} aria-current={item.match(pathname) ? "page" : undefined} className={topItem(item.match(pathname))}>{item.label}</Link>)}
+          <nav className="hidden items-center lg:flex" aria-label={t("Navegação principal")}>
+            {items().map((item) => <Link key={item.href} href={item.href} aria-current={item.match(pathname) ? "page" : undefined} className={topItem(item.match(pathname))}>{t(item.label)}</Link>)}
           </nav>
         </div>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           {!pathname.startsWith("/explorar") && <>
-            <SiteSearch id="site-search" className="hidden w-72 xl:block" />
-            <Link href="/explorar" aria-label="Buscar no site" className="hidden size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:flex xl:hidden"><Search className="size-5" aria-hidden="true" /></Link>
+            <SiteSearch id="site-search" className="hidden w-56 2xl:block" />
+            <Link href="/explorar" aria-label={t("Buscar no site")} className="hidden size-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:flex 2xl:hidden"><Search className="size-5" aria-hidden="true" /></Link>
           </>}
           {ACCOUNTS_ENABLED && <div className="hidden sm:block"><AccountNav account={account} /></div>}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button type="button" variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Abrir menu"><Menu className="size-5" /></Button>
+              <Button type="button" variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("Abrir menu")}><Menu className="size-5" /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="qa-site-header-menu flex w-[min(320px,88vw)] flex-col gap-6 overflow-y-auto p-5">
               <SheetTitle className="flex items-center gap-2.5">
                 <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
-                <span className="text-lg font-semibold">QA Lab</span>
+                <span className="text-lg font-semibold">{t("QA Lab")}</span>
               </SheetTitle>
-              <SheetDescription className="sr-only">Páginas do QA Lab.</SheetDescription>
+              <SheetDescription className="sr-only">{t("Páginas do QA Lab.")}</SheetDescription>
 
-              <nav aria-label="Navegação principal" className="grid gap-1">
+              <nav aria-label={t("Navegação principal")} className="grid gap-1">
                 {items().map((item) => <MobileLink key={item.href} item={item} pathname={pathname} onNavigate={close} />)}
               </nav>
               <SiteSearch id="site-search-mobile" onSubmit={close} />
 
               {ACCOUNTS_ENABLED && <div className="mt-auto grid gap-2 border-t border-border pt-5">
                 {account.authenticated ? <>
-                  <p className="truncate px-1 pt-2 text-xs text-muted-foreground">{account.displayName || "Minha conta"}</p>
-                  <Link href="/perfil" onClick={close} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm hover:bg-accent"><UserRound className="size-4 text-muted-foreground" aria-hidden="true" />Meu perfil</Link>
-                  <Link href="/perfil/portfolio" onClick={close} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm hover:bg-accent"><FolderOpen className="size-4 text-muted-foreground" aria-hidden="true" />Portfólio</Link>
-                  <button type="button" onClick={() => void signOutAndGoHome()} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-left text-sm hover:bg-accent"><LogOut className="size-4 text-muted-foreground" aria-hidden="true" />Sair</button>
-                </> : <Button asChild variant="outline" className="h-11 w-full"><Link href="/login" onClick={close}>Entrar na minha conta</Link></Button>}
+                  <p className="truncate px-1 pt-2 text-xs text-muted-foreground">{t(account.displayName || "Minha conta")}</p>
+                  <Link href="/perfil" onClick={close} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm hover:bg-accent"><UserRound className="size-4 text-muted-foreground" aria-hidden="true" />{t("Meu perfil")}</Link>
+                  <Link href="/perfil/portfolio" onClick={close} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm hover:bg-accent"><FolderOpen className="size-4 text-muted-foreground" aria-hidden="true" />{t("Portfólio")}</Link>
+                  <button type="button" onClick={() => void signOutAndGoHome()} className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-left text-sm hover:bg-accent"><LogOut className="size-4 text-muted-foreground" aria-hidden="true" />{t("Sair")}</button>
+                </> : <Button asChild variant="outline" className="h-11 w-full"><Link href="/login" onClick={close}>{t("Entrar na minha conta")}</Link></Button>}
               </div>}
             </SheetContent>
           </Sheet>

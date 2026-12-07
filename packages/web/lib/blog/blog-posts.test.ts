@@ -1,44 +1,19 @@
 import { describe, expect, test } from "bun:test";
 import { latestPost } from "@/lib/authority/content";
-import { getSeriesPosts } from "@/lib/blog-posts";
+import { getPostBySlug } from "@/lib/blog-posts";
 import { PUBLIC_BLOG_SLUGS } from "@/lib/product/features";
 import { allPosts } from "./all-posts";
 
-describe("datas dos posts", () => {
-  test("posts editoriais públicos têm data de publicação", () => {
-    const editorialPosts = allPosts.filter((post) => post.editorial);
-    expect(editorialPosts.length).toBeGreaterThan(0);
-    for (const post of editorialPosts) {
-      expect(post.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
+describe("blog atual", () => {
+  test("publica apenas o artigo enviado, assinado por João Centrone", () => {
+    expect(allPosts).toHaveLength(1);
+    expect(allPosts[0]).toMatchObject({ slug: "the-three-faces-of-qa-2027", autor: "João Centrone", publicado: true, publishedAt: "2026-12-07" });
+    expect(PUBLIC_BLOG_SLUGS).toEqual([allPosts[0].slug]);
+    expect(latestPost()?.slug).toBe(allPosts[0].slug);
   });
 
-  test("o último artigo usa a maior data de publicação", () => {
-    const latest = latestPost(allPosts);
-    const newestDate = allPosts
-      .map((post) => post.publishedAt)
-      .filter((date): date is string => Boolean(date))
-      .sort()
-      .at(-1);
-    expect(latest?.publishedAt).toBe(newestDate);
-  });
-});
-
-describe("trilogias públicas", () => {
-  test("QA do Zero e Bug report estão completas", () => {
-    for (const slug of [
-      "qa-antes-de-executar-testes",
-      "da-regra-ao-caso-de-teste",
-      "primeiro-plano-de-testes-enxuto",
-      "bug-report-reproduzivel",
-      "investigando-bugs-intermitentes",
-      "evidencia-util-em-bug-report",
-    ]) {
-      expect(PUBLIC_BLOG_SLUGS).toContain(slug);
-      expect(allPosts.some((post) => post.slug === slug)).toBe(true);
-    }
-
-    expect(getSeriesPosts("qa-antes-de-executar-testes")).toHaveLength(3);
-    expect(getSeriesPosts("bug-report-reproduzivel")).toHaveLength(3);
+  test("artigos antigos não estão disponíveis", () => {
+    expect(getPostBySlug("qa-antes-de-executar-testes")).toBeUndefined();
+    expect(getPostBySlug("gargalo-do-teste-qa-de-bombeiro-a-parceiro-estrategico")).toBeUndefined();
   });
 });

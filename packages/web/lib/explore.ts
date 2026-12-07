@@ -1,4 +1,6 @@
-import { allPosts } from "@/lib/blog/all-posts";
+import { createTranslator } from "@/lib/i18n/translate";
+import type { Locale } from "@/lib/i18n/shared";
+import { getLocalizedPosts } from "@/lib/blog/all-posts";
 import { projects } from "@/lib/authority/content";
 import { getLibraryEntries, topicLabel } from "@/lib/reference-library";
 import { toolGuideCategories, toolGuides } from "@/lib/tool-guides";
@@ -24,9 +26,10 @@ export const kindNames: Record<ExploreKind, string> = {
   projeto: "Projetos",
 };
 
-export function getExploreItems(): ExploreItem[] {
-  return [
-    ...allPosts.map((post) => ({
+export function getExploreItems(locale: Locale = "pt"): ExploreItem[] {
+  const t = createTranslator(locale);
+  const items: ExploreItem[] = [
+    ...getLocalizedPosts(locale).map((post) => ({
       id: `artigo:${post.slug}`,
       kind: "artigo" as const,
       title: post.titulo,
@@ -67,6 +70,7 @@ export function getExploreItems(): ExploreItem[] {
       terms: [project.tagline, ...project.stack],
     })),
   ];
+  return items.map((item) => ({ ...item, title: t(item.title), description: t(item.description), context: t(item.context), question: t(item.question), terms: [...item.terms, ...item.terms.map((term) => t(term)), item.title, item.description, item.context] }));
 }
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

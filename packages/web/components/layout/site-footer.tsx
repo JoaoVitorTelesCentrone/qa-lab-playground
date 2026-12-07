@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/components/i18n/language-provider";
+
 
 // Rodapé: mapa do site. Quem chega ao fim de uma página encontra aqui o
 // caminho para as outras áreas do acervo, para quem faz o QA Lab e para os
@@ -21,10 +23,12 @@ const WITHOUT_FOOTER = ["/labs"];
 const linkClass = "inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{children}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only"> (abre em nova aba)</span></a>;
+  const t = useT();
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{children}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only"> {t(" (abre em nova aba)")}</span></a>;
 }
 
 export function SiteFooter() {
+  const t = useT();
   const pathname = usePathname() ?? "/";
   if (WITHOUT_FOOTER.includes(pathname)) return null;
 
@@ -32,41 +36,41 @@ export function SiteFooter() {
     <footer className="mt-8 border-t border-border bg-card/40">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
         <div className="col-span-2 max-w-sm md:col-span-1">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="QA Lab, início">
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label={t("QA Lab, início")}>
             <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
-            <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">QA Lab</span>
+            <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">{t("QA Lab")}</span>
           </Link>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">Artigos, guias de ferramentas e referências para estudar qualidade de software com base em evidência.</p>
-          <p className="mt-3 text-sm text-muted-foreground">Feito por <Link href={author.aboutHref} className="font-semibold text-foreground underline-offset-4 hover:text-brand-accent hover:underline">{authorNames}</Link>.</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{t("Artigos, guias de ferramentas e referências para estudar qualidade de software com base em evidência.")}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{t("Feito por ")}<Link href={author.aboutHref} className="font-semibold text-foreground underline-offset-4 hover:text-brand-accent hover:underline">{t(authorNames)}</Link>.</p>
         </div>
 
-        <nav aria-label="Rodapé: conteúdo">
-          <h2 className="text-sm font-semibold text-foreground">Conteúdo</h2>
+        <nav aria-label={t("Rodapé: conteúdo")}>
+          <h2 className="text-sm font-semibold text-foreground">{t("Conteúdo")}</h2>
           <ul className="mt-2 grid">
-            <li><Link href="/blog" className={linkClass}>Blog</Link></li>
-            <li><Link href="/ferramentas" className={linkClass}>Ferramentas</Link></li>
-            <li><Link href="/biblioteca" className={linkClass}>Biblioteca</Link></li>
-            <li><Link href="/explorar" className={linkClass}>Explorar o acervo</Link></li>
-            {LABS_ENABLED && <li><OnboardingLink className={linkClass}>Primeiros passos</OnboardingLink></li>}
+            <li><Link href="/blog" className={linkClass}>{t("Blog")}</Link></li>
+            <li><Link href="/ferramentas" className={linkClass}>{t("Ferramentas")}</Link></li>
+            <li><Link href="/biblioteca" className={linkClass}>{t("Biblioteca")}</Link></li>
+            <li><Link href="/explorar" className={linkClass}>{t("Explorar o acervo")}</Link></li>
+            {LABS_ENABLED && <li><OnboardingLink className={linkClass}>{t("Primeiros passos")}</OnboardingLink></li>}
             {MENTORSHIP_ENABLED && <>
-              <li><Link href="/planos" className={linkClass}>Planos</Link></li>
-              <li><Link href="/mentoria" className={linkClass}>Mentoria</Link></li>
+              <li><Link href="/planos" className={linkClass}>{t("Planos")}</Link></li>
+              <li><Link href="/mentoria" className={linkClass}>{t("Mentoria")}</Link></li>
             </>}
           </ul>
         </nav>
 
-        <nav aria-label="Rodapé: projeto">
-          <h2 className="text-sm font-semibold text-foreground">Projeto</h2>
+        <nav aria-label={t("Rodapé: projeto")}>
+          <h2 className="text-sm font-semibold text-foreground">{t("Projeto")}</h2>
           <ul className="mt-2 grid">
-            <li><Link href={author.aboutHref} className={linkClass}>Sobre</Link></li>
-            <li><ExternalLink href={qaLab.linkedin}>LinkedIn</ExternalLink></li>
-            <li><ExternalLink href={author.links.github}>GitHub</ExternalLink></li>
-            <li><Link href="/privacidade" className={linkClass}>Privacidade</Link></li>
+            <li><Link href={author.aboutHref} className={linkClass}>{t("Sobre")}</Link></li>
+            <li><ExternalLink href={qaLab.linkedin}>{t("LinkedIn")}</ExternalLink></li>
+            <li><ExternalLink href={author.links.github}>{t("GitHub")}</ExternalLink></li>
+            <li><Link href="/privacidade" className={linkClass}>{t("Privacidade")}</Link></li>
           </ul>
         </nav>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground sm:px-8">© {new Date().getFullYear()} QA Lab</p>
+        <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-muted-foreground sm:px-8">© {t(new Date().getFullYear())} {t(" QA Lab")}</p>
       </div>
     </footer>
   );

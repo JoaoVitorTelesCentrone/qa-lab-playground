@@ -1,8 +1,10 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { BookOpen, Library, Construction } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getT();
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="max-w-md w-full text-center space-y-8 animate-fade-in">
@@ -22,13 +24,11 @@ export default function NotFound() {
         {/* Text */}
         <div className="space-y-3">
           <h1 className="font-[family-name:var(--font-display)] text-5xl tracking-wider text-mint italic">
-            Em breve.
-          </h1>
+            {t("Em breve.")}</h1>
           <p className="text-off-white/60 leading-relaxed">
-            Esta página não está disponível nesta fase. Continue pelo{" "}
+            {t("Esta página não está disponível nesta fase. Continue pelo")}{t(" ")}
             <Link href="/blog" className="text-mint hover:underline font-semibold">
-              conteúdo publicado
-            </Link>.
+              {t("conteúdo publicado")}</Link>.
           </p>
         </div>
 
@@ -37,21 +37,18 @@ export default function NotFound() {
           <Button asChild variant="outline" className="gap-2">
             <Link href="/blog">
               <BookOpen className="size-4" />
-              Abrir o Blog
-            </Link>
+              {t("Abrir o Blog")}</Link>
           </Button>
           <Button asChild className="gap-2">
             <Link href="/biblioteca">
               <Library className="size-4" />
-              Abrir a Biblioteca
-            </Link>
+              {t("Abrir a Biblioteca")}</Link>
           </Button>
         </div>
 
         {/* Watermark */}
         <p className="text-[10px] uppercase tracking-[0.2em] text-mint/20">
-          QA Lab Playground
-        </p>
+          {t("QA Lab Playground")}</p>
       </div>
     </div>
   );

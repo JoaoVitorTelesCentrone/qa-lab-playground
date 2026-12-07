@@ -9,6 +9,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 8_000 },
   use: {
+    locale: "pt-BR",
     // O script de desenvolvimento sobe o Next em 3000 por padrão. Manter a
     // mesma porta evita uma suíte verde só quando alguém lembra de exportar
     // uma variável local antes de rodá-la.

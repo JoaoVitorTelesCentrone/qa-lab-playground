@@ -1,0 +1,256 @@
+---
+title: "The Three Faces of QA: What to Expect in 2027"
+summary: "Human verification, product thinking, and quality engineering in the AI era."
+author: "João Centrone"
+date: "2026-12-07"
+tags: ["QA", "AI", "Quality engineering", "QADev"]
+draft: false
+---
+
+## 1. The transformation of software development
+
+What direction are we heading in with software quality in 2027?
+
+In 2026, we saw a big change in QA. Actually, I think we saw a much bigger change in software development itself.
+
+It felt like everyone started vibe coding. Developers, entrepreneurs, designers, and even people who had never written a single line of code before.
+
+Even QA engineers.
+
+Artificial intelligence is making software development more accessible than ever. People can now turn ideas into working applications without necessarily having the technical knowledge that used to be required to build them.
+
+But creating software and creating good software are two completely different things.
+
+Being able to generate an application does not automatically mean being able to understand its architecture, identify its risks, validate its behavior, or determine whether it solves a real problem.
+
+And in a world full of AI-generated code, I believe those who truly understand the quality mindset will be one step ahead.
+
+## 2. More AI, more code, more bugs?
+
+In 2027, we will probably see significant improvements in AI tools.
+
+We will have more powerful agents, more automation, more applications being built, and potentially much more code being produced.
+
+But does producing more code necessarily mean producing better software?
+
+I don't think so.
+
+Even if AI becomes better at writing code, an increasing volume of software creates more opportunities for problems to occur. The defect rate could decrease while the total number of defects still increases if production grows fast enough.
+
+The speed at which we can create software may become greater than the speed at which we can properly understand and validate it.
+
+This is what I would describe as the **verification gap**.
+
+For a long time, implementation has been a major challenge in software development. What happens if the ability to implement solutions grows faster than the ability to verify them?
+
+The bottleneck may shift from writing software to establishing confidence in that software.
+
+The challenge is no longer exclusively about building software. It is increasingly about ensuring that what we build is reliable, valuable, and actually solves the right problem.
+
+## 3. The AI-driven software development lifecycle
+
+Let's imagine what a software development process might look like in 2027.
+
+Meetings will increasingly be transcribed and summarized using artificial intelligence.
+
+Product Backlog Items (PBIs) will be generated from those discussions. The first version of the acceptance criteria will be written by AI.
+
+AI will generate code, unit tests, automated end-to-end tests, and even perform initial code reviews.
+
+Almost every stage of the software development lifecycle will involve artificial intelligence in some way.
+
+From a productivity perspective, this sounds amazing.
+
+But what could be missing from this process?
+
+**Human verification and a quality-driven vision.**
+
+If artificial intelligence is responsible for defining the requirements, implementing the solution, writing the tests, and reviewing the implementation, who is independently questioning the original assumptions?
+
+Who is making sure that we are solving the right problem, rather than simply implementing a solution correctly?
+
+Because there is a huge difference between building the product right and building the right product.
+
+## 4. When AI validates its own assumptions
+
+Imagine that an AI misunderstands a business requirement during a meeting.
+
+Based on that misunderstanding, it generates a Product Backlog Item and its acceptance criteria.
+
+Another AI agent implements the solution based on those criteria.
+
+Another agent generates automated tests based on the same specifications.
+
+Finally, an AI agent reviews the code and approves the implementation.
+
+Everything passes.
+
+The unit tests pass. The automated tests pass. The code review finds no critical issues.
+
+But the original business requirement was misunderstood.
+
+The entire process was technically successful, but the product is fundamentally wrong.
+
+For example, imagine a banking application with a requirement to block transfers when a customer's daily limit is exceeded. The AI interprets that limit as a limit per transaction rather than a cumulative limit for the day. It writes the acceptance criteria, implements the rule, and creates tests that check individual transfers only.
+
+Every generated test could pass while the actual business rule remains incorrectly implemented.
+
+The problem is not that different AI agents will always make the same mistakes. The problem is that they may inherit the same assumptions when they rely on the same initial source of information. Without independent verification, those assumptions can remain unchallenged throughout the lifecycle.
+
+This is one of the biggest risks I see in an increasingly AI-driven software development process.
+
+> When artificial intelligence writes the requirements, the code, and the tests, a passing test suite might simply mean that artificial intelligence agrees with itself.
+
+## 5. The importance of manual and exploratory testing
+
+And this brings me to manual testing.
+
+I believe that the human perspective involved in manual and exploratory testing is something that artificial intelligence will struggle to fully replicate.
+
+Because manual testing is not simply about manually executing a test case.
+
+If that were the case, many of its repetitive activities could eventually be automated.
+
+Exploratory testing is about learning, investigating, questioning, and adapting. It is about changing what you test based on what you discover while testing.
+
+When I explore an application as a QA engineer, I'm not exclusively thinking about the acceptance criteria.
+
+I'm thinking about the business, the user experience, previous problems, unexpected scenarios, and things that nobody considered during the development process.
+
+Sometimes, the most important bugs are found when we stop following the acceptance criteria and start questioning them.
+
+A good QA engineer doesn't just ask whether something works. They ask why it works that way, whether it should work that way, and what could happen if a real user interacts with it differently.
+
+Artificial intelligence can assist us in this process. It can suggest scenarios, generate test cases, and even explore applications.
+
+But generating test scenarios and understanding which problems actually matter are different capabilities.
+
+My argument is not that AI will never be able to perform the activities we currently call manual testing. It is that a human tester's contextual judgment, independent perspective, and responsibility for decisions remain valuable even as those activities become increasingly automated.
+
+The future of QA is not about competing with artificial intelligence in test execution. It is about providing the critical perspective that an increasingly automated process may lack.
+
+## 6. The quality mindset as a competitive advantage
+
+I don't believe the future of QA is about competing with artificial intelligence.
+
+If your entire value as a QA engineer is based on your ability to execute repetitive test cases or write automation scripts, your role will probably face significant changes.
+
+But quality is much bigger than that.
+
+It's about critical thinking, business understanding, risk assessment, curiosity, communication, and the ability to challenge decisions.
+
+It's about understanding the consequences of delivering something that shouldn't have been delivered.
+
+In a world where almost everyone can build software, the ability to understand what makes software good becomes increasingly valuable.
+
+Knowing how to use Playwright, Cypress, or any other automation framework will still be important.
+
+But knowing what to test, why to test it, and what risks we are trying to mitigate may become even more important.
+
+The value of a quality engineer is not exclusively in the tools they know how to use. It is in the decisions they can help the team make, and in their ability to use those tools to support those decisions.
+
+## 7. The future of QA
+
+So, do I believe QA engineers will become more necessary in 2027?
+
+I believe the need for quality engineering will increase.
+
+That doesn't necessarily mean every company will hire more QA engineers. The need for quality and the demand for a specific job title are not the same thing.
+
+It means that the responsibilities, expectations, and value of quality professionals may change.
+
+We need to stop thinking about QA exclusively as a testing role and start thinking about it as a discipline that facilitates quality throughout the entire development lifecycle.
+
+Our responsibility is not simply to find bugs after software has been developed. It is to help the team ensure that the entire process produces something that is actually worth delivering.
+
+And that leads me to a hypothesis about what the QA engineer of the future might look like.
+
+## 8. The Three Faces of QA
+
+I'm not aware of any study that describes the future of QA exactly from this perspective. I'm not claiming that these responsibilities are new or that no one has discussed similar ideas before.
+
+But I believe that, in 2027 and beyond, the QA engineer will increasingly have three faces.
+
+### The first face: The Tester
+
+This is where manual testing, exploratory testing, critical thinking, human verification, and the ability to investigate unexpected behaviors come into play.
+
+The tester provides an independent perspective on the product. They challenge assumptions, identify risks, and investigate how software behaves under conditions that might not have been considered during development.
+
+Their fundamental question is: **Does the product actually work as it should?**
+
+### The second face: Product & Business Analysis
+
+A QA engineer will need to understand the business, challenge requirements, participate in product decisions, question acceptance criteria, and understand the problems we are actually trying to solve.
+
+This doesn't mean that every QA engineer must become a product owner or replace a business analyst. It means that product thinking and business analysis will be increasingly important competencies within quality engineering.
+
+Quality starts long before a single line of code is written.
+
+Their fundamental question is: **Are we building the right thing?**
+
+### The third face: The Developer — QADev
+
+And I'm not just talking about test automation.
+
+I'm talking about developing internal tools, creating testing frameworks, building integrations, working with AI agents, generating test data, and developing any technical solution that can improve the quality of the software development process.
+
+This is what I would call the QA Developer, or **QADev**.
+
+The QADev is not limited to an automation framework. They use software development as a way to solve quality problems. They might build a tool to validate test data, create an API for provisioning test environments, introduce a quality gate into a CI/CD pipeline, or develop a solution that helps the team investigate production failures.
+
+Their fundamental question is: **How can we engineer better quality?**
+
+### Three faces. One quality vision.
+
+I believe that some of the most valuable QA professionals in the coming years will be those who can move between these three dimensions.
+
+They will be able to think like a business analyst, investigate like a tester, and build solutions like a developer.
+
+Artificial intelligence will support all three dimensions, but the ability to connect them through a quality-driven vision is what will make this professional valuable.
+
+This does not mean every QA engineer needs to master every skill or that specialized roles will disappear. The balance between the three faces will depend on the organization, the product, and its risks.
+
+The future of QA may not be about specialization in a single activity, but about combining different competencies around a single objective: building better software.
+
+| Face | Core competency | Fundamental question |
+| --- | --- | --- |
+| The Tester | Human verification and exploratory testing | Does the product actually work as it should? |
+| Product & BA | Business understanding and product thinking | Are we building the right thing? |
+| QADev | Automation, tooling, and quality engineering | How can we engineer better quality? |
+
+## 9. 2027: The year the market makes it clear
+
+I believe 2027 will be the year when the job market makes this transformation clear.
+
+We will probably start seeing job descriptions, hiring processes, and professional expectations increasingly reflecting these three dimensions of QA.
+
+Companies will not necessarily be looking exclusively for manual testers or automation engineers. They may increasingly look for professionals who can understand business problems, independently validate software, and develop technical solutions to improve quality.
+
+The boundaries between QA, business analysis, and software development may become increasingly blurred.
+
+Artificial intelligence is not creating these responsibilities. They have always existed. What I believe AI is doing is accelerating their convergence.
+
+And I believe 2027 will be the year when this convergence becomes more visible in the job market.
+
+This is a prediction that we can actually test. We can look at QA job descriptions over the course of 2027 and investigate whether requirements related to business analysis, exploratory testing, software development, internal tooling, and artificial intelligence increasingly appear together.
+
+The market may confirm this hypothesis, challenge it, or reveal a more complex transformation than I currently expect.
+
+But my expectation is clear: the QA engineer of the future will need to think like a business analyst, investigate like a tester, and build like a developer.
+
+## Conclusion
+
+Artificial intelligence will make it easier to build software.
+
+But someone still needs to ask whether that software should have been built that way in the first place.
+
+And perhaps the most valuable skill a QA engineer can develop in 2027 is not the ability to find more answers.
+
+It's the ability to ask better questions.
+
+Three faces. One purpose: quality.
+
+This is not a prediction about the end of QA. It is a prediction about its evolution.
+
+> I don't believe 2027 will be the year QA disappears. I believe it will be the year the market redefines what a QA engineer is expected to be.

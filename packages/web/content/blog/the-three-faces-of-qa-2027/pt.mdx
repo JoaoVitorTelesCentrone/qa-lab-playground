@@ -1,0 +1,256 @@
+---
+title: "As três faces de QA: o que esperar de 2027"
+summary: "Verificação humana, visão de produto e engenharia de qualidade na era da IA."
+author: "João Centrone"
+date: "2026-12-07"
+tags: ["QA", "IA", "Engenharia de qualidade", "QADev"]
+draft: false
+---
+
+## 1. A transformação do desenvolvimento de software
+
+Para onde estamos caminhando com a qualidade de software em 2027?
+
+Em 2026, vimos uma grande mudança em QA. Na verdade, acredito que vimos uma mudança muito maior no próprio desenvolvimento de software.
+
+Parecia que todo mundo tinha começado a fazer vibe coding. Desenvolvedores, empreendedores, designers e até pessoas que nunca tinham escrito uma única linha de código.
+
+Até engenheiros de QA.
+
+A inteligência artificial está tornando o desenvolvimento de software mais acessível do que nunca. As pessoas agora conseguem transformar ideias em aplicações funcionais sem necessariamente ter o conhecimento técnico que antes era exigido para construí-las.
+
+Mas criar software e criar um bom software são coisas completamente diferentes.
+
+Conseguir gerar uma aplicação não significa automaticamente entender sua arquitetura, identificar seus riscos, validar seu comportamento ou determinar se ela resolve um problema real.
+
+E, em um mundo cheio de código gerado por IA, acredito que quem realmente entende a mentalidade de qualidade estará um passo à frente.
+
+## 2. Mais IA, mais código, mais bugs?
+
+Em 2027, provavelmente veremos melhorias significativas nas ferramentas de IA.
+
+Teremos agentes mais poderosos, mais automação, mais aplicações sendo construídas e, possivelmente, muito mais código sendo produzido.
+
+Mas produzir mais código significa necessariamente produzir software melhor?
+
+Eu não acredito nisso.
+
+Mesmo que a IA melhore na escrita de código, o aumento do volume de software cria mais oportunidades para problemas. A taxa de defeitos pode diminuir enquanto o número total de defeitos aumenta, se a produção crescer rápido o suficiente.
+
+A velocidade com que conseguimos criar software pode superar a velocidade com que conseguimos entendê-lo e validá-lo adequadamente.
+
+É isso que eu descreveria como a **lacuna de verificação**.
+
+Durante muito tempo, implementar soluções foi um dos grandes desafios do desenvolvimento de software. O que acontece se a capacidade de implementar crescer mais rápido que a capacidade de verificar?
+
+O gargalo pode passar da escrita de software para a construção de confiança nesse software.
+
+O desafio deixa de ser exclusivamente construir software. Cada vez mais, passa a ser garantir que aquilo que construímos seja confiável, tenha valor e realmente resolva o problema certo.
+
+## 3. O ciclo de desenvolvimento de software orientado por IA
+
+Vamos imaginar como poderia ser um processo de desenvolvimento de software em 2027.
+
+As reuniões serão cada vez mais transcritas e resumidas com inteligência artificial.
+
+Itens do Backlog do Produto (PBIs) serão gerados a partir dessas discussões. A primeira versão dos critérios de aceite será escrita por IA.
+
+A IA gerará código, testes de unidade, testes automatizados de ponta a ponta e até fará revisões iniciais de código.
+
+Quase todas as etapas do ciclo de desenvolvimento de software envolverão inteligência artificial de alguma forma.
+
+Do ponto de vista da produtividade, isso parece incrível.
+
+Mas o que poderia estar faltando nesse processo?
+
+**Verificação humana e uma visão orientada à qualidade.**
+
+Se a inteligência artificial é responsável por definir os requisitos, implementar a solução, escrever os testes e revisar a implementação, quem está questionando de forma independente as premissas originais?
+
+Quem está garantindo que estamos resolvendo o problema certo, em vez de simplesmente implementar corretamente uma solução?
+
+Porque existe uma enorme diferença entre construir o produto corretamente e construir o produto certo.
+
+## 4. Quando a IA valida as próprias premissas
+
+Imagine que uma IA entenda incorretamente um requisito de negócio durante uma reunião.
+
+Com base nesse entendimento equivocado, ela gera um Item do Backlog do Produto e seus critérios de aceite.
+
+Outro agente de IA implementa a solução com base nesses critérios.
+
+Outro agente gera testes automatizados com base nas mesmas especificações.
+
+Por fim, um agente de IA revisa o código e aprova a implementação.
+
+Tudo passa.
+
+Os testes de unidade passam. Os testes automatizados passam. A revisão de código não encontra problemas críticos.
+
+Mas o requisito de negócio original foi entendido de forma errada.
+
+O processo inteiro foi tecnicamente bem-sucedido, mas o produto está fundamentalmente errado.
+
+Por exemplo, imagine uma aplicação bancária com um requisito para bloquear transferências quando o limite diário do cliente for ultrapassado. A IA interpreta esse limite como um limite por transação, em vez de um limite acumulado ao longo do dia. Ela escreve os critérios de aceite, implementa a regra e cria testes que verificam apenas transferências individuais.
+
+Todos os testes gerados poderiam passar enquanto a regra de negócio real continuaria implementada incorretamente.
+
+O problema não é que agentes diferentes de IA sempre cometerão os mesmos erros. O problema é que eles podem herdar as mesmas premissas quando dependem da mesma fonte inicial de informação. Sem verificação independente, essas premissas podem atravessar todo o ciclo sem serem questionadas.
+
+Esse é um dos maiores riscos que vejo em um processo de desenvolvimento cada vez mais orientado por IA.
+
+> Quando a inteligência artificial escreve os requisitos, o código e os testes, uma suíte passando pode significar apenas que a inteligência artificial concorda consigo mesma.
+
+## 5. A importância dos testes manuais e exploratórios
+
+E isso me leva aos testes manuais.
+
+Acredito que a perspectiva humana envolvida nos testes manuais e exploratórios é algo que a inteligência artificial terá dificuldade para replicar por completo.
+
+Porque testar manualmente não é simplesmente executar um caso de teste à mão.
+
+Se fosse apenas isso, muitas dessas atividades repetitivas poderiam acabar sendo automatizadas.
+
+Teste exploratório é aprender, investigar, questionar e se adaptar. É mudar o que você testa com base naquilo que descobre enquanto testa.
+
+Quando exploro uma aplicação como engenheiro de QA, não penso exclusivamente nos critérios de aceite.
+
+Penso no negócio, na experiência do usuário, em problemas anteriores, em cenários inesperados e em coisas que ninguém considerou durante o desenvolvimento.
+
+Às vezes, os bugs mais importantes aparecem quando paramos de seguir os critérios de aceite e começamos a questioná-los.
+
+Um bom engenheiro de QA não pergunta apenas se algo funciona. Ele pergunta por que funciona daquela forma, se deveria funcionar assim e o que poderia acontecer se um usuário real interagisse de outra maneira.
+
+A inteligência artificial pode nos ajudar nesse processo. Pode sugerir cenários, gerar casos de teste e até explorar aplicações.
+
+Mas gerar cenários de teste e entender quais problemas realmente importam são capacidades diferentes.
+
+Meu argumento não é que a IA nunca conseguirá realizar as atividades que hoje chamamos de teste manual. É que o julgamento contextual, a perspectiva independente e a responsabilidade pelas decisões de uma pessoa que testa continuam valiosos, mesmo com a crescente automação dessas atividades.
+
+O futuro de QA não está em competir com a inteligência artificial na execução de testes. Está em oferecer a perspectiva crítica que pode faltar em um processo cada vez mais automatizado.
+
+## 6. A mentalidade de qualidade como vantagem competitiva
+
+Não acredito que o futuro de QA seja competir com a inteligência artificial.
+
+Se todo o seu valor como engenheiro de QA estiver baseado na capacidade de executar casos repetitivos ou escrever scripts de automação, seu papel provavelmente passará por mudanças significativas.
+
+Mas qualidade é muito maior do que isso.
+
+Envolve pensamento crítico, entendimento do negócio, avaliação de riscos, curiosidade, comunicação e capacidade de questionar decisões.
+
+Envolve entender as consequências de entregar algo que não deveria ter sido entregue.
+
+Em um mundo onde quase todo mundo consegue construir software, a capacidade de entender o que torna um software bom fica cada vez mais valiosa.
+
+Saber usar Playwright, Cypress ou qualquer outro framework de automação continuará importante.
+
+Mas saber o que testar, por que testar e quais riscos estamos tentando mitigar pode se tornar ainda mais importante.
+
+O valor de um engenheiro de qualidade não está exclusivamente nas ferramentas que sabe usar. Está nas decisões que consegue ajudar o time a tomar e na capacidade de usar essas ferramentas para sustentar essas decisões.
+
+## 7. O futuro de QA
+
+Então, acredito que engenheiros de QA serão mais necessários em 2027?
+
+Acredito que a necessidade de engenharia de qualidade vai aumentar.
+
+Isso não significa necessariamente que toda empresa contratará mais engenheiros de QA. A necessidade de qualidade e a demanda por um cargo específico são coisas diferentes.
+
+Significa que as responsabilidades, as expectativas e o valor dos profissionais de qualidade podem mudar.
+
+Precisamos parar de pensar em QA exclusivamente como uma função de testes e começar a enxergá-lo como uma disciplina que facilita a qualidade ao longo de todo o ciclo de desenvolvimento.
+
+Nossa responsabilidade não é simplesmente encontrar bugs depois que o software foi desenvolvido. É ajudar o time a garantir que o processo inteiro produza algo que realmente valha a pena entregar.
+
+E isso me leva a uma hipótese sobre como pode ser o engenheiro de QA do futuro.
+
+## 8. As três faces de QA
+
+Não conheço nenhum estudo que descreva o futuro de QA exatamente por essa perspectiva. Não estou afirmando que essas responsabilidades sejam novas ou que ninguém tenha discutido ideias semelhantes antes.
+
+Mas acredito que, em 2027 e nos anos seguintes, o engenheiro de QA terá, cada vez mais, três faces.
+
+### A primeira face: quem testa
+
+É aqui que entram os testes manuais, os testes exploratórios, o pensamento crítico, a verificação humana e a capacidade de investigar comportamentos inesperados.
+
+Essa face oferece uma perspectiva independente sobre o produto. Questiona premissas, identifica riscos e investiga como o software se comporta em condições que talvez não tenham sido consideradas durante o desenvolvimento.
+
+Sua pergunta fundamental é: **O produto realmente funciona como deveria?**
+
+### A segunda face: análise de produto e negócio
+
+Um engenheiro de QA precisará entender o negócio, questionar requisitos, participar de decisões de produto, discutir critérios de aceite e compreender os problemas que realmente estamos tentando resolver.
+
+Isso não significa que todo engenheiro de QA precise se tornar product owner ou substituir um analista de negócios. Significa que a visão de produto e a análise de negócio serão competências cada vez mais importantes na engenharia de qualidade.
+
+A qualidade começa muito antes de uma única linha de código ser escrita.
+
+Sua pergunta fundamental é: **Estamos construindo a coisa certa?**
+
+### A terceira face: quem desenvolve — QADev
+
+E não estou falando apenas de automação de testes.
+
+Estou falando de desenvolver ferramentas internas, criar frameworks de teste, construir integrações, trabalhar com agentes de IA, gerar dados de teste e desenvolver qualquer solução técnica que melhore a qualidade do processo de desenvolvimento de software.
+
+É isso que eu chamaria de QA Developer, ou **QADev**.
+
+O QADev não se limita a um framework de automação. Usa o desenvolvimento de software para resolver problemas de qualidade. Pode construir uma ferramenta para validar dados de teste, criar uma API para provisionar ambientes, introduzir uma verificação de qualidade em um pipeline de CI/CD ou desenvolver uma solução que ajude o time a investigar falhas em produção.
+
+Sua pergunta fundamental é: **Como podemos construir mais qualidade por meio da engenharia?**
+
+### Três faces. Uma visão de qualidade.
+
+Acredito que alguns dos profissionais de QA mais valiosos nos próximos anos serão aqueles que conseguirem transitar entre essas três dimensões.
+
+Conseguirão pensar como analistas de negócio, investigar como pessoas que testam e construir soluções como desenvolvedores.
+
+A inteligência artificial apoiará as três dimensões, mas a capacidade de conectá-las por meio de uma visão orientada à qualidade é o que tornará esse profissional valioso.
+
+Isso não significa que todo engenheiro de QA precise dominar todas as habilidades ou que funções especializadas desaparecerão. O equilíbrio entre as três faces dependerá da organização, do produto e dos seus riscos.
+
+O futuro de QA pode estar na combinação de diferentes competências em torno de um único objetivo: construir software melhor.
+
+| Face | Competência central | Pergunta fundamental |
+| --- | --- | --- |
+| Quem testa | Verificação humana e teste exploratório | O produto realmente funciona como deveria? |
+| Produto e análise de negócio | Entendimento do negócio e visão de produto | Estamos construindo a coisa certa? |
+| QADev | Automação, ferramentas e engenharia de qualidade | Como podemos construir mais qualidade por meio da engenharia? |
+
+## 9. 2027: o ano em que o mercado deixa isso claro
+
+Acredito que 2027 será o ano em que o mercado de trabalho tornará essa transformação clara.
+
+Provavelmente começaremos a ver descrições de vagas, processos seletivos e expectativas profissionais refletindo cada vez mais essas três dimensões de QA.
+
+As empresas não estarão necessariamente procurando apenas pessoas para testes manuais ou engenharia de automação. Poderão buscar cada vez mais profissionais que entendam problemas de negócio, validem software de forma independente e desenvolvam soluções técnicas para melhorar a qualidade.
+
+As fronteiras entre QA, análise de negócio e desenvolvimento de software podem ficar cada vez menos definidas.
+
+A inteligência artificial não está criando essas responsabilidades. Elas sempre existiram. O que acredito que a IA está fazendo é acelerar a convergência entre elas.
+
+E acredito que 2027 será o ano em que essa convergência ficará mais visível no mercado de trabalho.
+
+Essa é uma previsão que podemos testar. Podemos observar descrições de vagas de QA ao longo de 2027 e investigar se requisitos ligados à análise de negócio, ao teste exploratório, ao desenvolvimento, às ferramentas internas e à inteligência artificial aparecem juntos com mais frequência.
+
+O mercado pode confirmar essa hipótese, questioná-la ou revelar uma transformação mais complexa do que espero hoje.
+
+Mas minha expectativa é clara: o engenheiro de QA do futuro precisará pensar como analista de negócio, investigar como quem testa e construir como quem desenvolve.
+
+## Conclusão
+
+A inteligência artificial tornará mais fácil construir software.
+
+Mas alguém ainda precisará perguntar se aquele software deveria ter sido construído daquela forma.
+
+E talvez a habilidade mais valiosa que um engenheiro de QA possa desenvolver em 2027 não seja a capacidade de encontrar mais respostas.
+
+Seja a capacidade de fazer perguntas melhores.
+
+Três faces. Um propósito: qualidade.
+
+Esta é uma previsão sobre a evolução de QA, não sobre seu fim.
+
+> Não acredito que 2027 será o ano em que QA desaparecerá. Acredito que será o ano em que o mercado redefinirá o que se espera de um engenheiro de QA.

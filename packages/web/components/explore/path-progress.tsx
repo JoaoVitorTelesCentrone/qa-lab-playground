@@ -1,8 +1,12 @@
 "use client";
+import { useT } from "@/components/i18n/language-provider";
+import { message } from "@/lib/i18n/translate";
+
 
 import { useEffect, useState } from "react";
 
 export function PathProgress({ slug, stepIds }: { slug: string; stepIds: string[] }) {
+  const t = useT();
   const [done, setDone] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
@@ -35,17 +39,17 @@ export function PathProgress({ slug, stepIds }: { slug: string; stepIds: string[
 
   return <div className="mt-8 border border-border bg-card p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-lg font-semibold">Seu avanço</h2>
-      <p className="text-sm text-muted-foreground" role="status">{ready ? `${done.length} de ${stepIds.length} etapas concluídas` : "Carregando progresso"}</p>
+      <h2 className="text-lg font-semibold">{t("Seu avanço")}</h2>
+      <p className="text-sm text-muted-foreground" role="status">{t(ready ? message(t, "{0} de {1} etapas concluídas", done.length, stepIds.length) : "Carregando progresso")}</p>
     </div>
-    <progress value={done.length} max={stepIds.length} className="mt-4 h-2 w-full accent-brand-accent" aria-label="Progresso do percurso" />
+    <progress value={done.length} max={stepIds.length} className="mt-4 h-2 w-full accent-brand-accent" aria-label={t("Progresso do percurso")} />
     <div className="mt-4 grid gap-2 sm:grid-cols-2">
       {stepIds.map((id, index) => <label key={id} className="flex min-h-11 items-center gap-3 text-sm text-foreground">
         <input type="checkbox" checked={done.includes(id)} disabled={!ready} onChange={() => toggle(id)} className="size-4 accent-brand-accent" />
-        Etapa {index + 1}
+        {t("Etapa ")}{index + 1}
       </label>)}
     </div>
-    <p className="mt-3 text-xs text-muted-foreground">O avanço fica salvo neste navegador.</p>
-    {error && <p className="mt-2 text-sm text-red-400" role="alert">Não foi possível salvar o avanço neste navegador.</p>}
+    <p className="mt-3 text-xs text-muted-foreground">{t("O avanço fica salvo neste navegador.")}</p>
+    {error && <p className="mt-2 text-sm text-red-400" role="alert">{t("Não foi possível salvar o avanço neste navegador.")}</p>}
   </div>;
 }

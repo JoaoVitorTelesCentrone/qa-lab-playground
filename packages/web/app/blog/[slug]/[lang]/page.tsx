@@ -1,3 +1,5 @@
+import { getT } from "@/lib/i18n/server";
+import { translateMetadata } from "@/lib/i18n/translate";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { MdxArticle, mdxPostMetadata } from "@/components/blog/mdx-article";
@@ -20,7 +22,7 @@ function resolve(slug: string, lang: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, lang } = await params;
   const found = resolve(slug, lang);
-  return found ? mdxPostMetadata(found.post, found.lang) : { title: "Not found" };
+  return translateMetadata(found ? mdxPostMetadata(found.post, found.lang) : { title: "Not found" }, await getT());
 }
 
 export default async function MdxPostLangPage({ params }: Props) {

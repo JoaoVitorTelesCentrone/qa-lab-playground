@@ -1,3 +1,6 @@
+import { createTranslator } from "@/lib/i18n/translate";
+import type { Locale } from "@/lib/i18n/shared";
+
 export const PROJECT_ASSESSMENTS_KEY = "qa-lab:project-assessments";
 
 export type ProjectAssessment = {
@@ -32,13 +35,13 @@ export function parseProjectAssessments(raw: string | null): ProjectAssessment[]
   } catch { return []; }
 }
 
-export function projectAssessmentMarkdown(item: ProjectAssessment): string {
-  return `# Análise de projeto: ${item.name.trim() || "Projeto sem título"}\n\n` +
-    `Fonte: ${item.url.trim() || "Não informada"}\n\n` +
-    `## Contexto e objetivo\n${item.context}\n\n` +
-    `## Usuários e fluxo crítico\n${item.criticalFlow}\n\n` +
-    `## Riscos e hipóteses\n${item.risks}\n\n` +
-    `## Estratégia de teste\n${item.testApproach}\n\n` +
-    `## Evidências e lacunas\n${item.evidence}\n\n` +
-    `## Próxima decisão ou ação\n${item.nextStep}\n`;
+export function projectAssessmentMarkdown(item: ProjectAssessment, locale: Locale = "pt"): string {
+  const t = createTranslator(locale);
+  return `# ${t("Análise de projeto")}: ${item.name.trim() || t("Projeto sem título")}\n\n` +
+    `${t("Fonte")}: ${item.url.trim() || t("Não informada")}\n\n` +
+    [
+      ["Contexto e objetivo", item.context], ["Usuários e fluxo crítico", item.criticalFlow],
+      ["Riscos e hipóteses", item.risks], ["Estratégia de teste", item.testApproach],
+      ["Evidências e lacunas", item.evidence], ["Próxima decisão ou ação", item.nextStep],
+    ].map(([label, value]) => `## ${t(label)}\n${value}\n`).join("\n");
 }

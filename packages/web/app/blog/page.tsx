@@ -1,11 +1,13 @@
+import { getT } from "@/lib/i18n/server";
+import { translateMetadata } from "@/lib/i18n/translate";
 import type { Metadata } from "next";
 import { BlogIndex, type BlogIndexSection } from "@/components/blog/blog-index";
 import { CollaborateCta } from "@/components/blog/collaborate-cta";
 import { editorialSeries } from "@/lib/blog-editorial";
 import { LABS_ENABLED } from "@/lib/product/features";
-import { allPosts as posts } from "@/lib/blog/all-posts";
+import { getLocalizedPosts } from "@/lib/blog/all-posts";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Blog de QA: investigação, testes e qualidade de software",
   description: "Artigos práticos sobre testes, automação, investigação e qualidade de software. Encontre um tema e aplique a leitura no seu trabalho.",
   alternates: { canonical: "/blog" },
@@ -16,6 +18,10 @@ export const metadata: Metadata = {
     locale: "pt_BR",
   },
 };
+
+export async function generateMetadata() {
+  return translateMetadata(baseMetadata, await getT());
+}
 
 const sectionDefinitions = [
   {
@@ -44,9 +50,8 @@ const sectionDefinitions = [
   },
 ] as const;
 
-const postBySlug = new Map(posts.map((post) => [post.slug, post]));
-
-function buildSections(): BlogIndexSection[] {
+function buildSections(posts: ReturnType<typeof getLocalizedPosts>): BlogIndexSection[] {
+  const postBySlug = new Map(posts.map((post) => [post.slug, post]));
   return sectionDefinitions.map((definition) => {
     const series = editorialSeries
       .filter((item) => item.section === definition.source)
@@ -75,7 +80,7 @@ function buildSections(): BlogIndexSection[] {
       // Posts em MDX (content/blog) abrem o blog: são os mais recentes.
       const mdxPosts = posts.filter((post) => post.mdx);
       if (mdxPosts.length) {
-        series.unshift({ id: "novos-posts", title: "Novos posts", href: "/blog", color: "#95D4A7", articles: mdxPosts });
+        series.unshift({ id: "novos-posts", title: "Novos posts", href: undefined, color: "#95D4A7", articles: mdxPosts });
       }
     }
 
@@ -83,12 +88,14 @@ function buildSections(): BlogIndexSection[] {
   }).filter((section) => section.series.length > 0);
 }
 
-export default function BlogPage() {
-  const featured = postBySlug.get("qa-antes-de-executar-testes") ?? posts[0];
+export default async function BlogPage() {
+  const t = await getT();
+  const posts = getLocalizedPosts(t.locale);
+  const featured = posts[0];
   return (
     <main className="qa-blog qa-editorial-home">
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 lg:pb-24">
-        <BlogIndex sections={buildSections()} featured={featured} />
+        <BlogIndex sections={buildSections(posts)} featured={featured} />
         <div className="mt-16"><CollaborateCta /></div>
       </div>
     </main>

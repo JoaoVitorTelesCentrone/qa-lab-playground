@@ -3,12 +3,12 @@ import { allPosts as posts } from "./all-posts";
 import { findMdxPost, loadMdxPosts, toBlogPost } from "./mdx-posts";
 
 describe("posts em MDX", () => {
-  test("lê as duas versões do mesmo post e escolhe PT como principal", () => {
-    const post = findMdxPost("modo-bugado")!;
+  test("lê as duas versões e escolhe português como principal", () => {
+    const post = findMdxPost("the-three-faces-of-qa-2027")!;
     expect(post.defaultLang).toBe("pt");
     expect(Object.keys(post.versions).sort()).toEqual(["en", "pt"]);
-    expect(post.versions.en!.title).toStartWith("Bug mode");
-    expect(post.versions.pt!.readingMinutes).toBeGreaterThan(0);
+    expect(post.versions.en!.title).toStartWith("The Three Faces of QA");
+    expect(post.versions.en!.readingMinutes).toBeGreaterThan(0);
   });
 
   test("todo post tem título, data válida e tags", () => {

@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/components/i18n/language-provider";
+
 
 import { useEffect, useState } from "react";
 
@@ -6,6 +8,7 @@ type Notes = { question: string; evidence: string; application: string; nextStep
 const empty: Notes = { question: "", evidence: "", application: "", nextStep: "" };
 
 export function AnalysisNotebook({ itemId, title, suggestedQuestion }: { itemId: string; title: string; suggestedQuestion: string }) {
+  const t = useT();
   const [notes, setNotes] = useState<Notes>(empty);
   const [saved, setSaved] = useState(false);
   const [ready, setReady] = useState(false);
@@ -39,7 +42,10 @@ export function AnalysisNotebook({ itemId, title, suggestedQuestion }: { itemId:
     }
   };
   const download = () => {
-    const markdown = `# Análise: ${title}\n\n## Pergunta\n${notes.question || suggestedQuestion}\n\n## Evidência e fonte\n${notes.evidence}\n\n## Aplicação no projeto\n${notes.application}\n\n## Próximo passo\n${notes.nextStep}\n`;
+    const markdown = `# ${t("Análise")}: ${t(title)}\n\n` + [
+      ["Pergunta", notes.question || t(suggestedQuestion)],
+      ["Evidência e fonte", notes.evidence], ["Aplicação no projeto", notes.application], ["Próximo passo", notes.nextStep],
+    ].map(([label, value]) => `## ${t(label)}\n${value}\n`).join("\n");
     const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
@@ -57,13 +63,13 @@ export function AnalysisNotebook({ itemId, title, suggestedQuestion }: { itemId:
 
   return <form onSubmit={(event) => { event.preventDefault(); save(); }} className="mt-8 grid gap-6">
     {fields.map((field) => <label key={field.id} className="grid gap-2 text-sm font-semibold text-foreground">
-      {field.label}
-      <textarea value={notes[field.id]} onChange={(event) => update(field.id, event.target.value)} placeholder={field.hint} rows={field.id === "evidence" || field.id === "application" ? 5 : 3} maxLength={5000} className="w-full resize-y border border-border bg-card p-4 text-sm font-normal leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
+      {t(field.label)}
+      <textarea value={notes[field.id]} onChange={(event) => update(field.id, event.target.value)} placeholder={t(field.hint)} rows={field.id === "evidence" || field.id === "application" ? 5 : 3} maxLength={5000} className="w-full resize-y border border-border bg-card p-4 text-sm font-normal leading-6 text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
     </label>)}
     <div className="flex flex-wrap items-center gap-3">
-      <button type="submit" disabled={!ready} className="min-h-11 bg-brand-accent px-5 text-sm font-semibold text-[#101715] disabled:opacity-50">Salvar neste navegador</button>
-      <button type="button" onClick={download} className="min-h-11 border border-border px-5 text-sm font-semibold text-foreground hover:border-brand-accent">Exportar Markdown</button>
-      <span role="status" className="text-sm text-muted-foreground">{saved ? "Análise salva neste navegador." : "Alterações ainda não salvas."}</span>
+      <button type="submit" disabled={!ready} className="min-h-11 bg-brand-accent px-5 text-sm font-semibold text-[#101715] disabled:opacity-50">{t("Salvar neste navegador")}</button>
+      <button type="button" onClick={download} className="min-h-11 border border-border px-5 text-sm font-semibold text-foreground hover:border-brand-accent">{t("Exportar Markdown")}</button>
+      <span role="status" className="text-sm text-muted-foreground">{t(saved ? "Análise salva neste navegador." : "Alterações ainda não salvas.")}</span>
     </div>
   </form>;
 }

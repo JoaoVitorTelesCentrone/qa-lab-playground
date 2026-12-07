@@ -43,7 +43,7 @@ let cache: MdxPost[] | undefined;
 
 /** Todos os posts MDX, inclusive rascunhos, do mais recente para o mais antigo. */
 export function loadMdxPosts(dir = contentDir()): MdxPost[] {
-  if (cache && dir === contentDir()) return cache;
+  if (process.env.NODE_ENV === "production" && cache && dir === contentDir()) return cache;
   if (!dir) return [];
   const result = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).flatMap((entry): MdxPost[] => {
     const versions: Partial<Record<BlogLang, MdxVersion>> = {};
@@ -56,7 +56,7 @@ export function loadMdxPosts(dir = contentDir()): MdxPost[] {
     if (!defaultLang) return [];
     return [{ slug: entry.name, defaultLang, versions, draft: versions[defaultLang]!.draft }];
   }).sort((a, b) => b.versions[b.defaultLang]!.date.localeCompare(a.versions[a.defaultLang]!.date));
-  if (dir === contentDir()) cache = result;
+  if (process.env.NODE_ENV === "production" && dir === contentDir()) cache = result;
   return result;
 }
 
@@ -65,8 +65,8 @@ export function findMdxPost(slug: string) {
 }
 
 /** Adapta o post MDX ao formato dos posts antigos: índice, sitemap e home funcionam igual. */
-export function toBlogPost(post: MdxPost): BlogPost {
-  const main = post.versions[post.defaultLang]!;
+export function toBlogPost(post: MdxPost, lang: BlogLang = post.defaultLang): BlogPost {
+  const main = post.versions[lang] ?? post.versions[post.defaultLang]!;
   return {
     slug: post.slug,
     titulo: main.title,
@@ -83,6 +83,6 @@ export function toBlogPost(post: MdxPost): BlogPost {
 }
 
 /** Posts MDX publicados (sem rascunhos), já no formato BlogPost. */
-export function publishedMdxBlogPosts(): BlogPost[] {
-  return loadMdxPosts().filter((post) => !post.draft).map(toBlogPost);
+export function publishedMdxBlogPosts(lang?: BlogLang): BlogPost[] {
+  return loadMdxPosts().filter((post) => !post.draft).map((post) => toBlogPost(post, lang));
 }

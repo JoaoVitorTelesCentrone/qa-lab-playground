@@ -1,3 +1,4 @@
+import { createTranslator } from "@/lib/i18n/translate";
 // Biblioteca de QA (/biblioteca): junta o acervo curado de content/references.ts
 // (livros, artigos fundamentais, normas e guias) com a pesquisa recente aprovada em
 // data/research-curation.json, num catálogo só, pesquisável e filtrável.
@@ -303,7 +304,8 @@ function scoreEntry(entry: LibraryEntry, query: string, terms: string[][]) {
     [entry.venue, 4],
     [entry.doi ?? "", 2],
   ] as const;
-  const normalized = fields.map(([value, weight]) => [normalizeResearchText(value), weight] as const);
+  const english = createTranslator("en");
+  const normalized = fields.map(([value, weight]) => [normalizeResearchText(`${value} ${english(value)}`), weight] as const);
   let score = 0;
   for (const variants of terms) {
     const match = normalized

@@ -7,3 +7,8 @@ import { publishedMdxBlogPosts } from "./mdx-posts";
  * TypeScript. Só no servidor: os posts MDX são lidos do disco.
  */
 export const allPosts: BlogPost[] = [...publishedMdxBlogPosts(), ...typescriptPosts].filter((post) => isPublicPost(post.slug));
+
+/** Localized metadata and reading time for the chosen article version. */
+export function getLocalizedPosts(locale: "pt" | "en"): BlogPost[] {
+  return [...publishedMdxBlogPosts(locale), ...typescriptPosts].filter((post) => isPublicPost(post.slug));
+}

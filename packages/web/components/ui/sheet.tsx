@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@/components/i18n/language-provider"
 import * as React from "react"
 import { XIcon } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
@@ -54,6 +55,7 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
+  const t = useT()
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -77,7 +79,7 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none">
             <XIcon className="size-5" />
-            <span className="sr-only">Fechar</span>
+            <span className="sr-only">{t("Fechar")}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Content>
