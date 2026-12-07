@@ -1,6 +1,28 @@
 {
-  "updatedAt": "2026-12-06T17:55:47.135Z",
+  "updatedAt": "2026-12-07T22:55:54.981Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-64388-ire1726308",
+      "title": "TrustTest-AI: A Human-in-the-Loop Framework for AI-Augmented Software Testing",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Pratik Krushna Pardeshi",
+        "Snehal Sanjay Gavhane",
+        "Ayush Jitendra Nemade",
+        "Ashwini Mohite"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-07",
+      "source": "Crossref",
+      "venue": "Iconic Research and Engineering Journals",
+      "doi": "https://doi.org/10.64388/ire1726308",
+      "url": "https://doi.org/10.64388/ire1726308",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software product quality",
+      "discoveredAt": "2026-12-07T22:55:54.981Z"
+    },
     {
       "id": "doi-doi-org-10-1007-978-3-032-45954-1-50",
       "title": "How GenAI Reshapes Software Testing: Changes in Process and Roles",
