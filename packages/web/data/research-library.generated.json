@@ -1,6 +1,70 @@
 {
-  "updatedAt": "2026-12-07T22:55:54.981Z",
+  "updatedAt": "2026-12-08T21:24:43.845Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-63503-acset-191",
+      "title": "Multimodal Foundation Models for Intelligent Software Engineering Through Automated Code Generation, Defect Prediction and Self-Adaptive Optimization",
+      "abstract": "Traditional software engineering efforts focus on each of these problems separately; categorized as automated code generation, automated defect prediction and dynamic runtime software optimization and avoiding change/environment risks. The paper presents a causal digital twin framework called Causal Twin-Code, characterised by multimodal foundation models, a counterfactual code-generation algorithm, a defect-risk prediction mechanism, and a self-adaptive optimisation algorithm that leverages feedback data. It contains source code, dependency graphs, execution traces, test results, software requirements and telemetry data recorded during runtime – all of which are used to detect potential defects and test alternative changes to code before deployment. It is suggested that the defect-prediction F1 score be 0.89–0.94, the verified repair success rate be 70–80%, the runtime latency decrease be 15–25% over conventional baseline approaches, and the computational overhead decrease be 10–20%. These ranges are considered illustrative of performance targets, not experimentally measured results. The framework includes various isolated candidate testing, regression verification, confidence-based acceptance thresholds, and rollback mechanisms, which minimise the risk of new defect leakage. In terms of performance, the assessment considers predictive accuracy, repair reliability, execution efficiency, and resource usage. Combining multimodal understanding, causal impact analysis and continuous feedback, Causal Twin-Code provides a common framework for intelligent, reliable and adaptive software engineering",
+      "authors": [
+        "Bibhu Prasad Lenka",
+        "Om Prakash Mohapatra"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-08",
+      "source": "Crossref",
+      "venue": "Adroid Conference Series: Engineering and Technology",
+      "doi": "https://doi.org/10.63503/acset.191",
+      "url": "https://doi.org/10.63503/acset.191",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-08T21:24:43.845Z"
+    },
+    {
+      "id": "doi-doi-org-10-1007-s42979-026-05480-w",
+      "title": "Explainable Software Defect Prediction: From Feature Importance to Action",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Bahar Gezici Geçer",
+        "Ayça Kolukısa"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-08",
+      "source": "Crossref",
+      "venue": "SN Computer Science",
+      "doi": "https://doi.org/10.1007/s42979-026-05480-w",
+      "url": "https://doi.org/10.1007/s42979-026-05480-w",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-08T21:24:43.845Z"
+    },
+    {
+      "id": "doi-doi-org-10-5281-zenodo-24938601",
+      "title": "AI-Assisted Crowdtesting: A Scalable Architecture for Software Quality Assurance Using Real Users and Real Devices",
+      "abstract": "Modern software applications operate across highly fragmented device ecosystems, network conditions, and unpredictable user behaviors. While conventional automated testing and device emulators offer speed in controlled environments, they frequently fail to uncover usability bottlenecks, edge-case hardware incompatibilities, and real-world experiential defects. This paper presents the architectural framework and methodological approach of TestCentro, an AI-assisted crowdtesting platform developed at Techops Center Bilgi Teknolojileri A.Ş. that combines real human testers on physical devices with intelligent orchestration.",
+      "authors": [
+        "Cem Yigit Anadol"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-07",
+      "source": "OpenAlex",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.24938601",
+      "url": "https://doi.org/10.5281/zenodo.24938601",
+      "topics": [
+        "Usability",
+        "Computer science",
+        "Software",
+        "Scalability",
+        "Software engineering",
+        "Architecture"
+      ],
+      "query": "software quality assurance",
+      "discoveredAt": "2026-12-08T21:24:43.845Z"
+    },
     {
       "id": "doi-doi-org-10-64388-ire1726308",
       "title": "TrustTest-AI: A Human-in-the-Loop Framework for AI-Augmented Software Testing",
