@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-11T02:40:08.357Z",
+  "updatedAt": "2026-12-12T02:31:40.175Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-61189-489018jgqstf",
+      "title": "Research on software reliability testing methods for single-arm surgical robots",
+      "abstract": "Objective: Software reliability in surgical robots is critical to surgical safety. This study aimed to comprehensively analyze the characteristics of single-arm surgical robots and propose a reliability testing method for their software to ensure normal system operation and patient safety. Methods: A reliability testing method was proposed. This method replicates the physician’s operating trajectory under various environmental stress conditions. A complete testing process was constructed, covering software environment stress control, automated testing, and log analysis. Results: Experimental results based on five single-arm robots demonstrated that this method can effectively evaluate key software reliability indicators of surgical robots, including the data loss rate, failure rate, and response time. Conclusion: The proposed method proved to be effective for assessing the software reliability of single-arm surgical robots. It contributes to enhancing system operational stability and patient safety.",
+      "authors": [
+        "Yunhao Ding",
+        "Zhongsheng Liu",
+        "Xun Liu"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-11",
+      "source": "Crossref",
+      "venue": "Progress in Medical Devices",
+      "doi": "https://doi.org/10.61189/489018jgqstf",
+      "url": "https://doi.org/10.61189/489018jgqstf",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-12T02:31:40.175Z"
+    },
     {
       "id": "doi-doi-org-10-63503-acset-191",
       "title": "Multimodal Foundation Models for Intelligent Software Engineering Through Automated Code Generation, Defect Prediction and Self-Adaptive Optimization",
