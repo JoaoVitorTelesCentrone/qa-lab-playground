@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:42:33.756Z",
+  "updatedAt": "2026-12-16T04:21:42.261Z",
   "items": [
     {
       "id": "doi-doi-org-10-61189-489018jgqstf",
@@ -1455,6 +1455,27 @@
       ],
       "query": "software maintainability reliability",
       "discoveredAt": "2026-10-02T15:51:03.694Z"
+    },
+    {
+      "id": "doi-doi-org-10-1109-icoa71047-2026-11809627",
+      "title": "AI-Driven Software Quality Assurance: A Hybrid Framework for Intelligent Defect Prediction and Automated Test Prioritization",
+      "abstract": "Software Quality Assurance (SQA) continues to be one of the most resource-consuming phases of the software development lifecycle. Testing and quality activities account for 40-60% of total project costs, while post-release defect rates are unacceptably high in many domains. Traditional SQA techniques such as manual code inspection and rule-based static analysis are not scalable for large and fast-evolving codebases and are still influenced by human cognitive bias. This paper tackles two longstanding gaps in the literature: first, that present defect prediction models tend to rely on a single feature family, either static code metrics or process metrics, and hence capture only a partial view of defect risk; second, that defect prediction and automated test prioritization are rarely integrated in a single, closed-loop pipeline. We present HAISQA (Hybrid AI-based Software Quality Assurance), a modular framework that makes use of static code metrics, version-control process metrics, and 768-dimensional CodeBERT semantic embeddings fed into a stacked ensemble meta-learning architecture. The three base learners are trained on their respective feature families autonomously, and a logistic regression meta-classifier is trained on the out-of-fold predictions of the base learners to produce a unified defect probability estimate. The three base learners are XGBoost, Random Forest and a Bi-Directional Long Short-Term Memory (BiLSTM) network. The estimate is then used in a multi-criteria test prioritization module that linearly combines defect probability, code coverage, and historical fault detection rate to rank test cases for execution. We give a comprehensive description of the methodology, theoretical motivation and algorithmic design of HAISQA, including formal pseudocode and an analysis of asymptotic complexity. Our key contribution is a unified hybrid AI architecture that embeds defect prediction as an upstream signal for downstream test automation, rather than as a standalone analytical outcome, and is grounded throughout in established results from the software defect prediction and searchbased test prioritization literature.",
+      "authors": [
+        "Atif El-Ouridi",
+        "Hanaa Hachimi",
+        "Chakib El Mokhi"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-10-01",
+      "source": "Semantic Scholar",
+      "venue": "OPTIMA",
+      "doi": "https://doi.org/10.1109/ICOA71047.2026.11809627",
+      "url": "https://doi.org/10.1109/ICOA71047.2026.11809627",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality assurance",
+      "discoveredAt": "2026-12-16T04:21:42.261Z"
     },
     {
       "id": "doi-doi-org-10-1007-s10515-026-00682-1",
