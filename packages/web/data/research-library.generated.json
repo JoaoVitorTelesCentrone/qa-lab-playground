@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T19:28:46.066Z",
+  "updatedAt": "2026-12-17T15:50:35.739Z",
   "items": [
     {
       "id": "doi-doi-org-10-61189-489018jgqstf",
@@ -107,6 +107,25 @@
       ],
       "query": "software product quality",
       "discoveredAt": "2026-12-07T22:55:54.981Z"
+    },
+    {
+      "id": "doi-doi-org-10-47738-jads-v7i4-1585",
+      "title": "D-Gov Qual: Development and Preliminary Measurement Assessment of a Governance-Aware Software Quality Model for Digital Government",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Winny Purbaratri"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-01",
+      "source": "Semantic Scholar",
+      "venue": "Journal of Applied Data Sciences",
+      "doi": "https://doi.org/10.47738/jads.v7i4.1585",
+      "url": "https://doi.org/10.47738/jads.v7i4.1585",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality model",
+      "discoveredAt": "2026-12-17T15:50:35.739Z"
     },
     {
       "id": "doi-doi-org-10-1007-978-3-032-45954-1-50",
