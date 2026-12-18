@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:50:35.739Z",
+  "updatedAt": "2026-12-18T15:47:58.355Z",
   "items": [
     {
       "id": "doi-doi-org-10-61189-489018jgqstf",
@@ -4530,6 +4530,28 @@
       ],
       "query": "software quality assurance",
       "discoveredAt": "2026-09-01T14:10:27.703Z"
+    },
+    {
+      "id": "doi-doi-org-10-55164-ajstr-v30i1-267537",
+      "title": "Optimizing Software Quality Assurance and Efficiency through a Keyword-Driven Automated Testing Approach",
+      "abstract": "This study introduces a practical application of a Keyword-Driven Test Architecture in automated software testing to improve Software Quality Assurance (SQA) for an online complaint system. Because conventional manual testing often demands substantial time and introduces risks of human error—especially in systems requiring high data accuracy and complex workflows—an automated approach was adopted. Using the Robot Framework and SeleniumLibrary, we developed an automated testing process covering 13 core test cases across three main user groups: citizens, police officers, and administrators. The evaluation demonstrated that the automated test suite effectively verified functional correctness, achieving an average pass rate of 99.29% across 280 test data sets. Notably, the framework successfully detected critical hidden defects, such as HTTP Status 500-Internal and NullPointerException errors during the complaint submission phase, allowing developers to resolve these issues prior to deployment. A comparative analysis, supported by a paired-samples t-test, further confirmed a statistically significant ( ) reduction in regression testing time and associated labor costs while yielding higher data validation accuracy than manual methods. In the long run, the results indicate that the Keyword-Driven Test Architecture is a dependable way to improve quality standards for public sector information systems in addition to making test scripts simpler to read and maintain.",
+      "authors": [
+        "Jakkrit TeCho",
+        "Thidarat Thongthip",
+        "Jirasak Jantarimping",
+        "Wanvimol Nadee"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-01-01",
+      "source": "Semantic Scholar",
+      "venue": "ASEAN Journal of Scientific and Technological Reports",
+      "doi": "https://doi.org/10.55164/ajstr.v30i1.267537",
+      "url": "https://doi.org/10.55164/ajstr.v30i1.267537",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality assurance",
+      "discoveredAt": "2026-12-18T15:47:58.355Z"
     },
     {
       "id": "doi-doi-org-10-4230-lipics-esem-2026-56",
