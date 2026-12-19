@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-12-18T15:47:58.355Z",
+  "updatedAt": "2026-12-19T15:00:07.109Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-54569-aair-2082705",
+      "title": "Does Conformal Prediction Keep Its Promise for Defective Modules? Marginal Versus Class-Conditional Coverage in Software Defect Prediction",
+      "abstract": "Conformal prediction wraps any classifier with a distribution-free guarantee: for a chosen error level α, the prediction set contains the true label with probability at least 1−α. The guarantee is attractive for software defect prediction, where practitioners must decide which modules to inspect under uncertainty and where point predictions give no indication of their own reliability. This paper shows, however, that the standard (marginal) guarantee provides little protection for the class that matters. On nine open-source defect datasets with three tree-ensemble learners, marginal split conformal prediction attains its nominal 90% and 95% coverage overall, yet covers only 34% (α=0.10) and 53% (α=0.05) of truly defective modules on average, and as little as 0.6% on the most imbalanced project. The shortfall grows almost monotonically with the imbalance ratio (Spearman ρ=0.93, p",
+      "authors": [
+        "Fatma Altınsoy"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-18",
+      "source": "Crossref",
+      "venue": "Advances in Artificial Intelligence Research",
+      "doi": "https://doi.org/10.54569/aair.2082705",
+      "url": "https://doi.org/10.54569/aair.2082705",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-19T15:00:07.109Z"
+    },
     {
       "id": "doi-doi-org-10-61189-489018jgqstf",
       "title": "Research on software reliability testing methods for single-arm surgical robots",
