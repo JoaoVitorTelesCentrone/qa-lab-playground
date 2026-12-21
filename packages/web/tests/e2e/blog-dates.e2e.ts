@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 test.use({ locale: "en-US" });
 
 test("@smoke cards, artigo e home mostram a data editorial", async ({ page }) => {
-  await page.goto("/blog");
+  await page.goto("/blog/artigos");
   const card = page.locator('.qa-editorial-story-card[href="/blog/the-three-faces-of-qa-2027"]');
   await expect(card.locator(".qa-editorial-story-card-top")).toContainText("07 Dec 2026");
 

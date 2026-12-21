@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/desafio`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/blog/artigos`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/explorar`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/explorar/comparar`, changeFrequency: "monthly", priority: 0.6 },
     ...studyPaths.map((path) => ({ url: `${baseUrl}/explorar/percursos/${path.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
