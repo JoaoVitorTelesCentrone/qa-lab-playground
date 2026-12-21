@@ -1,6 +1,84 @@
 {
-  "updatedAt": "2026-12-20T15:16:17.292Z",
+  "updatedAt": "2026-12-21T19:02:51.018Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-59646-919",
+      "title": "An Enhanced Approach for Software Defect Prediction Using Software Metrics Based Classification",
+      "abstract": "Software testing is an indispensable part of software engineering with the objective of getting insight into the quality of the software that is developed. Testing information is utilized in taking decisions for improving software quality. As the number of developers grows in a project, test management and error reporting become laborious. Metrics are a powerful and mandatory tool for effective test management and without which it becomes difficult to plan, monitor and report test results. For efficiency in testing good testing practices are required. Difficulties in test traceability and testing reporting have been an issue in software testing. This work discusses the software development, errors and bugs, major focus of this research and the relevance of software metrics in analyzing software bugs and errors using testing metrics. The foremost objective of software testing is to ensure that it fulfills all the requirements of the customer by understanding the customer requirements and then ensuring that software behaves in the similar manner. The main objective of this research is help achieve this objective by measuring and assessing software defects. Software defects are often discovered only in the later phases of the development process, at which point rectifying them can become costly. It is crucial to address these issues, as application developers establish their reputation based on their ability to deliver reliable products. Furthermore, unresolved software faults can lead to critical situations, particularly when the software is integrated into larger systems or devices, such as defense apparatus or medical treatment facilities. Therefore, the primary aim of this research was to predict software faults to enhance the quality of software used in the design of defense systems. Identifying bugs within code through algorithms necessitates the use of a dataset. The objective of this work is also in creating a novel dataset generation for software metrics from code, which can help identify software bugs. A further objective is in creating an effective and filtered dataset by removing noises in the dataset using a filtering mechanism. The main aim of this work is in identifying defective code and thereby helping the creation of proper test cases and by proposing novel methods for software defect predictions and classifications which can be implemented by way of automations during software development, thus effectively reducing time and effort required for testing and for producing quality software.",
+      "authors": [
+        "Rajeev P. R",
+        "K. Aravinthan"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-21",
+      "source": "OpenAlex",
+      "venue": "",
+      "doi": "https://doi.org/10.59646/919",
+      "url": "https://doi.org/10.59646/919",
+      "topics": [
+        "Computer science",
+        "Software construction",
+        "Software reliability testing",
+        "Software development",
+        "Verification and validation",
+        "Software engineering"
+      ],
+      "query": "software product quality",
+      "discoveredAt": "2026-12-21T19:02:51.018Z"
+    },
+    {
+      "id": "doi-doi-org-10-5281-zenodo-25375726",
+      "title": "T-BiCC: Code and Replication Materials for Just-in-Time Software Defect Prediction",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Zheyuan Pan",
+        "勇 李",
+        "闫冠龙"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-21",
+      "source": "OpenAlex",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.25375726",
+      "url": "https://doi.org/10.5281/zenodo.25375726",
+      "topics": [
+        "Computer science",
+        "Code (set theory)",
+        "Software",
+        "Replication (statistics)",
+        "Software bug"
+      ],
+      "query": "software defect prediction",
+      "discoveredAt": "2026-12-21T19:02:51.018Z"
+    },
+    {
+      "id": "doi-doi-org-10-12785-ijcds-1571197578",
+      "title": "Artificial Bee Colony Optimized Propitious Support Vector Machine (ABC-PSVM) Classifier for Software Defect Prediction",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Medhunhashini DR",
+        "Ramkumar Jaganathan",
+        "Varun B",
+        "Jeen Marseline",
+        "S. Nandhini"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-20",
+      "source": "OpenAlex",
+      "venue": "International Journal of Computing and Digital Systems",
+      "doi": "https://doi.org/10.12785/ijcds/1571197578",
+      "url": "https://doi.org/10.12785/ijcds/1571197578",
+      "topics": [
+        "Artificial bee colony algorithm",
+        "Artificial intelligence",
+        "Classifier (UML)",
+        "Computer science",
+        "Support vector machine",
+        "Software bug"
+      ],
+      "query": "software defect prediction",
+      "discoveredAt": "2026-12-21T19:02:51.018Z"
+    },
     {
       "id": "doi-doi-org-10-54569-aair-2082705",
       "title": "Does Conformal Prediction Keep Its Promise for Defective Modules? Marginal Versus Class-Conditional Coverage in Software Defect Prediction",
