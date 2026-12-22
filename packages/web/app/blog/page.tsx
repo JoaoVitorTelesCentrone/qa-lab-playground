@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BotaoSexta } from "@/components/blog/qa-lab/botao-sexta";
-import { Cabecalho } from "@/components/blog/qa-lab/cabecalho";
 import { CartazArtigo } from "@/components/blog/qa-lab/cartaz-artigo";
 import { Grito } from "@/components/blog/qa-lab/grito";
 import { Pontilhado } from "@/components/blog/qa-lab/arte";
@@ -35,7 +34,6 @@ export default function BlogHome() {
   return (
     // O blog novo é só em português, mesmo com o site em inglês.
     <div className="qa-lab" lang="pt-BR">
-      <Cabecalho />
       <main>
         <section className="abertura">
           <h1>

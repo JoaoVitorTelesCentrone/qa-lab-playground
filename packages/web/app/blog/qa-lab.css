@@ -52,14 +52,7 @@
   .botao-claro { background: var(--papel); color: var(--tinta-escura); }
   .botao-claro:hover { background: var(--salvia); }
 
-  /* Cabeçalho */
-  .cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px; }
-  .marca { display: flex; align-items: center; gap: 10px; min-height: var(--alvo); font: 400 clamp(30px, calc(26 * var(--u)), 42px)/1 var(--font-titulo); }
-  .cabecalho-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
-  .menu { display: flex; flex-wrap: wrap; gap: 0 26px; }
-  .menu a { display: flex; align-items: center; min-height: var(--alvo); font: 400 clamp(21px, calc(19 * var(--u)), 32px)/1 var(--font-titulo); text-transform: uppercase; }
-  .menu a[aria-current] { color: var(--bug); }
-  :is(.marca, .menu a, .rodape-links a[href]):hover { color: var(--salvia); }
+  :is(.rodape-links a[href]):hover { color: var(--salvia); }
 
   /* Abertura */
   .abertura { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); overflow: hidden; }
@@ -136,7 +129,7 @@
   .fe-cartao p { margin: 8px 0 12px; font-size: 15px; }
   .fe-cartao ol { margin: 0; padding: 0; list-style: none; }
   .fe-cartao li { border-top: 3px solid var(--tinta-escura); }
-  .fe-cartao a { display: flex; align-items: center; gap: 18px; min-height: 62px; }
+  .fe-cartao a { display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 10px 0; line-height: 1.4; }
   .fe-cartao a:hover .fe-nome { text-decoration: underline; }
   .fe-ordem { width: 28px; font: 400 40px/1 var(--font-titulo); text-align: center; }
   .fe-cartao .fe-nome { display: block; font: 400 26px/1.15 var(--font-titulo); text-transform: uppercase; }
@@ -163,6 +156,22 @@
   .fe-guias .fe-meta { color: var(--tinta-suave); font-size: 15px; }
   .fe-guias a:hover { background: var(--cor); color: var(--tinta-escura); }
   .fe-guias a:hover .fe-meta { color: var(--tinta-escura); }
+
+  /* Páginas internas */
+  .pg-busca { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 640px; }
+  .pg-busca > :is(label:not(.sr-only), input) { flex: 1 1 240px; min-width: 0; }
+  .pg-busca input { width: 100%; min-height: 56px; padding: 0 16px; border: 3px solid var(--tinta-escura); border-radius: var(--raio-1); background: var(--papel); color: var(--tinta-escura); font: 500 16px var(--font-texto); }
+  .pg-busca input::placeholder { color: #4A4F3F; }
+  .pg-busca .botao { min-height: 56px; font-size: 22px; }
+  .fe-abre { --foreground: #14160F; --muted-foreground: #14160F; --brand-accent: #14160F; }
+  .pg-atalhos { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .pg-atalhos a { display: inline-flex; align-items: center; min-height: var(--alvo); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .pg-passo { display: flex; gap: 18px; padding: 14px 0; }
+  .pg-passo .fe-meta { margin-top: 4px; line-height: 1.5; }
+  .fe-cartao .pg-contagem { flex: none; width: 64px; }
+  .pg-fotos { display: flex; }
+  .fe-abre .pg-fotos img { width: 112px; height: 112px; border: 5px solid var(--tinta-escura); border-radius: 50%; background: var(--tinta-escura); object-fit: cover; }
+  .pg-fotos img + img { margin-left: -20px; }
 
   /* Artigos */
   .leituras { position: relative; background: var(--fundo-elevado); }
@@ -226,6 +235,8 @@
     .cartaz.lp-cartaz { min-height: 0; padding: 32px 20px; }
 
     .fe-abre { padding: 36px 20px 48px; }
+    .pg-busca { flex-direction: column; }
+    .pg-busca > :is(label:not(.sr-only), input) { flex: none; }
     .fe-abre h1 .grito { max-width: none; width: 100%; }
     .fe-abre h1 { width: 100%; }
     .fe-fila { padding: 90px 20px 56px; }
@@ -255,3 +266,11 @@
 
 /* No celular a plataforma reserva 4rem no pé do body; aqui o rodapé vai até o fim. */
 body:has(.qa-lab) { padding-bottom: 0; }
+
+/* Fora de .qa-lab: títulos e cartazes usados no conteúdo das páginas internas. */
+.pg-titulo { padding: 72px 0 28px; }
+.pg-titulo h2 { max-width: 22ch; margin: 0; font-size: clamp(36px, 6vw, 72px); line-height: 1.05; }
+.pg-titulo p { max-width: 68ch; margin: 14px 0 0; color: var(--muted-foreground); line-height: 1.7; }
+.pg-cartaz { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 28px; border-radius: 4px; color: #14160F; }
+.pg-cartaz :is(strong, h3) { margin: 0; font-family: var(--font-anton), "Arial Narrow", sans-serif; font-size: 34px; font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+a.pg-cartaz:hover strong { text-decoration: underline; }

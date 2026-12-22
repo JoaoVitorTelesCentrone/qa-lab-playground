@@ -8,7 +8,7 @@ export const rotas = {
   artigo: (slug: string) => `/blog/${slug}`,
 } as const;
 
-/** Páginas que trazem cabeçalho e rodapé próprios, no lugar dos da plataforma. */
+/** Páginas que trazem rodapé próprio, no lugar do da plataforma. */
 const PAGINAS_COM_MOLDURA_PROPRIA: readonly string[] = [rotas.home];
 
 export function temMolduraPropria(pathname: string) {

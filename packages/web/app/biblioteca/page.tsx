@@ -4,8 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, Search, X } from "lucide-react";
 import { Byline } from "@/components/authority/byline";
-import { EntryRow, KindBadge, focusRing, kindStyle } from "@/components/biblioteca/library-ui";
-import { PageHero, SectionHeading, container } from "@/components/site/page-kit";
+import { EntryRow, KindBadge, focusRing } from "@/components/biblioteca/library-ui";
+import { container } from "@/components/site/page-kit";
 import { researchSources } from "@/lib/research-library";
 import {
   filterLibrary,
@@ -29,6 +29,7 @@ import {
   type ReferenceTopic,
 } from "@/lib/reference-library";
 import { cn } from "@/lib/utils";
+import { Abertura, TituloSecao } from "@/components/site/abertura";
 
 const INITIAL_VISIBLE = 12;
 const LOAD_MORE_STEP = 24;
@@ -127,48 +128,40 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
     ? t("Nenhuma referência encontrada")
     : hasFilters ? `${count} ${t(filtered.length === 1 ? "encontrada" : "encontradas")}` : message(t, "{0} no acervo", count);
 
-  return <main className={cn(container, "pb-16 sm:pb-24")}>
+  return <main className="pb-16 sm:pb-24">
     {/* ── Abertura ── */}
-    <PageHero
-      title={t("O que ler para testar melhor")}
-      lead={t("Livros, artigos fundamentais, normas, guias abertos e pesquisa recente sobre qualidade de software, do clássico ao que saiu este mês. Cada referência curada tem resumo, ideias principais, como aplicar no trabalho e citação pronta em ABNT, APA e BibTeX.")}
-    >
-      <Byline label={t("Curadoria de")} className="mt-6" />
-
-      <form action="/biblioteca#acervo" method="get" role="search" aria-label={t("Buscar na biblioteca")} className="mt-7 flex max-w-2xl gap-2">
+    <Abertura titulo={t("O que ler para testar melhor")} cartao={<nav aria-label={t("Estantes")}>
+      <h2>{t("Estantes")}</h2>
+      <ul>{libraryKinds.map((kind) => <li key={kind.id}>
+        <Link href={libraryHref({ tipo: kind.id })}>
+          <span className="fe-ordem pg-contagem">{stats.byKind[kind.id]}</span>
+          <span><span className="fe-nome">{t(kind.plural)}</span><span className="fe-meta">{t(kind.description)}</span></span>
+        </Link>
+      </li>)}</ul>
+    </nav>}>
+      <p>{t("Livros, artigos fundamentais, normas, guias abertos e pesquisa recente sobre qualidade de software, do clássico ao que saiu este mês. Cada referência curada tem resumo, ideias principais, como aplicar no trabalho e citação pronta em ABNT, APA e BibTeX.")}</p>
+      <Byline label={t("Curadoria de")} />
+      <form action="/biblioteca#acervo" method="get" role="search" aria-label={t("Buscar na biblioteca")} className="pg-busca">
         <label htmlFor="library-hero-q" className="sr-only">{t("Buscar na biblioteca")}</label>
-        <span className="relative block flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input id="library-hero-q" name="q" type="search" placeholder={t("Ex.: testes instáveis, cobertura, acessibilidade")} autoComplete="off" className={cn(fieldClass, "min-h-12 pl-9")} />
-        </span>
-        <button type="submit" className={cn("inline-flex min-h-12 items-center justify-center rounded-md bg-brand-accent px-5 text-sm font-bold text-background transition-colors hover:bg-brand-accent/90", focusRing)}>{t("Buscar")}</button>
+        <input id="library-hero-q" name="q" type="search" placeholder={t("Ex.: testes instáveis, cobertura, acessibilidade")} autoComplete="off" />
+        <button type="submit" className="botao">{t("Buscar")}</button>
       </form>
+    </Abertura>
 
-      <nav aria-label={t("Estantes")} className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {libraryKinds.map((kind) => {
-          const style = kindStyle[kind.id];
-          return <Link key={kind.id} href={libraryHref({ tipo: kind.id })} className={cn("group rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
-            <span className={cn("flex items-center gap-2 font-display text-4xl leading-none tabular-nums", style.text)}><style.icon className="size-5" aria-hidden="true" />{t(stats.byKind[kind.id])}</span>
-            <span className="mt-1 block text-sm font-semibold">{t(kind.plural)}</span>
-            <span className="mt-1 hidden text-xs leading-5 text-muted-foreground sm:block">{t(kind.description)}</span>
-          </Link>;
-        })}
-      </nav>
-    </PageHero>
-
+    <div className={container}>
     {/* ── Trilhas ── */}
-    <section aria-labelledby="trilhas-title" className="mt-14">
-      <SectionHeading id="trilhas-title" title={t("Trilhas de leitura")} description={t("Por onde começar: sequências curtas, em ordem, com o motivo de cada leitura estar naquele lugar.")} />
-      <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <section aria-labelledby="trilhas-title">
+      <TituloSecao id="trilhas-title" titulo={t("Trilhas de leitura")} texto={t("Por onde começar: sequências curtas, em ordem, com o motivo de cada leitura estar naquele lugar.")} />
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 lg:grid-cols-3">
         {readingPaths.map((path) => {
           const steps = pathReferences(path);
           return <li key={path.slug}>
-            <Link href={`/biblioteca/trilhas/${path.slug}`} className={cn("group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
+            <Link href={`/biblioteca/trilhas/${path.slug}`} className={cn("group flex h-full flex-col rounded-sm border-t-8 border-t-[#F2A93B] bg-card p-5 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04]", focusRing)}>
               <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span className="font-semibold text-brand-accent">{t(levelLabel(path.level))}</span>
                 <span>{steps.length} {t(" leituras")}</span>
               </span>
-              <span className="mt-3 text-lg font-semibold leading-snug group-hover:text-brand-accent">{t(path.title)}</span>
+              <span className="mt-3 font-display text-2xl uppercase leading-tight group-hover:text-brand-accent">{t(path.title)}</span>
               <span className="mt-1 text-sm leading-6 text-muted-foreground">{t(path.audience)}</span>
               <ol className="mt-4 space-y-1 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
                 {steps.slice(0, 3).map((step, index) => <li key={step.ref} className="truncate"><span className="tabular-nums">{index + 1}.</span> {t(step.reference.title)}</li>)}
@@ -182,9 +175,9 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
     </section>
 
     {/* ── Essenciais ── */}
-    <section aria-labelledby="essenciais-title" className="mt-20">
-      <SectionHeading id="essenciais-title" title={t("Os essenciais")} description={message(t, "Se der para ler só {0} coisas sobre qualidade de software, comece por estas.", essentialEntries.length)} />
-      <ol className="mt-6 grid border-t border-border md:grid-cols-2 md:gap-x-10">
+    <section aria-labelledby="essenciais-title" >
+      <TituloSecao id="essenciais-title" titulo={t("Os essenciais")} texto={message(t, "Se der para ler só {0} coisas sobre qualidade de software, comece por estas.", essentialEntries.length)} />
+      <ol className="grid border-t border-border md:grid-cols-2 md:gap-x-10">
         {essentialEntries.map((entry, index) => <li key={entry.id} className="border-b border-border">
           <Link href={entry.href} className={cn("group grid min-h-16 grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 py-4", focusRing)}>
             <span className="font-display pt-0.5 text-xl leading-none text-muted-foreground tabular-nums group-hover:text-brand-accent">{index + 1}</span>
@@ -199,8 +192,8 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
     </section>
 
     {/* ── Acervo ── */}
-    <section id="acervo" aria-labelledby="acervo-title" className="mt-20 scroll-mt-24">
-      <SectionHeading id="acervo-title" title={message(t, "Explore as {0} referências", stats.total)} description={t("Busque por título, autoria, tema ou DOI, em português ou inglês. Combine com tipo, tema e nível.")} />
+    <section id="acervo" aria-labelledby="acervo-title" className="scroll-mt-24">
+      <TituloSecao id="acervo-title" titulo={message(t, "Explore as {0} referências", stats.total)} texto={t("Busque por título, autoria, tema ou DOI, em português ou inglês. Combine com tipo, tema e nível.")} />
 
       <form
         key={JSON.stringify(criteria)}
@@ -277,6 +270,7 @@ export default async function BibliotecaPage({ searchParams }: { searchParams: P
         <p className="mt-3 text-xs text-muted-foreground">{t("Sentiu falta de uma referência? Fale com a gente pelo ")}<Link href="/sobre" className="underline underline-offset-4 hover:text-foreground">{t("Sobre")}</Link>.</p>
       </div>
     </section>
+    </div>
   </main>;
 }
 
