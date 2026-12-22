@@ -16,6 +16,7 @@ import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { OnboardingLink } from "@/components/onboarding/floating-onboarding";
 import { LABS_ENABLED, MENTORSHIP_ENABLED } from "@/lib/product/features";
 import { author, authorNames, qaLab } from "@/content/site";
+import { temMolduraPropria } from "@/lib/blog/qa-lab";
 
 /** Rotas que renderizam sem rodapé. Comparação exata: /labs/101 continua com ele. */
 const WITHOUT_FOOTER = ["/labs"];
@@ -30,7 +31,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 export function SiteFooter() {
   const t = useT();
   const pathname = usePathname() ?? "/";
-  if (WITHOUT_FOOTER.includes(pathname)) return null;
+  if (WITHOUT_FOOTER.includes(pathname) || temMolduraPropria(pathname)) return null;
 
   return (
     <footer className="mt-8 border-t border-border bg-card/40">

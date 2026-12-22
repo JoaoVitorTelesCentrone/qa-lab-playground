@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { AccountNav, signOutAndGoHome, useAccount } from "@/components/auth/account-nav";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { ACCOUNTS_ENABLED, LABS_ENABLED, MENTORSHIP_ENABLED } from "@/lib/product/features";
+import { temMolduraPropria } from "@/lib/blog/qa-lab";
 
 type NavLink = { href: string; label: string; hint?: string; match: (path: string) => boolean };
 
@@ -72,6 +73,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const account = useAccount(ACCOUNTS_ENABLED && isSupabaseConfigured());
   const close = () => setMenuOpen(false);
+  if (temMolduraPropria(pathname)) return null;
 
   return (
     <header className="qa-site-header sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">

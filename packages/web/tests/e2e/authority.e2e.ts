@@ -13,7 +13,7 @@ test("@smoke Lab mostra a byline do autor e o botão de compartilhar", async ({ 
 });
 
 test("@smoke post do blog é assinado pelo autor", async ({ page }) => {
-  await page.goto("/blog");
+  await page.goto("/blog/artigos");
   const firstPost = page.locator('a[href^="/blog/"]').first();
   const href = await firstPost.getAttribute("href");
   await page.goto(href!);

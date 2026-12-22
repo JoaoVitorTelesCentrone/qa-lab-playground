@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("@smoke índice contém apenas o artigo enviado", async ({ page }) => {
-  await page.goto("/blog");
+  await page.goto("/blog/artigos");
   const cards = page.locator(".qa-editorial-story-card");
   await expect(cards).toHaveCount(1);
   await expect(cards).toHaveAttribute("href", "/blog/the-three-faces-of-qa-2027");
