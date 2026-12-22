@@ -53,7 +53,7 @@ function readProgress(storageKey: string, questionCount: number): QuizProgress |
 
 export function WeekQuiz({ questions, weekNumber }: { questions: readonly Question[]; weekNumber: number }) {
   const browserReady = useSyncExternalStore(subscribeToBrowserReady, getBrowserReadySnapshot, getServerBrowserReadySnapshot);
-  if (!browserReady) return <p role="status" className="text-sm text-[#AAB2BC]">Preparando seu quiz…</p>;
+  if (!browserReady) return <p role="status" className="text-sm text-[#BDC3AE]">Preparando seu quiz…</p>;
 
   return <WeekQuizForm questions={questions} weekNumber={weekNumber} />;
 }
@@ -77,27 +77,27 @@ function WeekQuizForm({ questions, weekNumber }: { questions: readonly Question[
   }
 
   return <div className="max-w-[72ch]">
-    <p className="text-base leading-8 text-[#C8CFD7]">Responda com suas palavras antes de conferir a resposta comentada. Depois, marque se conseguiu explicar o raciocínio. Suas respostas ficam salvas neste navegador para você continuar depois.</p>
+    <p className="text-base leading-8 text-[#BDC3AE]">Responda com suas palavras antes de conferir a resposta comentada. Depois, marque se conseguiu explicar o raciocínio. Suas respostas ficam salvas neste navegador para você continuar depois.</p>
     <div className="mt-8 space-y-12">
       {questions.map((item, index) => <section key={item.question} className="border-t border-white/15 pt-7">
         <p className="text-sm font-bold text-mint">Questão {index + 1} de {questions.length}</p>
         <h2 className="mt-3 text-xl font-bold leading-8 text-off-white">{item.question}</h2>
-        <label htmlFor={`answer-${index}`} className="mt-6 block text-sm font-semibold text-[#C8CFD7]">Sua resposta</label>
-        <textarea id={`answer-${index}`} rows={4} value={drafts[index]} onChange={(event) => setProgress((current) => ({ ...current, drafts: current.drafts.map((value, i) => i === index ? event.target.value : value) }))} className="mt-2 w-full resize-y border border-white/25 bg-[#171B21] p-4 text-base leading-7 text-off-white outline-none focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint" placeholder="Escreva seu raciocínio aqui" />
-        {!revealed[index] ? <button type="button" disabled={!drafts[index].trim()} onClick={() => setProgress((current) => ({ ...current, revealed: current.revealed.map((value, i) => i === index ? true : value) }))} className="mt-4 bg-mint px-5 py-3 text-sm font-bold text-[#101319] hover:bg-neon disabled:cursor-not-allowed disabled:opacity-50">Comparar resposta</button> : <div className="mt-5 border-l-2 border-mint bg-[#171B21] p-5">
+        <label htmlFor={`answer-${index}`} className="mt-6 block text-sm font-semibold text-[#BDC3AE]">Sua resposta</label>
+        <textarea id={`answer-${index}`} rows={4} value={drafts[index]} onChange={(event) => setProgress((current) => ({ ...current, drafts: current.drafts.map((value, i) => i === index ? event.target.value : value) }))} className="mt-2 w-full resize-y border border-white/25 bg-[#1E2118] p-4 text-base leading-7 text-off-white outline-none focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint" placeholder="Escreva seu raciocínio aqui" />
+        {!revealed[index] ? <button type="button" disabled={!drafts[index].trim()} onClick={() => setProgress((current) => ({ ...current, revealed: current.revealed.map((value, i) => i === index ? true : value) }))} className="mt-4 bg-mint px-5 py-3 text-sm font-bold text-[#14160F] hover:bg-neon disabled:cursor-not-allowed disabled:opacity-50">Comparar resposta</button> : <div className="mt-5 border-l-2 border-mint bg-[#1E2118] p-5">
           <h3 className="font-bold text-off-white">Resposta comentada</h3>
-          <p className="mt-3 text-base leading-8 text-[#C8CFD7]">{item.answer}</p>
+          <p className="mt-3 text-base leading-8 text-[#BDC3AE]">{item.answer}</p>
           <p className="mt-6 text-sm font-semibold text-off-white">Você conseguiu explicar a ideia principal?</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" aria-pressed={ratings[index] === "yes"} onClick={() => setProgress((current) => ({ ...current, ratings: current.ratings.map((value, i) => i === index ? "yes" : value) }))} className={`border px-4 py-2 text-sm font-bold ${ratings[index] === "yes" ? "border-mint bg-mint/15 text-mint" : "border-white/25 text-[#C8CFD7] hover:border-mint"}`}>Sim, entendi</button>
-            <button type="button" aria-pressed={ratings[index] === "review"} onClick={() => setProgress((current) => ({ ...current, ratings: current.ratings.map((value, i) => i === index ? "review" : value) }))} className={`border px-4 py-2 text-sm font-bold ${ratings[index] === "review" ? "border-mint bg-mint/15 text-mint" : "border-white/25 text-[#C8CFD7] hover:border-mint"}`}>Preciso revisar</button>
+            <button type="button" aria-pressed={ratings[index] === "yes"} onClick={() => setProgress((current) => ({ ...current, ratings: current.ratings.map((value, i) => i === index ? "yes" : value) }))} className={`border px-4 py-2 text-sm font-bold ${ratings[index] === "yes" ? "border-mint bg-mint/15 text-mint" : "border-white/25 text-[#BDC3AE] hover:border-mint"}`}>Sim, entendi</button>
+            <button type="button" aria-pressed={ratings[index] === "review"} onClick={() => setProgress((current) => ({ ...current, ratings: current.ratings.map((value, i) => i === index ? "review" : value) }))} className={`border px-4 py-2 text-sm font-bold ${ratings[index] === "review" ? "border-mint bg-mint/15 text-mint" : "border-white/25 text-[#BDC3AE] hover:border-mint"}`}>Preciso revisar</button>
           </div>
         </div>}
       </section>)}
     </div>
     {finished && <div role="status" className="mt-10 border-t border-white/15 pt-7">
       <p className="flex items-center gap-2 text-lg font-bold text-off-white"><CheckCircle2 aria-hidden="true" className="size-5 text-mint" /> Quiz concluído</p>
-      <p className="mt-3 text-base leading-7 text-[#C8CFD7]">{ratings.filter((rating) => rating === "yes").length} de {questions.length} respostas compreendidas. {ratings.includes("review") ? "Revise as questões marcadas antes de seguir." : "Você pode seguir para o exemplo prático."}</p>
+      <p className="mt-3 text-base leading-7 text-[#BDC3AE]">{ratings.filter((rating) => rating === "yes").length} de {questions.length} respostas compreendidas. {ratings.includes("review") ? "Revise as questões marcadas antes de seguir." : "Você pode seguir para o exemplo prático."}</p>
       <button type="button" onClick={restart} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-mint hover:text-neon"><RotateCcw aria-hidden="true" className="size-4" /> Refazer quiz</button>
     </div>}
   </div>;

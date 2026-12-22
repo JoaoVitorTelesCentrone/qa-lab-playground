@@ -30,7 +30,7 @@ export function ExploratoryLab() {
           <div className="rounded-lg border border-mint/20 bg-mint/10 p-4">
             <p className="font-mono text-xs text-mint">Timer: 30:00</p>
             <h2 className="mt-2 font-black text-off-white">Missao: checkout em 30 minutos</h2>
-            <p className="mt-2 text-sm text-[#AAB2BC]">Cubra login, busca, carrinho, checkout, mensagens de erro, refresh e rede lenta simulada.</p>
+            <p className="mt-2 text-sm text-[#BDC3AE]">Cubra login, busca, carrinho, checkout, mensagens de erro, refresh e rede lenta simulada.</p>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-[160px_1fr_auto]">
             <SelectField
@@ -40,10 +40,10 @@ export function ExploratoryLab() {
               aria-label="Tipo de nota"
             />
             <input value={note} onChange={(event) => setNote(event.target.value)} className="field" placeholder="Nota da sessao" data-testid="session-note" />
-            <button onClick={addNote} className="rounded-lg bg-neon px-4 text-sm font-black text-[#101319]">Adicionar</button>
+            <button onClick={addNote} className="rounded-lg bg-neon px-4 text-sm font-black text-[#14160F]">Adicionar</button>
           </div>
           <div className="mt-5 grid gap-2">
-            {notes.map((item, index) => <p key={`${item.text}-${index}`} className="rounded-lg border border-white/10 bg-[#101319] p-3 text-sm text-[#AAB2BC]">[{item.minute}min] {item.type}: {item.text}</p>)}
+            {notes.map((item, index) => <p key={`${item.text}-${index}`} className="rounded-lg border border-white/10 bg-[#14160F] p-3 text-sm text-[#BDC3AE]">[{item.minute}min] {item.type}: {item.text}</p>)}
           </div>
           <div className="mt-6 grid gap-3">
             {(["title", "steps", "expected", "actual", "impact", "evidence"] as const).map((field) => (
@@ -52,9 +52,9 @@ export function ExploratoryLab() {
             <label className="grid gap-2 text-sm font-bold text-off-white">severity<SelectField value={bug.severity} onChange={(severity) => setBug({ ...bug, severity })} options={toOptions(["baixa", "media", "alta", "critica"])} aria-label="severity" /></label>
           </div>
         </section>
-        <aside className="rounded-lg border border-white/10 bg-[#161B22] p-5">
-          <div className="flex items-center justify-between gap-3"><h2 className="font-black text-off-white">Relatorio Markdown</h2><button onClick={() => navigator.clipboard?.writeText(report)} className="rounded-lg bg-mint px-3 py-2 text-sm font-black text-[#101319]"><Download className="inline size-4" /> Copiar</button></div>
-          <pre className="mt-4 max-h-[620px] overflow-auto whitespace-pre-wrap rounded-lg bg-[#101319] p-4 text-xs leading-5 text-[#DDE6EE]" data-testid="exploratory-report">{report}</pre>
+        <aside className="rounded-lg border border-white/10 bg-[#1E2118] p-5">
+          <div className="flex items-center justify-between gap-3"><h2 className="font-black text-off-white">Relatorio Markdown</h2><button onClick={() => navigator.clipboard?.writeText(report)} className="rounded-lg bg-mint px-3 py-2 text-sm font-black text-[#14160F]"><Download className="inline size-4" /> Copiar</button></div>
+          <pre className="mt-4 max-h-[620px] overflow-auto whitespace-pre-wrap rounded-lg bg-[#14160F] p-4 text-xs leading-5 text-[#EEF0E4]" data-testid="exploratory-report">{report}</pre>
         </aside>
       </div>
     </LabShell>

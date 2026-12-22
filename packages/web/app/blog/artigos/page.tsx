@@ -73,14 +73,14 @@ function buildSections(posts: ReturnType<typeof getLocalizedPosts>): BlogIndexSe
           id: "fundamentos-qa-lab",
           title: "Fundamentos de qualidade",
           href: LABS_ENABLED ? "/trilhas/qa-do-zero" : undefined,
-          color: "#95d4a7",
+          color: "#B7C4A1",
           articles: legacyPosts,
         });
       }
       // Posts em MDX (content/blog) abrem o blog: são os mais recentes.
       const mdxPosts = posts.filter((post) => post.mdx);
       if (mdxPosts.length) {
-        series.unshift({ id: "novos-posts", title: "Novos posts", href: undefined, color: "#95D4A7", articles: mdxPosts });
+        series.unshift({ id: "novos-posts", title: "Novos posts", href: undefined, color: "#B7C4A1", articles: mdxPosts });
       }
     }
 

@@ -6,7 +6,7 @@ import { kindLabel, levelLabel, topicLabel, type LibraryEntry, type LibraryKind,
 
 export const kindStyle: Record<LibraryKind, { icon: typeof BookOpen; text: string; border: string }> = {
   livro: { icon: BookOpen, text: "text-primary", border: "border-primary/40" },
-  artigo: { icon: FileText, text: "text-[#9EB8C6]", border: "border-[#9EB8C6]/40" },
+  artigo: { icon: FileText, text: "text-[#B7C4A1]", border: "border-[#B7C4A1]/40" },
   norma: { icon: Landmark, text: "text-copper", border: "border-copper/40" },
   guia: { icon: Newspaper, text: "text-brand-accent", border: "border-brand-accent/40" },
   pesquisa: { icon: Microscope, text: "text-muted-foreground", border: "border-border" },

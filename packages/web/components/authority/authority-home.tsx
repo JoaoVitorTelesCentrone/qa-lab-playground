@@ -31,7 +31,7 @@ const contents = () => [
 
 async function AuthorsCard() {
   const t = await getT();
-  return <div className="rounded-xl border border-border bg-card p-6">
+  return <div className="rounded border-[6px] border-[#14160F] bg-[#F2A93B] p-6 shadow-[0_18px_0_#14160F] [--card:#F2A93B]">
     <Link href={author.aboutHref} data-testid="author-byline" className={cn("group block rounded-md", focusRing)}>
       <span className="flex -space-x-4">{projectAuthors.map((person) => <Image key={person.name} src={person.photo} alt={message(t, "Foto de {0}", t(person.name))} width={160} height={160} priority unoptimized className="size-20 rounded-full border-2 border-brand-accent bg-card object-cover ring-4 ring-card" />)}</span>
       <span className="mt-5 block text-sm text-muted-foreground">{t("Feito por")}</span>
@@ -48,7 +48,7 @@ export async function AuthorityHome() {
   const released = isSolutionReleased(challenge);
 
   return <main>
-    <section aria-labelledby="hero-title" className="border-b border-border">
+    <section aria-labelledby="hero-title" className="qa-bloco">
       <div className={cn(container, "grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:items-end")}>
         <div className="min-w-0">
           <h1 id="hero-title" className={displayTitle}>
@@ -100,7 +100,7 @@ export async function AuthorityHome() {
         <h2 id="challenge-title" className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{t(challenge.title)}</h2>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{t(challenge.summary)}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/desafio" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-[#14110b] hover:bg-brand-accent/90">{t("Encarar o desafio ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/desafio" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-[#14160F] hover:bg-brand-accent/90">{t("Encarar o desafio ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><CalendarClock className="size-4" aria-hidden="true" />{t(released ? "Solução publicada" : message(t, "Solução em {0}", t(formatRelease(challenge.solutionReleaseAt))))}</span>
         </div>
       </section>}

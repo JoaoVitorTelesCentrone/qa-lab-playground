@@ -21,7 +21,7 @@ export function PageHero({ title, lead, children, aside, className }: {
   aside?: React.ReactNode;
   className?: string;
 }) {
-  return <header className={cn("border-b border-border pb-10 pt-12 sm:pb-14 sm:pt-16", className)}>
+  return <header className={cn("qa-bloco qa-bloco-sangra pb-10 pt-12 sm:pb-14 sm:pt-16", className)}>
     <div className={cn(aside && "grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:items-end")}>
       <div className="min-w-0">
         <h1 className={cn(displayTitle, "max-w-4xl")}>{title}</h1>
@@ -57,5 +57,5 @@ export function ArrowLink({ href, children, className }: { href: string; childre
 }
 
 /** Botões do site: primário cheio e secundário com contorno. */
-export const buttonPrimary = cn("inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-accent px-6 text-base font-bold text-[#14110b] transition-colors hover:bg-brand-accent/90", focusRing);
+export const buttonPrimary = cn("inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90", focusRing);
 export const buttonSecondary = cn("inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-brand-accent/50 px-6 text-base font-bold text-brand-accent transition-colors hover:bg-brand-accent/10", focusRing);

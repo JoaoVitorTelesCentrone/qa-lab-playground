@@ -50,7 +50,7 @@ export default async function BugReportLabPage({ params }: { params: Promise<{ m
         <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{lesson.practice}</p>
         <div className="mt-5">
           <h3 className="text-sm font-semibold">Exemplo</h3>
-          <pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#111614] p-4 text-xs leading-6 text-[#e3eee5] sm:text-sm"><code>{lesson.example}</code></pre>
+          <pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#14160F] p-4 text-xs leading-6 text-[#EEF0E4] sm:text-sm"><code>{lesson.example}</code></pre>
         </div>
       </section>
 

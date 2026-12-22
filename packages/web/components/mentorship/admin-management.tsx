@@ -18,8 +18,8 @@ type LessonContent = { lesson_key: string; video_url: string | null; material_ur
 
 type Props = { cohorts: Cohort[]; people: Person[]; enrollments: Enrollment[]; mentorLinks: MentorLink[]; sessions: Session[]; lessons: Lesson[]; lessonContent: LessonContent[] };
 
-const inputClass = "h-11 w-full rounded-lg border border-white/15 bg-[#101319] px-3 text-sm text-off-white";
-const panelClass = "grid content-start gap-4 rounded-2xl border border-white/10 bg-[#171B21] p-6";
+const inputClass = "h-11 w-full rounded-lg border border-white/15 bg-[#14160F] px-3 text-sm text-off-white";
+const panelClass = "grid content-start gap-4 rounded-2xl border border-white/10 bg-[#1E2118] p-6";
 
 function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (value: string) => void; children: React.ReactNode }) {
   return <label className="grid gap-2 text-sm font-semibold text-off-white">{label}<select required className={inputClass} value={value} onChange={(event) => onChange(event.target.value)}>{children}</select></label>;
@@ -108,7 +108,7 @@ function MentorPanel({ cohorts, people, mentorLinks }: Props) {
     <Select label="Usuario" value={userId} onChange={setUserId}><option value="">Selecione um usuario</option>{people.map((person) => <option key={person.id} value={person.id}>{person.fullName} · {person.email}</option>)}</Select>
     <Select label="Papel na turma" value={role} onChange={setRole}><option value="lead">Mentor principal</option><option value="reviewer">Revisor</option><option value="facilitator">Facilitador</option></Select>
     <Button type="submit" disabled={busy || !cohorts.length || !people.length}>{busy ? "Salvando..." : "Associar mentor"}</Button>
-  </form><Feedback error={error} message={message} /><div className="grid gap-2"><h3 className="text-sm font-bold text-off-white">Associacoes atuais</h3>{mentorLinks.length ? mentorLinks.map((link) => <div key={`${link.cohort_id}:${link.staff_user_id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 p-3 text-sm"><span>{personName(link.staff_user_id)} · {cohortName(link.cohort_id)} · {link.role}</span><Button type="button" variant="outline" disabled={busy} onClick={() => remove(link)}>Remover</Button></div>) : <p className="text-sm text-[#AAB2BC]">Nenhum mentor associado.</p>}</div></div>;
+  </form><Feedback error={error} message={message} /><div className="grid gap-2"><h3 className="text-sm font-bold text-off-white">Associacoes atuais</h3>{mentorLinks.length ? mentorLinks.map((link) => <div key={`${link.cohort_id}:${link.staff_user_id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 p-3 text-sm"><span>{personName(link.staff_user_id)} · {cohortName(link.cohort_id)} · {link.role}</span><Button type="button" variant="outline" disabled={busy} onClick={() => remove(link)}>Remover</Button></div>) : <p className="text-sm text-[#BDC3AE]">Nenhum mentor associado.</p>}</div></div>;
 }
 
 function EnrollmentPanel({ cohorts, people, enrollments }: Props) {
@@ -131,7 +131,7 @@ function EnrollmentPanel({ cohorts, people, enrollments }: Props) {
     <Select label="Aluno e turma" value={id} onChange={selectEnrollment}><option value="">Selecione uma matricula</option>{enrollments.map((row) => <option key={row.id} value={row.id}>{people.find((person) => person.id === row.user_id)?.fullName ?? row.user_id} · {cohorts.find((cohort) => cohort.id === row.cohort_id)?.name ?? row.cohort_id}</option>)}</Select>
     <Select label="Status" value={status} onChange={setStatus}><option value="invited">Convidado</option><option value="active">Ativo</option><option value="paused">Pausado</option><option value="completed">Concluido</option><option value="cancelled">Cancelado</option></Select>
     <Select label="Nivel" value={level} onChange={setLevel}><option value="beginner">Iniciante</option><option value="intermediate">Intermediario</option></Select>
-    {selected && <p className="text-xs text-[#AAB2BC]">Status atual: {selected.status}</p>}<Feedback error={error} message={message} /><Button type="submit" disabled={busy || !id}>{busy ? "Salvando..." : "Atualizar matricula"}</Button>
+    {selected && <p className="text-xs text-[#BDC3AE]">Status atual: {selected.status}</p>}<Feedback error={error} message={message} /><Button type="submit" disabled={busy || !id}>{busy ? "Salvando..." : "Atualizar matricula"}</Button>
   </form>;
 }
 
@@ -151,7 +151,7 @@ function SessionPanel({ cohorts, sessions }: Props) {
   }
   return <form onSubmit={submit} className={panelClass}><h2 className="text-xl font-black text-off-white">Editar encontro</h2>
     <Select label="Encontro" value={id} onChange={selectSession}><option value="">Selecione um encontro</option>{sessions.map((row) => <option key={row.id} value={row.id}>{cohorts.find((cohort) => cohort.id === row.cohort_id)?.name ?? "Turma"} · Semana {row.week_number} · {row.title}</option>)}</Select>
-    <Field label="Titulo" value={form.title} onChange={(title) => setForm({ ...form, title })} /><label className="grid gap-2 text-sm font-semibold text-off-white">Pauta<textarea required rows={4} className="rounded-lg border border-white/15 bg-[#101319] px-3 py-2 text-sm text-off-white" value={form.agenda} onChange={(event) => setForm({ ...form, agenda: event.target.value })} /></label>
+    <Field label="Titulo" value={form.title} onChange={(title) => setForm({ ...form, title })} /><label className="grid gap-2 text-sm font-semibold text-off-white">Pauta<textarea required rows={4} className="rounded-lg border border-white/15 bg-[#14160F] px-3 py-2 text-sm text-off-white" value={form.agenda} onChange={(event) => setForm({ ...form, agenda: event.target.value })} /></label>
     <div className="grid gap-4 sm:grid-cols-2"><Field label="Inicio" type="datetime-local" value={form.startsAt} onChange={(startsAt) => setForm({ ...form, startsAt })} /><Field label="Fim" type="datetime-local" value={form.endsAt} onChange={(endsAt) => setForm({ ...form, endsAt })} /></div>
     <Field label="Link da sala" type="url" value={form.meetingUrl} onChange={(meetingUrl) => setForm({ ...form, meetingUrl })} /><Field label="Link da gravacao" type="url" required={false} value={form.recordingUrl} onChange={(recordingUrl) => setForm({ ...form, recordingUrl })} /><Field label="Gravacao disponivel ate" type="datetime-local" required={false} value={form.recordingAvailableUntil} onChange={(recordingAvailableUntil) => setForm({ ...form, recordingAvailableUntil })} />
     <Feedback error={error} message={message} /><Button type="submit" disabled={busy || !id}>{busy ? "Salvando..." : "Atualizar encontro"}</Button>
@@ -185,11 +185,11 @@ function LessonPanel({ lessons, lessonContent }: Props) {
     finally { setBusy(false); }
   }
   return <form id="conteudo-aulas" onSubmit={submit} className={`${panelClass} scroll-mt-24`}><h2 className="text-xl font-black text-off-white">Publicar aulas</h2>
-    <p className="text-sm leading-6 text-[#AAB2BC]">{videoCount}/{allLessons.length} aulas com vídeo cadastrado. Escolha a aula, confira a prévia e publique.</p>
+    <p className="text-sm leading-6 text-[#BDC3AE]">{videoCount}/{allLessons.length} aulas com vídeo cadastrado. Escolha a aula, confira a prévia e publique.</p>
     <Select label="Aula" value={key} onChange={selectLesson}><option value="">Selecione uma aula</option>{mentorshipThemes.map((item, index) => <optgroup key={item.id} label={`Tema ${index + 1}: ${item.title}`}>{lessons.filter((lesson) => lesson.week >= item.units[0] && lesson.week <= item.units[1]).map((lesson) => <option key={lesson.key} value={lesson.key}>Parte {lesson.week - item.units[0] + 1} · {lesson.title}{lessonContent.some((row) => row.lesson_key === lesson.key && row.video_url) ? " · Vídeo cadastrado" : ""}</option>)}</optgroup>)}<optgroup label="Novas aulas da trilha por módulos">{allLessons.filter((lesson) => lesson.week === 0).map((lesson) => <option key={lesson.key} value={lesson.key}>{lesson.title}{lessonContent.some((row) => row.lesson_key === lesson.key && row.video_url) ? " · Vídeo cadastrado" : ""}</option>)}</optgroup></Select>
-    {selected && <p className="text-xs leading-5 text-[#AAB2BC]">{theme?.title ?? v2Chapter?.module.title} · <a href={lessonHref} target="_blank" rel="noreferrer" className="font-semibold text-mint underline underline-offset-4">Ver página da aula</a></p>}
+    {selected && <p className="text-xs leading-5 text-[#BDC3AE]">{theme?.title ?? v2Chapter?.module.title} · <a href={lessonHref} target="_blank" rel="noreferrer" className="font-semibold text-mint underline underline-offset-4">Ver página da aula</a></p>}
     <Field label="Link do vídeo" type="url" required={false} value={form.videoUrl} onChange={(videoUrl) => setForm({ ...form, videoUrl })} />
-    <p className="-mt-2 text-xs leading-5 text-[#AAB2BC]">YouTube, Vimeo ou link direto de MP4/WebM. Outros players abrem na plataforma de origem.</p>
+    <p className="-mt-2 text-xs leading-5 text-[#BDC3AE]">YouTube, Vimeo ou link direto de MP4/WebM. Outros players abrem na plataforma de origem.</p>
     {form.videoUrl.trim() && <section aria-label="Prévia do vídeo" className="min-w-0 border-y border-white/10 py-4"><h3 className="mb-3 text-sm font-bold text-off-white">Prévia para conferir antes de publicar</h3>{media ? <LessonVideo url={form.videoUrl} title={selected?.title ?? "Prévia da aula"} /> : <p role="alert" className="text-sm text-coral">O link do vídeo é inválido.</p>}</section>}
     <Field label="Link do material (opcional)" type="url" required={false} value={form.materialUrl} onChange={(materialUrl) => setForm({ ...form, materialUrl })} />
     <Select label="Publicação" value={form.status} onChange={(status) => setForm({ ...form, status })}><option value="draft">Rascunho — só no painel</option><option value="published">Publicar para os alunos</option><option value="scheduled">Agendar publicação</option></Select>

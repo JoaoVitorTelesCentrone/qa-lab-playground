@@ -22,7 +22,7 @@ export function LessonReader({ lesson, index, theory, videoUrl, materialUrl, com
         <span className="flex size-9 shrink-0 items-center justify-center border border-white/20 text-sm font-bold tabular-nums text-mint">{String(index + 1).padStart(2, "0")}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-bold text-off-white">{lesson.title}</span>
-          <span className="mt-1 block text-sm leading-6 text-[#C8CFD7]">{lesson.summary}</span>
+          <span className="mt-1 block text-sm leading-6 text-[#BDC3AE]">{lesson.summary}</span>
           {completed && <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-mint"><CheckCircle2 aria-hidden="true" className="size-4" /> Concluído</span>}
         </span>
         <ChevronDown aria-hidden="true" className="mt-2 size-5 shrink-0 text-mint transition-transform group-open:rotate-180" />
@@ -36,23 +36,23 @@ export function LessonReader({ lesson, index, theory, videoUrl, materialUrl, com
               {theory.sections.map((section) => (
                 <section key={section.title}>
                   <h4 className="text-lg font-bold text-off-white">{section.title}</h4>
-                  <p className="mt-3 whitespace-pre-line text-base leading-8 text-[#C8CFD7]">{section.text}</p>
+                  <p className="mt-3 whitespace-pre-line text-base leading-8 text-[#BDC3AE]">{section.text}</p>
                 </section>
               ))}
             </div>
             {showPractice && <div className="mt-10 space-y-8 border-t border-white/10 pt-8">
               <div>
                 <h4 className="text-lg font-bold text-off-white">Exemplo comentado</h4>
-                <div className="mt-3 max-w-[65ch] space-y-4 text-base leading-7 text-[#C8CFD7] [text-wrap:pretty]">
+                <div className="mt-3 max-w-[65ch] space-y-4 text-base leading-7 text-[#BDC3AE] [text-wrap:pretty]">
                   {theory.workedExample.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               </div>
               <div>
                 <h4 className="text-lg font-bold text-off-white">Pratique agora</h4>
-                <p className="mt-3 text-base leading-8 text-[#C8CFD7]">{theory.exercise}</p>
+                <p className="mt-3 text-base leading-8 text-[#BDC3AE]">{theory.exercise}</p>
                 <details className="mt-4 border-t border-white/10 pt-4">
                   <summary className="cursor-pointer font-bold text-mint marker:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">Ver resposta comentada</summary>
-                  <p className="mt-4 text-base leading-8 text-[#C8CFD7]">{theory.answer}</p>
+                  <p className="mt-4 text-base leading-8 text-[#BDC3AE]">{theory.answer}</p>
                 </details>
               </div>
             </div>}

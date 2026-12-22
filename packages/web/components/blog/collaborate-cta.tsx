@@ -20,7 +20,7 @@ export async function CollaborateCta() {
             {t("Se você tem um caso real, uma investigação que rendeu aprendizado ou um tema que faz falta aqui, mande uma mensagem no LinkedIn. A gente escreve junto e publica com seu crédito.")}</p>
         </div>
       </div>
-      <a href={qaLab.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-brand-accent px-6 text-sm font-bold text-[#101715] transition-colors hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <a href={qaLab.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-brand-accent px-6 text-sm font-bold text-[#14160F] transition-colors hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         {t("Mandar mensagem no LinkedIn ")}<ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only">{t("(abre em nova aba)")}</span>
       </a>
     </div>

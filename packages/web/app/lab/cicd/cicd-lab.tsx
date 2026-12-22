@@ -30,7 +30,7 @@ type View = "map" | "mission" | "done";
 
 const levelTone: Record<string, string> = {
   "Iniciante": "text-mint",
-  "Intermediário": "text-[#9BC0F5]",
+  "Intermediário": "text-[#B7C4A1]",
   "Avançado": "text-coral",
 };
 
@@ -103,22 +103,22 @@ export function CicdLab({ initialSolved = [], authed = false, initialLabId }: { 
   const complete = isCicdComplete(solved);
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#0D1117]">
-      <div className="border-b border-white/10 bg-[#12161C]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#14160F]">
+      <div className="border-b border-white/10 bg-[#1E2118]">
         <div className="mx-auto flex max-w-[1500px] flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <button onClick={showTrack} className="flex items-center gap-3 text-left">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-neon text-[#101319]"><Workflow className="size-5" /></span>
+            <span className="flex size-10 items-center justify-center rounded-xl bg-neon text-[#14160F]"><Workflow className="size-5" /></span>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-black text-off-white">Trilha CI/CD</span>
-                <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#8B949E]">Delivery sandbox</span>
+                <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#BDC3AE]">Delivery sandbox</span>
               </div>
-              <p className="mt-0.5 text-[11px] text-[#69737E]">Pipeline simulado · decisões reais de build, teste e deploy</p>
+              <p className="mt-0.5 text-[11px] text-[#7F8C6B]">Pipeline simulado · decisões reais de build, teste e deploy</p>
             </div>
           </button>
           <div className="flex items-center gap-4">
             <div className="min-w-44">
-              <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#69737E]">
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#7F8C6B]">
                 <span>Progresso</span>
                 <span className="text-neon">{solved.length}/{cicdMissions.length}</span>
               </div>
@@ -126,7 +126,7 @@ export function CicdLab({ initialSolved = [], authed = false, initialLabId }: { 
                 <motion.div className="h-full rounded-full bg-neon" initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 0.6, ease: "easeOut" }} />
               </div>
             </div>
-            <Link href="/lab/competencias" className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-bold text-[#AAB2BC] hover:border-mint/30 hover:text-mint">
+            <Link href="/lab/competencias" className="flex h-10 items-center gap-2 rounded-lg border border-white/10 px-3 text-xs font-bold text-[#BDC3AE] hover:border-mint/30 hover:text-mint">
               <ShieldCheck className="size-3.5" />Competências
             </Link>
           </div>
@@ -153,23 +153,23 @@ function TrilhaMap({ solved, percent, complete, onContinue, onOpenModule, onSeeR
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <Link href="/trilhas" className="inline-flex items-center gap-2 text-xs text-[#8B949E] hover:text-mint"><ArrowLeft className="size-3.5" />Todas as trilhas</Link>
+      <Link href="/trilhas" className="inline-flex items-center gap-2 text-xs text-[#BDC3AE] hover:text-mint"><ArrowLeft className="size-3.5" />Todas as trilhas</Link>
 
       <header className="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.2em] text-neon">Trilha · entrega de software</p>
           <TextAnimate text="Trilha CI/CD" type="whipInUp" className="mt-3 text-4xl font-black text-off-white sm:text-5xl" />
-          <p className="mt-4 max-w-2xl leading-7 text-[#AAB2BC]">Dez Labs que percorrem um pipeline de ponta a ponta: do esqueleto do build à validação pós-release. Cada Lab reúne missões práticas e uma leitura comentada.</p>
+          <p className="mt-4 max-w-2xl leading-7 text-[#BDC3AE]">Dez Labs que percorrem um pipeline de ponta a ponta: do esqueleto do build à validação pós-release. Cada Lab reúne missões práticas e uma leitura comentada.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} onClick={complete ? onSeeReport : onContinue} className="inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#101319]">
+            <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} onClick={complete ? onSeeReport : onContinue} className="inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#14160F]">
               {complete ? <><Award className="size-4" />Ver relatório de confiabilidade</> : <>{started ? "Continuar trilha" : "Começar trilha"}<ArrowRight className="size-4" /></>}
             </motion.button>
             {complete && <span className="inline-flex items-center gap-2 rounded-lg border border-neon/30 bg-neon/[.06] px-4 text-sm font-bold text-neon"><CheckCircle2 className="size-4" />Trilha concluída</span>}
           </div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-[#171B21] px-6 py-5 text-center">
+        <div className="rounded-2xl border border-white/10 bg-[#1E2118] px-6 py-5 text-center">
           <p className="text-4xl font-black text-neon"><AnimatedNumber value={percent} />%</p>
-          <p className="mt-1 text-xs text-[#69737E]">{solved.length}/{cicdMissions.length} missões</p>
+          <p className="mt-1 text-xs text-[#7F8C6B]">{solved.length}/{cicdMissions.length} missões</p>
         </div>
       </header>
 
@@ -179,9 +179,9 @@ function TrilhaMap({ solved, percent, complete, onContinue, onOpenModule, onSeeR
           const status = entry.complete ? "done" : entry.started ? "progress" : "todo";
           return (
             <motion.li key={entry.module.id} variants={listItem}>
-              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.995 }} onClick={() => onOpenModule(entry.module.id)} className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition sm:gap-5 ${status === "done" ? "border-neon/30 bg-neon/[.04]" : "border-white/10 bg-[#171B21] hover:border-white/25"}`}>
+              <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.995 }} onClick={() => onOpenModule(entry.module.id)} className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition sm:gap-5 ${status === "done" ? "border-neon/30 bg-neon/[.04]" : "border-white/10 bg-[#1E2118] hover:border-white/25"}`}>
                 <div className="relative flex flex-col items-center">
-                  <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-black ${status === "done" ? "bg-neon text-[#101319]" : status === "progress" ? "bg-[#9BC0F5]/15 text-[#9BC0F5]" : "bg-white/5 text-[#69737E]"}`}>
+                  <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-black ${status === "done" ? "bg-neon text-[#14160F]" : status === "progress" ? "bg-[#B7C4A1]/15 text-[#B7C4A1]" : "bg-white/5 text-[#7F8C6B]"}`}>
                     {status === "done" ? <Check className="size-5" /> : entry.module.index}
                   </span>
                   {index < modules.length - 1 && <span className="absolute top-full h-3 w-px bg-white/10" />}
@@ -190,13 +190,13 @@ function TrilhaMap({ solved, percent, complete, onContinue, onOpenModule, onSeeR
                   <div className="flex items-center gap-2">
                     <p className="text-[10px] font-black uppercase tracking-wider text-neon">Lab {String(entry.module.index).padStart(2, "0")}</p>
                     <h2 className="text-base font-black text-off-white">{entry.module.name}</h2>
-                    {status === "progress" && <span className="rounded-full bg-[#9BC0F5]/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#9BC0F5]">Em curso</span>}
+                    {status === "progress" && <span className="rounded-full bg-[#B7C4A1]/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#B7C4A1]">Em curso</span>}
                   </div>
-                  <p className="mt-1 line-clamp-1 text-sm text-[#8B949E]">{entry.module.summary}</p>
+                  <p className="mt-1 line-clamp-1 text-sm text-[#BDC3AE]">{entry.module.summary}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-xs font-bold text-[#69737E]">{entry.solved}/{entry.total}</span>
-                  {locked ? <Lock className="size-4 text-[#69737E]" /> : <ChevronRight className="size-5 text-[#69737E] transition group-hover:translate-x-0.5 group-hover:text-mint" />}
+                  <span className="text-xs font-bold text-[#7F8C6B]">{entry.solved}/{entry.total}</span>
+                  {locked ? <Lock className="size-4 text-[#7F8C6B]" /> : <ChevronRight className="size-5 text-[#7F8C6B] transition group-hover:translate-x-0.5 group-hover:text-mint" />}
                 </div>
               </motion.button>
             </motion.li>
@@ -220,15 +220,15 @@ function Workspace({ active, solved, onSelectMission, onSolve, onBack, complete,
   return (
     <main className="mx-auto grid max-w-[1500px] gap-6 px-5 py-7 sm:px-8 lg:grid-cols-[280px_1fr]">
       <aside className="space-y-2 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:pr-1">
-        <button onClick={onBack} className="mb-2 inline-flex items-center gap-2 text-xs text-[#8B949E] hover:text-mint"><ArrowLeft className="size-3.5" />Trilha CI/CD</button>
+        <button onClick={onBack} className="mb-2 inline-flex items-center gap-2 text-xs text-[#BDC3AE] hover:text-mint"><ArrowLeft className="size-3.5" />Trilha CI/CD</button>
         {modules.map((entry) => {
           const isActive = entry.module.id === active.moduleId;
           return (
-            <button key={entry.module.id} onClick={() => onSelectMission((entry.missions.find((m) => !solved.includes(m.id)) ?? entry.missions[0]).id)} className={`block w-full rounded-xl border p-3 text-left transition ${isActive ? "border-neon/40 bg-neon/[.05]" : "border-white/10 bg-[#171B21] hover:border-white/20"}`}>
+            <button key={entry.module.id} onClick={() => onSelectMission((entry.missions.find((m) => !solved.includes(m.id)) ?? entry.missions[0]).id)} className={`block w-full rounded-xl border p-3 text-left transition ${isActive ? "border-neon/40 bg-neon/[.05]" : "border-white/10 bg-[#1E2118] hover:border-white/20"}`}>
               <div className="flex items-center gap-2">
-                <span className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[10px] font-black ${entry.complete ? "bg-neon text-[#101319]" : "bg-white/5 text-[#69737E]"}`}>{entry.complete ? <Check className="size-3.5" /> : entry.module.index}</span>
-                <p className={`min-w-0 flex-1 truncate text-sm font-bold ${isActive ? "text-off-white" : "text-[#AAB2BC]"}`}>{entry.module.name}</p>
-                <span className="text-[10px] font-bold text-[#69737E]">{entry.solved}/{entry.total}</span>
+                <span className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[10px] font-black ${entry.complete ? "bg-neon text-[#14160F]" : "bg-white/5 text-[#7F8C6B]"}`}>{entry.complete ? <Check className="size-3.5" /> : entry.module.index}</span>
+                <p className={`min-w-0 flex-1 truncate text-sm font-bold ${isActive ? "text-off-white" : "text-[#BDC3AE]"}`}>{entry.module.name}</p>
+                <span className="text-[10px] font-bold text-[#7F8C6B]">{entry.solved}/{entry.total}</span>
               </div>
             </button>
           );
@@ -239,11 +239,11 @@ function Workspace({ active, solved, onSelectMission, onSolve, onBack, complete,
       <section className="min-w-0">
         {moduleMissions.length > 1 && (
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#69737E]">Lab {String(activeModule?.index ?? 0).padStart(2, "0")} · {moduleMissions.length} missões</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7F8C6B]">Lab {String(activeModule?.index ?? 0).padStart(2, "0")} · {moduleMissions.length} missões</span>
             <div className="flex flex-wrap gap-1.5">
               {moduleMissions.map((mission, index) => (
-                <button key={mission.id} onClick={() => onSelectMission(mission.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${mission.id === active.id ? "border-neon/40 bg-neon/[.06] text-neon" : "border-white/10 text-[#AAB2BC] hover:border-white/25"}`}>
-                  {solved.includes(mission.id) ? <CheckCircle2 className="size-3.5 text-neon" /> : <CircleDot className="size-3.5 text-[#69737E]" />}
+                <button key={mission.id} onClick={() => onSelectMission(mission.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${mission.id === active.id ? "border-neon/40 bg-neon/[.06] text-neon" : "border-white/10 text-[#BDC3AE] hover:border-white/25"}`}>
+                  {solved.includes(mission.id) ? <CheckCircle2 className="size-3.5 text-neon" /> : <CircleDot className="size-3.5 text-[#7F8C6B]" />}
                   {index + 1}
                 </button>
               ))}
@@ -262,9 +262,9 @@ function Workspace({ active, solved, onSelectMission, onSolve, onBack, complete,
 
 function MissionPanel({ mission, module, solved, onSolve }: { mission: CicdMission; module: ReturnType<typeof cicdModules.find>; solved: boolean; onSolve: () => void }) {
   return (
-    <article className="overflow-hidden rounded-3xl border border-white/10 bg-[#12161C]">
+    <article className="overflow-hidden rounded-3xl border border-white/10 bg-[#1E2118]">
       <header className="border-b border-white/10 bg-white/[.02] p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#69737E]">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#7F8C6B]">
           <GitBranch className="size-3.5 text-neon" />
           {module?.name}
           <ChevronRight className="size-3" />
@@ -272,7 +272,7 @@ function MissionPanel({ mission, module, solved, onSolve }: { mission: CicdMissi
           {solved && <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-neon/15 px-2.5 py-1 text-[10px] text-neon"><CheckCircle2 className="size-3" />Resolvido</span>}
         </div>
         <h1 className="mt-4 text-2xl font-black leading-tight text-off-white sm:text-3xl">{mission.title}</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#AAB2BC]">{mission.context}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#BDC3AE]">{mission.context}</p>
       </header>
 
       <div className="p-6 sm:p-8">
@@ -294,7 +294,7 @@ function MissionPanel({ mission, module, solved, onSolve }: { mission: CicdMissi
       <footer className="border-t border-white/5 px-6 pb-6 sm:px-8">
         <div className="mt-5 flex flex-wrap gap-2">
           {mission.competencies.map((item) => (
-            <span key={item} className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-[#AAB2BC]">{item}</span>
+            <span key={item} className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-[#BDC3AE]">{item}</span>
           ))}
         </div>
       </footer>
@@ -331,12 +331,12 @@ function Completion({ solved, onBack, onReset }: { solved: string[]; onBack: () 
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
-      <button onClick={onBack} className="inline-flex items-center gap-2 text-xs text-[#8B949E] hover:text-mint"><ArrowLeft className="size-3.5" />Trilha CI/CD</button>
+      <button onClick={onBack} className="inline-flex items-center gap-2 text-xs text-[#BDC3AE] hover:text-mint"><ArrowLeft className="size-3.5" />Trilha CI/CD</button>
 
       <motion.header initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mt-8 rounded-3xl border border-neon/20 bg-neon/[.04] p-8 text-center">
-        <motion.span initial={{ scale: 0, rotate: -25 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", damping: 12, stiffness: 220, delay: 0.1 }} className="inline-flex size-14 items-center justify-center rounded-2xl bg-neon text-[#101319]">{complete ? <PartyPopper className="size-7" /> : <Award className="size-7" />}</motion.span>
+        <motion.span initial={{ scale: 0, rotate: -25 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", damping: 12, stiffness: 220, delay: 0.1 }} className="inline-flex size-14 items-center justify-center rounded-2xl bg-neon text-[#14160F]">{complete ? <PartyPopper className="size-7" /> : <Award className="size-7" />}</motion.span>
         <TextAnimate text={complete ? "Trilha CI/CD concluída" : "Seu progresso na Trilha CI/CD"} type="calmInUp" className="mt-5 flex-wrap justify-center text-3xl font-black text-off-white sm:text-4xl" />
-        <p className="mx-auto mt-3 max-w-xl leading-7 text-[#AAB2BC]">{complete ? "Você percorreu o pipeline de ponta a ponta. Abaixo está o relatório de confiabilidade — sua evidência de que sabe tomar decisões de entrega." : "Conclua todas as missões para fechar a trilha. Você já pode exportar o que demonstrou até aqui."}</p>
+        <p className="mx-auto mt-3 max-w-xl leading-7 text-[#BDC3AE]">{complete ? "Você percorreu o pipeline de ponta a ponta. Abaixo está o relatório de confiabilidade — sua evidência de que sabe tomar decisões de entrega." : "Conclua todas as missões para fechar a trilha. Você já pode exportar o que demonstrou até aqui."}</p>
       </motion.header>
 
       <motion.div variants={listContainer} initial="hidden" animate="show" className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -345,37 +345,37 @@ function Completion({ solved, onBack, onReset }: { solved: string[]; onBack: () 
         <Stat value={<AnimatedNumber value={competencies.length} />} label="Competências exercitadas" />
       </motion.div>
 
-      <section className="mt-6 rounded-2xl border border-white/10 bg-[#12161C]">
+      <section className="mt-6 rounded-2xl border border-white/10 bg-[#1E2118]">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-          <div className="flex items-center gap-2"><Terminal className="size-4 text-neon" /><span className="font-mono text-xs text-[#8B949E]">relatorio-confiabilidade-cicd.md</span></div>
+          <div className="flex items-center gap-2"><Terminal className="size-4 text-neon" /><span className="font-mono text-xs text-[#BDC3AE]">relatorio-confiabilidade-cicd.md</span></div>
           <div className="flex gap-2">
-            <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-bold text-[#AAB2BC] hover:border-mint/30 hover:text-mint">{copied ? <><Check className="size-3.5 text-neon" />Copiado</> : <><Copy className="size-3.5" />Copiar</>}</button>
-            <button onClick={download} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-bold text-[#AAB2BC] hover:border-mint/30 hover:text-mint"><Download className="size-3.5" />Baixar</button>
+            <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-bold text-[#BDC3AE] hover:border-mint/30 hover:text-mint">{copied ? <><Check className="size-3.5 text-neon" />Copiado</> : <><Copy className="size-3.5" />Copiar</>}</button>
+            <button onClick={download} className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-bold text-[#BDC3AE] hover:border-mint/30 hover:text-mint"><Download className="size-3.5" />Baixar</button>
           </div>
         </div>
-        <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12px] leading-6 text-[#AAB2BC]">{report}</pre>
+        <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12px] leading-6 text-[#BDC3AE]">{report}</pre>
       </section>
 
       {competencies.length > 0 && (
         <section className="mt-6">
-          <h2 className="text-xs font-black uppercase tracking-wider text-[#69737E]">Competências exercitadas</h2>
+          <h2 className="text-xs font-black uppercase tracking-wider text-[#7F8C6B]">Competências exercitadas</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {competencies.map((item) => <span key={item} className="rounded-lg border border-white/10 bg-[#171B21] px-2.5 py-1.5 text-xs text-[#AAB2BC]">{item}</span>)}
+            {competencies.map((item) => <span key={item} className="rounded-lg border border-white/10 bg-[#1E2118] px-2.5 py-1.5 text-xs text-[#BDC3AE]">{item}</span>)}
           </div>
         </section>
       )}
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <button onClick={onBack} className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/10 px-5 text-sm font-bold text-off-white hover:border-mint/30 hover:text-mint">Revisar a trilha</button>
-        <Link href="/lab/competencias" className="inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#101319]"><ShieldCheck className="size-4" />Ver no mapa de competências</Link>
-        {complete && <button onClick={onReset} className="inline-flex h-11 items-center gap-1.5 px-2 text-xs font-bold text-[#69737E] hover:text-coral"><RotateCcw className="size-3.5" />Refazer trilha do zero</button>}
+        <Link href="/lab/competencias" className="inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#14160F]"><ShieldCheck className="size-4" />Ver no mapa de competências</Link>
+        {complete && <button onClick={onReset} className="inline-flex h-11 items-center gap-1.5 px-2 text-xs font-bold text-[#7F8C6B] hover:text-coral"><RotateCcw className="size-3.5" />Refazer trilha do zero</button>}
       </div>
     </main>
   );
 }
 
 function Stat({ value, label }: { value: ReactNode; label: string }) {
-  return <motion.div variants={listItem} className="rounded-2xl border border-white/10 bg-[#171B21] px-5 py-4 text-center"><p className="text-3xl font-black text-neon">{value}</p><p className="mt-1 text-xs text-[#69737E]">{label}</p></motion.div>;
+  return <motion.div variants={listItem} className="rounded-2xl border border-white/10 bg-[#1E2118] px-5 py-4 text-center"><p className="text-3xl font-black text-neon">{value}</p><p className="mt-1 text-xs text-[#7F8C6B]">{label}</p></motion.div>;
 }
 
 // ---------- Componentes de missão ----------
@@ -384,14 +384,14 @@ function MentorNote({ note }: { note: string }) {
   return (
     <div className="mt-5 rounded-2xl border border-neon/20 bg-neon/[.04] p-5">
       <p className="text-xs font-black uppercase tracking-wider text-neon">Revisão comentada</p>
-      <p className="mt-3 text-sm leading-7 text-[#AAB2BC]">{note}</p>
+      <p className="mt-3 text-sm leading-7 text-[#BDC3AE]">{note}</p>
     </div>
   );
 }
 
 function VerifyButton({ disabled, label = "Verificar", onClick }: { disabled?: boolean; label?: string; onClick: () => void }) {
   return (
-    <motion.button whileHover={{ scale: disabled ? 1 : 1.03 }} whileTap={{ scale: disabled ? 1 : 0.96 }} onClick={onClick} disabled={disabled} className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#101319] disabled:cursor-not-allowed disabled:opacity-40">
+    <motion.button whileHover={{ scale: disabled ? 1 : 1.03 }} whileTap={{ scale: disabled ? 1 : 0.96 }} onClick={onClick} disabled={disabled} className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#14160F] disabled:cursor-not-allowed disabled:opacity-40">
       {label}
     </motion.button>
   );
@@ -428,15 +428,15 @@ function OrderMission({ mission, onSolve }: { mission: Extract<CicdMission, { ki
     <div>
       <ol className="space-y-2">
         {order.map((step, index) => (
-          <li key={step.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#171B21] p-3">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/5 text-xs font-black text-[#9BC0F5]">{index + 1}</span>
+          <li key={step.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#1E2118] p-3">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/5 text-xs font-black text-[#B7C4A1]">{index + 1}</span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-off-white">{step.label}</p>
-              {result === false && <p className="mt-0.5 text-[11px] leading-4 text-[#69737E]">{step.hint}</p>}
+              {result === false && <p className="mt-0.5 text-[11px] leading-4 text-[#7F8C6B]">{step.hint}</p>}
             </div>
             <div className="flex flex-col gap-1">
-              <button onClick={() => move(index, -1)} disabled={index === 0} className="flex size-7 items-center justify-center rounded-md border border-white/10 text-[#8B949E] hover:text-mint disabled:opacity-30" aria-label="Subir"><ArrowUp className="size-3.5" /></button>
-              <button onClick={() => move(index, 1)} disabled={index === order.length - 1} className="flex size-7 items-center justify-center rounded-md border border-white/10 text-[#8B949E] hover:text-mint disabled:opacity-30" aria-label="Descer"><ArrowDown className="size-3.5" /></button>
+              <button onClick={() => move(index, -1)} disabled={index === 0} className="flex size-7 items-center justify-center rounded-md border border-white/10 text-[#BDC3AE] hover:text-mint disabled:opacity-30" aria-label="Subir"><ArrowUp className="size-3.5" /></button>
+              <button onClick={() => move(index, 1)} disabled={index === order.length - 1} className="flex size-7 items-center justify-center rounded-md border border-white/10 text-[#BDC3AE] hover:text-mint disabled:opacity-30" aria-label="Descer"><ArrowDown className="size-3.5" /></button>
             </div>
           </li>
         ))}
@@ -460,17 +460,17 @@ function ChoiceList({ options, selected, onSelect, revealed, correctOf }: {
         const verdict = correctOf(option.id);
         const isSelected = selected === option.id;
         const show = revealed && (isSelected || verdict === "correct");
-        const border = !show ? (isSelected ? "border-[#9BC0F5]/50 bg-[#9BC0F5]/[.06]" : "border-white/10 bg-[#171B21] hover:border-white/20")
+        const border = !show ? (isSelected ? "border-[#B7C4A1]/50 bg-[#B7C4A1]/[.06]" : "border-white/10 bg-[#1E2118] hover:border-white/20")
           : verdict === "correct" ? "border-neon/50 bg-neon/[.06]"
-          : verdict === "ok" ? "border-[#F0C040]/50 bg-[#F0C040]/[.06]"
+          : verdict === "ok" ? "border-[#F2A93B]/50 bg-[#F2A93B]/[.06]"
           : "border-coral/50 bg-coral/[.06]";
         return (
           <button key={option.id} role="radio" aria-checked={isSelected} onClick={() => onSelect(option.id)} disabled={revealed} className={`block w-full rounded-xl border p-4 text-left transition ${border} disabled:cursor-default`}>
             <div className="flex items-start gap-3">
-              <span className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-[#9BC0F5]" : "border-white/30"}`}>{isSelected && <span className="size-2 rounded-full bg-[#9BC0F5]" />}</span>
+              <span className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-[#B7C4A1]" : "border-white/30"}`}>{isSelected && <span className="size-2 rounded-full bg-[#B7C4A1]" />}</span>
               <span className="text-sm font-semibold leading-6 text-off-white">{option.label}</span>
             </div>
-            {show && <p className={`mt-2 pl-7 text-xs leading-6 ${verdict === "correct" ? "text-neon" : verdict === "ok" ? "text-[#F0C040]" : "text-coral"}`}>{option.feedback}</p>}
+            {show && <p className={`mt-2 pl-7 text-xs leading-6 ${verdict === "correct" ? "text-neon" : verdict === "ok" ? "text-[#F2A93B]" : "text-coral"}`}>{option.feedback}</p>}
           </button>
         );
       })}
@@ -509,10 +509,10 @@ function YamlMission({ mission, onSolve }: { mission: Extract<CicdMission, { kin
 
   return (
     <div>
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0A0D12] focus-within:border-mint/30">
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#14160F] focus-within:border-mint/30">
         <div className="flex items-center justify-between border-b border-white/10 bg-white/[.03] px-4 py-2">
-          <div className="flex items-center gap-2"><Terminal className="size-3.5 text-[#69737E]" /><span className="font-mono text-[11px] text-[#8B949E]">.github/workflows/ci.yml</span></div>
-          <button onClick={() => { setText(mission.yaml); setResult(null); }} className="inline-flex items-center gap-1 text-[11px] text-[#69737E] hover:text-mint"><RotateCcw className="size-3" />Restaurar</button>
+          <div className="flex items-center gap-2"><Terminal className="size-3.5 text-[#7F8C6B]" /><span className="font-mono text-[11px] text-[#BDC3AE]">.github/workflows/ci.yml</span></div>
+          <button onClick={() => { setText(mission.yaml); setResult(null); }} className="inline-flex items-center gap-1 text-[11px] text-[#7F8C6B] hover:text-mint"><RotateCcw className="size-3" />Restaurar</button>
         </div>
         <textarea
           value={text}
@@ -520,13 +520,13 @@ function YamlMission({ mission, onSolve }: { mission: Extract<CicdMission, { kin
           spellCheck={false}
           rows={Math.max(8, text.split("\n").length + 1)}
           aria-label="Editor do workflow YAML"
-          className="block w-full resize-y bg-transparent px-4 py-3 font-mono text-[12px] leading-6 text-[#AAB2BC] outline-none"
+          className="block w-full resize-y bg-transparent px-4 py-3 font-mono text-[12px] leading-6 text-[#BDC3AE] outline-none"
         />
       </div>
-      <p className="mt-3 text-xs leading-6 text-[#69737E]">💡 {mission.bugHint}</p>
+      <p className="mt-3 text-xs leading-6 text-[#7F8C6B]">💡 {mission.bugHint}</p>
       <VerifyButton onClick={validate} label="Validar workflow" />
       {result && !result.solved && (
-        <p className="mt-4 inline-flex items-start gap-2 text-sm text-coral"><RotateCcw className="mt-0.5 size-4 shrink-0" /><span>{result.message} <span className="text-[#69737E]">({result.passed}/{result.total} checagens passaram)</span></span></p>
+        <p className="mt-4 inline-flex items-start gap-2 text-sm text-coral"><RotateCcw className="mt-0.5 size-4 shrink-0" /><span>{result.message} <span className="text-[#7F8C6B]">({result.passed}/{result.total} checagens passaram)</span></span></p>
       )}
       {solved && (
         <div className="mt-4">
@@ -553,7 +553,7 @@ function DecisionMission({ mission, onSolve }: { mission: Extract<CicdMission, {
         correctOf={(id) => { const v = mission.options.find((o) => o.id === id)?.verdict; return v === "best" ? "correct" : v === "ok" ? "ok" : "wrong"; }}
       />
       <VerifyButton disabled={!selected} onClick={() => { setRevealed(true); if (best) onSolve(); }} label="Tomar decisão" />
-      {revealed && !best && <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#F0C040]"><RotateCcw className="size-4" />Há uma decisão melhor para conter o impacto. Releia os trade-offs e tente outra.</p>}
+      {revealed && !best && <p className="mt-4 inline-flex items-center gap-2 text-sm text-[#F2A93B]"><RotateCcw className="size-4" />Há uma decisão melhor para conter o impacto. Releia os trade-offs e tente outra.</p>}
     </div>
   );
 }
@@ -575,12 +575,12 @@ function GateMission({ mission, onSolve }: { mission: Extract<CicdMission, { kin
           const isSelected = selected.includes(option.id);
           const show = revealed;
           const correctChoice = option.recommended === isSelected;
-          const border = !show ? (isSelected ? "border-mint/40 bg-mint/[.05]" : "border-white/10 bg-[#171B21] hover:border-white/20")
+          const border = !show ? (isSelected ? "border-mint/40 bg-mint/[.05]" : "border-white/10 bg-[#1E2118] hover:border-white/20")
             : correctChoice ? "border-neon/40 bg-neon/[.05]" : "border-coral/40 bg-coral/[.05]";
           return (
             <button key={option.id} aria-pressed={isSelected} onClick={() => toggle(option.id)} disabled={revealed} className={`block w-full rounded-xl border p-4 text-left transition ${border} disabled:cursor-default`}>
               <div className="flex items-start gap-3">
-                <span className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border ${isSelected ? "border-mint bg-mint text-[#101319]" : "border-white/30"}`}>{isSelected && <Check className="size-3" />}</span>
+                <span className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border ${isSelected ? "border-mint bg-mint text-[#14160F]" : "border-white/30"}`}>{isSelected && <Check className="size-3" />}</span>
                 <div className="min-w-0">
                   <span className="text-sm font-semibold leading-6 text-off-white">{option.label}</span>
                   {show && <p className={`mt-1 text-xs leading-6 ${option.recommended ? "text-neon" : "text-coral"}`}>{option.recommended ? "Recomendado · " : "Deixe de fora · "}{option.feedback}</p>}
@@ -592,7 +592,7 @@ function GateMission({ mission, onSolve }: { mission: Extract<CicdMission, { kin
       </div>
       <VerifyButton disabled={!selected.length} onClick={() => { setRevealed(true); if (result.solved) onSolve(); }} label="Avaliar gates" />
       {revealed && (
-        <p className={`mt-4 text-sm ${result.solved ? "text-neon" : "text-[#F0C040]"}`}>
+        <p className={`mt-4 text-sm ${result.solved ? "text-neon" : "text-[#F2A93B]"}`}>
           {result.matched}/{result.total} decisões corretas. {result.solved ? "Conjunto equilibrado." : "Ajuste as marcações usando o feedback e avalie de novo."}
         </p>
       )}
@@ -602,14 +602,14 @@ function GateMission({ mission, onSolve }: { mission: Extract<CicdMission, { kin
 
 function LogView({ lines, label = "build.log", tone = "log" }: { lines: string[]; label?: string; tone?: "log" | "yaml" }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0A0D12]">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#14160F]">
       <div className="flex items-center gap-2 border-b border-white/10 bg-white/[.03] px-4 py-2">
-        <Terminal className="size-3.5 text-[#69737E]" />
-        <span className="font-mono text-[11px] text-[#8B949E]">{label}</span>
+        <Terminal className="size-3.5 text-[#7F8C6B]" />
+        <span className="font-mono text-[11px] text-[#BDC3AE]">{label}</span>
       </div>
       <pre className="overflow-x-auto px-4 py-3 font-mono text-[12px] leading-6">
         {lines.map((line, index) => (
-          <div key={index} className={tone === "yaml" ? "text-[#AAB2BC]" : line.includes("error") || line.includes("Error") || line.includes("crashed") ? "text-coral" : line.includes("warn") ? "text-[#F0C040]" : "text-[#8B949E]"}>
+          <div key={index} className={tone === "yaml" ? "text-[#BDC3AE]" : line.includes("error") || line.includes("Error") || line.includes("crashed") ? "text-coral" : line.includes("warn") ? "text-[#F2A93B]" : "text-[#BDC3AE]"}>
             {line || " "}
           </div>
         ))}

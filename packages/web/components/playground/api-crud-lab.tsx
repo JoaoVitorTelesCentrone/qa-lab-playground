@@ -43,7 +43,7 @@ export function ApiCrudLab() {
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <section className="rounded-lg border border-white/10 bg-card p-5">
           <div className="flex flex-wrap gap-2">
-            <button onClick={login} className="rounded-lg bg-neon px-3 py-2 text-sm font-black text-[#101319]">Login API</button>
+            <button onClick={login} className="rounded-lg bg-neon px-3 py-2 text-sm font-black text-[#14160F]">Login API</button>
             <button onClick={() => call("Reset", "/api/test/reset", { method: "POST" })} className="rounded-lg border border-white/10 px-3 py-2 text-sm font-bold">Reset</button>
             <button onClick={() => call("Listar", "/api/bookings?page=1&perPage=5&sort=firstname")} className="rounded-lg border border-white/10 px-3 py-2 text-sm font-bold">GET</button>
             <button onClick={() => call("Criar", "/api/bookings", { method: "POST", body: JSON.stringify(sampleBooking) })} className="rounded-lg border border-white/10 px-3 py-2 text-sm font-bold">POST</button>
@@ -51,8 +51,8 @@ export function ApiCrudLab() {
             <button onClick={() => call("Delete", "/api/bookings/1", { method: "DELETE" })} className="rounded-lg border border-white/10 px-3 py-2 text-sm font-bold">DELETE</button>
             <button onClick={() => call("Docs", "/api/docs")} className="rounded-lg border border-white/10 px-3 py-2 text-sm font-bold">Docs</button>
           </div>
-          <p className="mt-4 text-xs text-[#8B949E]">Token: <span className="font-mono text-mint">{token || "nao autenticado"}</span></p>
-          <pre className="mt-4 max-h-[460px] overflow-auto rounded-lg bg-[#101319] p-4 text-xs leading-5 text-[#DDE6EE]" data-testid="api-output">{output}</pre>
+          <p className="mt-4 text-xs text-[#BDC3AE]">Token: <span className="font-mono text-mint">{token || "nao autenticado"}</span></p>
+          <pre className="mt-4 max-h-[460px] overflow-auto rounded-lg bg-[#14160F] p-4 text-xs leading-5 text-[#EEF0E4]" data-testid="api-output">{output}</pre>
         </section>
         <LabBrief items={["POST /api/bookings retorna 201.", "PUT, PATCH e DELETE exigem Authorization.", "Reset restaura massa de teste.", "Modo ?bug=delete-without-auth demonstra autorizacao quebrada."]} />
       </div>

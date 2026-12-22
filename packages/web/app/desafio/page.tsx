@@ -31,7 +31,7 @@ export default function ChallengePage() {
         <ol className="mt-4 grid gap-3">{challenge.start.map((step, index) => <li key={step} className="flex gap-3 text-muted-foreground">
           <span className="font-display text-2xl leading-none text-brand-accent">{String(index + 1).padStart(2, "0")}</span><span className="leading-7">{step}</span>
         </li>)}</ol>
-        <Link href={challenge.labHref} data-event="start_lab" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-[#14110b] hover:bg-brand-accent/90">Open the lab <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        <Link href={challenge.labHref} data-event="start_lab" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-[#14160F] hover:bg-brand-accent/90">Open the lab <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </div>
       <aside className="self-start rounded-lg border border-border bg-card p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold"><Bug className="size-4 text-brand-accent" aria-hidden="true" />{challenge.bugCount} bugs hidden in</h2>

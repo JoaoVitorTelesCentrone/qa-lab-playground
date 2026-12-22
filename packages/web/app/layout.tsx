@@ -32,7 +32,7 @@ const baseMetadata: Metadata = {
   twitter: { card: "summary_large_image", title: LABS_ENABLED ? "QA Lab — Aprenda QA na prática" : "QA Lab — Conteúdo sobre qualidade de software", description: LABS_ENABLED ? "Teste sistemas, investigue falhas e construa evidências do que você sabe fazer." : "Artigos e projetos sobre qualidade de software e automação de testes." },
 };
 
-export const viewport: Viewport = { themeColor: "#131313", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#14160F", colorScheme: "dark" };
 
 export async function generateMetadata() { return translateMetadata(baseMetadata, await getT()); }
 

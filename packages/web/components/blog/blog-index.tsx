@@ -67,7 +67,7 @@ export function BlogIndex({ sections, featured }: Props) {
   const showFilters = totalArticles > FILTERS_MIN_ARTICLES;
   return (
     <div>
-      <header className="qa-editorial-home-hero">
+      <header className="qa-editorial-home-hero qa-bloco qa-bloco-sangra">
         <div>
           <h1 className={displayTitle}>{t("Aprenda QA investigando situações reais")}</h1>
           <p>{t(LABS_ENABLED ? "Este caderno transforma perguntas de qualidade em exemplos, passos de investigação e práticas que você pode levar para o QA Lab." : "Este caderno transforma perguntas de qualidade em exemplos, passos de investigação e práticas que você pode aplicar no seu trabalho.")}</p>

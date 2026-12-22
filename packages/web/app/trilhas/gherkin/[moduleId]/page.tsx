@@ -51,7 +51,7 @@ export default async function GherkinLabPage({ params }: { params: Promise<{ mod
         <div className="mt-5">
           <h3 className="text-sm font-semibold">Exemplo</h3>
           <p className="mt-1 text-xs text-muted-foreground">Leia como especificação primeiro; automatize só depois que o exemplo fizer sentido para o time.</p>
-          <pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#0c1210] p-4 text-xs leading-6 text-[#e3eee5] sm:text-sm"><code>{lesson.code}</code></pre>
+          <pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#14160F] p-4 text-xs leading-6 text-[#EEF0E4] sm:text-sm"><code>{lesson.code}</code></pre>
         </div>
       </section>
 

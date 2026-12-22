@@ -28,12 +28,12 @@ export default function EstudosPage() {
           <h1 className="mt-6 max-w-4xl text-4xl font-black leading-tight text-off-white sm:text-6xl">
             Estude exatamente o que voce pratica no QA Lab.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-[#AAB2BC]">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-[#BDC3AE]">
             Cada trilha junta explicacao curta, artigo de apoio, discussao de comunidade e um exercicio
             real para transformar leitura em entrega.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="#trilhas" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#101319]">
+            <Link href="#trilhas" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#14160F]">
               Ver trilhas
               <ArrowRight className="size-4" />
             </Link>
@@ -50,9 +50,9 @@ export default function EstudosPage() {
             ["6", "artigos conectados"],
             ["3", "debates iniciais"],
           ].map(([value, label]) => (
-            <div key={label} className="rounded-lg border border-white/10 bg-[#171B21] p-5">
+            <div key={label} className="rounded-lg border border-white/10 bg-[#1E2118] p-5">
               <p className="text-3xl font-black text-mint">{value}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[#8B949E]">{label}</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-[#BDC3AE]">{label}</p>
             </div>
           ))}
         </div>
@@ -71,18 +71,18 @@ export default function EstudosPage() {
           {studyTracks.map((track) => {
             const trackPosts = getTrackPosts(track);
             return (
-              <article key={track.id} className="rounded-lg border border-white/10 bg-[#171B21] p-6">
+              <article key={track.id} className="rounded-lg border border-white/10 bg-[#1E2118] p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${levelStyle[track.level]}`}>
                     {track.level}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B949E]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BDC3AE]">
                     <Clock3 className="size-3.5" />
                     {track.duration}
                   </span>
                 </div>
                 <h3 className="mt-5 text-2xl font-black text-off-white">{track.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#AAB2BC]">{track.summary}</p>
+                <p className="mt-3 text-sm leading-7 text-[#BDC3AE]">{track.summary}</p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {track.focus.map((item) => (
@@ -95,7 +95,7 @@ export default function EstudosPage() {
                 <div className="mt-6 rounded-lg border border-mint/15 bg-mint/[.04] p-4">
                   <div className="flex items-start gap-3">
                     <Target className="mt-0.5 size-4 shrink-0 text-mint" />
-                    <p className="text-sm leading-6 text-[#AAB2BC]">{track.checkpoint}</p>
+                    <p className="text-sm leading-6 text-[#BDC3AE]">{track.checkpoint}</p>
                   </div>
                 </div>
 
@@ -108,7 +108,7 @@ export default function EstudosPage() {
                   ))}
                 </div>
 
-                <Link href={track.exerciseHref} className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-4 text-sm font-black text-[#101319]">
+                <Link href={track.exerciseHref} className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-4 text-sm font-black text-[#14160F]">
                   {track.exerciseLabel}
                   <ArrowRight className="size-4" />
                 </Link>
@@ -126,12 +126,12 @@ export default function EstudosPage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-neon">Curso completo</p>
             </div>
             <h2 className="mt-4 text-3xl font-black text-off-white">Cypress do zero à arquitetura de suíte</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-[#AAB2BC]">
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-[#BDC3AE]">
               Trilha de 8 semanas com fundamentos, intercept, API, autenticação, CI/CD, BDD, component testing,
               acessibilidade, relatórios, flakiness e IA aplicada à automação.
             </p>
           </div>
-          {MENTORSHIP_ENABLED && <Link href="/cursos" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#101319]">
+          {MENTORSHIP_ENABLED && <Link href="/cursos" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-neon px-5 text-sm font-black text-[#14160F]">
             Abrir catálogo
             <ArrowRight className="size-4" />
           </Link>}
@@ -148,7 +148,7 @@ export default function EstudosPage() {
         </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {featuredPosts.map((post) => (
-            <Link key={post.slug} href={`/estudos/${post.slug}`} className="flex min-h-64 flex-col rounded-lg border border-white/10 bg-[#171B21] p-5 transition hover:border-mint/35">
+            <Link key={post.slug} href={`/estudos/${post.slug}`} className="flex min-h-64 flex-col rounded-lg border border-white/10 bg-[#1E2118] p-5 transition hover:border-mint/35">
               <div className="flex flex-wrap gap-2">
                 {post.tags.slice(0, 2).map((tag) => (
                   <Badge key={tag} variant="ghost" className="px-0 normal-case tracking-normal">
@@ -157,7 +157,7 @@ export default function EstudosPage() {
                 ))}
               </div>
               <h3 className="mt-4 text-lg font-black leading-snug text-off-white">{post.titulo}</h3>
-              <p className="mt-3 flex-1 text-sm leading-6 text-[#8B949E]">{post.resumo}</p>
+              <p className="mt-3 flex-1 text-sm leading-6 text-[#BDC3AE]">{post.resumo}</p>
               <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-mint">
                 {post.publishedAt ? `${formatDate(post.publishedAt)} - ` : ""}{post.tempoLeitura} min
               </p>
@@ -173,7 +173,7 @@ export default function EstudosPage() {
         </div>
         <div className="mt-7 grid gap-4">
           {discussionPrompts.map((prompt) => (
-            <article key={prompt.id} className="grid gap-4 rounded-lg border border-white/10 bg-[#171B21] p-5 md:grid-cols-[1fr_auto] md:items-center">
+            <article key={prompt.id} className="grid gap-4 rounded-lg border border-white/10 bg-[#1E2118] p-5 md:grid-cols-[1fr_auto] md:items-center">
               <div>
                 <div className="flex flex-wrap gap-2">
                   {prompt.tags.map((tag) => (
@@ -183,10 +183,10 @@ export default function EstudosPage() {
                   ))}
                 </div>
                 <h3 className="mt-4 text-xl font-black text-off-white">{prompt.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#AAB2BC]">{prompt.summary}</p>
+                <p className="mt-2 text-sm leading-6 text-[#BDC3AE]">{prompt.summary}</p>
               </div>
               <div className="flex items-center gap-3 md:justify-end">
-                <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-bold text-[#AAB2BC]">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-bold text-[#BDC3AE]">
                   <MessageSquareText className="size-4 text-mint" />
                   {prompt.replies}
                 </span>
@@ -205,7 +205,7 @@ export default function EstudosPage() {
           <Sparkles className="mt-1 size-5 shrink-0 text-neon" />
           <div>
             <h2 className="text-xl font-black text-off-white">Formato recomendado de estudo</h2>
-            <p className="mt-2 text-sm leading-7 text-[#AAB2BC]">
+            <p className="mt-2 text-sm leading-7 text-[#BDC3AE]">
               Leia um artigo, execute o exercicio indicado, registre sua entrega e volte para responder uma discussao.
               O objetivo e criar repertorio pratico, nao acumular teoria solta.
             </p>

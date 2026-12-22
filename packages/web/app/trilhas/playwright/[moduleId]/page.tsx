@@ -40,7 +40,7 @@ export default async function PlaywrightLabPage({ params }: { params: Promise<{ 
 
       <section className="border-y border-border py-6">
         <h2 className="text-lg font-bold">Prática</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{lesson.practice}</p>
-        <div className="mt-5"><h3 className="text-sm font-semibold">Exemplo de código</h3><p className="mt-1 text-xs text-muted-foreground">Adapte ao projeto criado por você e confira os locators no navegador.</p><pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#0c1210] p-4 text-xs leading-6 text-[#e3eee5] sm:text-sm"><code>{lesson.code}</code></pre></div>
+        <div className="mt-5"><h3 className="text-sm font-semibold">Exemplo de código</h3><p className="mt-1 text-xs text-muted-foreground">Adapte ao projeto criado por você e confira os locators no navegador.</p><pre className="mt-3 max-h-[30rem] overflow-auto border border-border bg-[#14160F] p-4 text-xs leading-6 text-[#EEF0E4] sm:text-sm"><code>{lesson.code}</code></pre></div>
       </section>
 
       <section className="grid gap-8 py-7 md:grid-cols-2"><div><h2 className="text-lg font-bold">O que entregar</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{lesson.deliverable}</p></div><div><h2 className="text-lg font-bold">Revise antes de concluir</h2><ul className="mt-3 grid gap-2">{lesson.checklist.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-muted-foreground"><span className="text-primary" aria-hidden="true">□</span><span>{item}</span></li>)}</ul></div></section>

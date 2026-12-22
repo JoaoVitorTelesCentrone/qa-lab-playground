@@ -47,7 +47,7 @@ export default function UpdatePasswordPage() {
 
   function passwordField(label: string, value: string, onChange: (value: string) => void, describedBy?: string) {
     return (
-      <label className="block text-sm font-bold text-[#D9DEE4]">
+      <label className="block text-sm font-bold text-[#EEF0E4]">
         {label}
         <div className="relative mt-2">
           <input
@@ -59,9 +59,9 @@ export default function UpdatePasswordPage() {
             onChange={(event) => onChange(event.target.value)}
             aria-describedby={describedBy}
             aria-invalid={value.length > 0 && (describedBy ? !passwordReady : !passwordsMatch)}
-            className="w-full rounded-xl bg-[#101319] px-3 py-3 pr-12 text-base text-off-white outline-none ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-mint"
+            className="w-full rounded-xl bg-[#14160F] px-3 py-3 pr-12 text-base text-off-white outline-none ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-mint"
           />
-          <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Ocultar senhas" : "Mostrar senhas"} aria-pressed={showPassword} className="absolute right-2 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#8B949E] hover:bg-white/5 hover:text-off-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
+          <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Ocultar senhas" : "Mostrar senhas"} aria-pressed={showPassword} className="absolute right-2 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#BDC3AE] hover:bg-white/5 hover:text-off-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint">
             {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>
         </div>
@@ -71,15 +71,15 @@ export default function UpdatePasswordPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-md items-center px-5 py-12">
-      <form onSubmit={submit} className="w-full rounded-2xl bg-[#171B21] p-6 shadow-[0_22px_65px_-24px_rgba(0,0,0,.72)] sm:p-8">
+      <form onSubmit={submit} className="w-full rounded-2xl bg-[#1E2118] p-6 shadow-[0_22px_65px_-24px_rgba(0,0,0,.72)] sm:p-8">
         <h1 className="text-3xl font-black tracking-[-0.03em] text-off-white">Crie uma nova senha</h1>
-        <p className="mt-3 text-sm leading-6 text-[#AAB2BC]">Atenda aos critérios abaixo e evite reutilizar uma senha de outro serviço.</p>
+        <p className="mt-3 text-sm leading-6 text-[#BDC3AE]">Atenda aos critérios abaixo e evite reutilizar uma senha de outro serviço.</p>
         <div className="mt-7 space-y-4">
           {passwordField("Nova senha", password, setPassword, "update-password-requirements")}
           <PasswordRequirements password={password} id="update-password-requirements" />
           {passwordField("Confirmar nova senha", confirmPassword, setConfirmPassword)}
         </div>
-        <button type="submit" disabled={!configured || loading || !passwordReady || !passwordsMatch} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-neon px-4 py-3 text-sm font-black text-[#101319] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon disabled:cursor-not-allowed disabled:opacity-40">
+        <button type="submit" disabled={!configured || loading || !passwordReady || !passwordsMatch} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-neon px-4 py-3 text-sm font-black text-[#14160F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon disabled:cursor-not-allowed disabled:opacity-40">
           {loading ? <Loader2 className="size-4 animate-spin" /> : <CheckCircle2 className="size-4" />}
           {loading ? "Atualizando..." : "Atualizar senha"}
         </button>

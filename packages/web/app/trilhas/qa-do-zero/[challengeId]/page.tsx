@@ -23,30 +23,30 @@ export default async function QaDoZeroChallengePage({ params }: { params: Promis
 
     <section className="mt-8">
       <h2 className="text-sm font-bold text-mint">Contexto</h2>
-      <p className="mt-2 text-base leading-7 text-[#D9DEE4]">{challenge.context}</p>
+      <p className="mt-2 text-base leading-7 text-[#EEF0E4]">{challenge.context}</p>
 
       <div className="mt-6 border-t border-white/10 pt-6">
         <h2 className="text-lg font-black text-off-white">Sua missão</h2>
-        <p className="mt-2 text-base leading-7 text-[#D9DEE4]">{challenge.prompt}</p>
+        <p className="mt-2 text-base leading-7 text-[#EEF0E4]">{challenge.prompt}</p>
       </div>
 
       <div className="mt-6 rounded-xl border border-mint/20 bg-mint/[.05] p-5">
         <h2 className="text-sm font-bold text-mint">O que entregar</h2>
-        <p className="mt-2 text-sm leading-6 text-[#D9DEE4]">{challenge.deliverable}</p>
+        <p className="mt-2 text-sm leading-6 text-[#EEF0E4]">{challenge.deliverable}</p>
       </div>
     </section>
 
-    <details className="mt-8 rounded-xl border border-white/10 bg-[#171B21] p-5">
+    <details className="mt-8 rounded-xl border border-white/10 bg-[#1E2118] p-5">
       <summary className="cursor-pointer text-sm font-bold text-off-white">Ver roteiro sugerido</summary>
       <ol className="mt-4 grid gap-3 border-t border-white/10 pt-4">
-        {instructions.map((item, index) => <li key={item} className="flex gap-3 text-sm leading-6 text-[#AAB2BC]"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-mint/10 font-mono text-xs font-black text-mint">{index + 1}</span>{item}</li>)}
+        {instructions.map((item, index) => <li key={item} className="flex gap-3 text-sm leading-6 text-[#BDC3AE]"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-mint/10 font-mono text-xs font-black text-mint">{index + 1}</span>{item}</li>)}
       </ol>
     </details>
 
     <section className="mt-8">
       <h2 className="text-lg font-black text-off-white">Confira sua resposta</h2>
       <div className="mt-4 grid gap-3">
-        {challenge.rubric.map((item) => <p key={item} className="flex gap-3 text-sm leading-6 text-[#AAB2BC]"><CheckCircle2 className="mt-1 size-4 shrink-0 text-neon" />{item}</p>)}
+        {challenge.rubric.map((item) => <p key={item} className="flex gap-3 text-sm leading-6 text-[#BDC3AE]"><CheckCircle2 className="mt-1 size-4 shrink-0 text-neon" />{item}</p>)}
       </div>
     </section>
 

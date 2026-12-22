@@ -48,9 +48,9 @@ export interface Blog2Props {
 
 // Tons escuros mantêm a leitura próxima às outras páginas; a borda indica a cor.
 const colorVariants = [
-  "border-primary/40 bg-card hover:bg-[#22352A]",
-  "border-steel/50 bg-card hover:bg-[#1E3037]",
-  "border-copper/45 bg-card hover:bg-[#352B25]",
+  "border-primary/40 bg-card hover:bg-[#272B1F]",
+  "border-steel/50 bg-card hover:bg-[#272B1F]",
+  "border-copper/45 bg-card hover:bg-[#272B1F]",
 ];
 
 export default function Blog2({

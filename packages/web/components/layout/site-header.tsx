@@ -6,7 +6,7 @@ import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { FlaskConical, FolderOpen, LogOut, Menu, Search, UserRound } from "lucide-react";
+import { FolderOpen, LogOut, Menu, Search, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -38,9 +38,9 @@ const items = () => MENTORSHIP_ENABLED ? [...NAV, MENTORSHIP] : NAV;
 
 // Item ativo: sublinhado na linha de base do header (DESIGN.md), não pílula.
 const topItem = (active: boolean) => cn(
-  "relative inline-flex h-11 items-center gap-1 px-3 text-sm font-medium transition-colors",
-  "after:absolute after:inset-x-3 after:-bottom-[11px] after:h-0.5 after:bg-primary after:transition-opacity",
-  active ? "text-foreground after:opacity-100" : "text-muted-foreground after:opacity-0 hover:text-foreground",
+  "relative inline-flex h-11 items-center gap-1 px-3 font-display text-lg uppercase transition-colors",
+  "after:absolute after:inset-x-3 after:-bottom-[11px] after:h-0.5 after:bg-[#F2A93B] after:transition-opacity",
+  active ? "text-[#F2A93B] after:opacity-100" : "text-foreground after:opacity-0 hover:text-primary",
 );
 
 function MobileLink({ item, pathname, onNavigate }: { item: NavLink; pathname: string; onNavigate: () => void }) {
@@ -80,8 +80,8 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex h-11 shrink-0 items-center gap-2.5" aria-label={t("QA Lab, início")}>
-            <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
-            <span className="text-lg font-semibold tracking-[-0.02em]">{t("QA Lab")}</span>
+            <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M8 0h10v3h-2v8l9 15a2.6 2.6 0 0 1-2.3 4H3.3A2.6 2.6 0 0 1 1 26l9-15V3H8z" fill="var(--field-green)" /></svg>
+            <span className="font-display text-3xl leading-none">{t("QA Lab")}</span>
           </Link>
 
           <nav className="hidden items-center lg:flex" aria-label={t("Navegação principal")}>
@@ -102,8 +102,8 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="qa-site-header-menu flex w-[min(320px,88vw)] flex-col gap-6 overflow-y-auto p-5">
               <SheetTitle className="flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground"><FlaskConical className="size-4" aria-hidden="true" /></span>
-                <span className="text-lg font-semibold">{t("QA Lab")}</span>
+                <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M8 0h10v3h-2v8l9 15a2.6 2.6 0 0 1-2.3 4H3.3A2.6 2.6 0 0 1 1 26l9-15V3H8z" fill="var(--field-green)" /></svg>
+                <span className="font-display text-3xl leading-none">{t("QA Lab")}</span>
               </SheetTitle>
               <SheetDescription className="sr-only">{t("Páginas do QA Lab.")}</SheetDescription>
 

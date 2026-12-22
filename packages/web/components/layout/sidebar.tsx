@@ -40,7 +40,7 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="hidden lg:flex h-full w-14 xl:w-60 flex-col items-center border-r border-[#30363D] bg-[#0D1117] py-5 animate-slide-in-left shrink-0 relative overflow-hidden">
+      <aside className="hidden lg:flex h-full w-14 xl:w-60 flex-col items-center border-r border-[#454B39] bg-[#14160F] py-5 animate-slide-in-left shrink-0 relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-mint/[0.06] to-transparent pointer-events-none" />
 
         <Link href="/" className="mb-7 flex items-center gap-3 px-3.5 relative z-10 w-full">
@@ -69,14 +69,14 @@ export function Sidebar() {
                       "group relative flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-all duration-150",
                       active
                         ? "bg-mint/10 text-mint border border-mint/20"
-                        : "text-[#8B949E] hover:bg-[#161B22] hover:text-[#F0F6FC] border border-transparent"
+                        : "text-[#BDC3AE] hover:bg-[#1E2118] hover:text-[#EEF0E4] border border-transparent"
                     )}
                   >
                     {active && (
                       <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 rounded-full bg-mint" />
                     )}
                     <div className="relative shrink-0">
-                      <item.icon className={cn("size-[15px]", active ? "text-mint" : "text-[#8B949E] group-hover:text-[#F0F6FC]")} />
+                      <item.icon className={cn("size-[15px]", active ? "text-mint" : "text-[#BDC3AE] group-hover:text-[#EEF0E4]")} />
                       {active && (
                         <span className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-mint animate-pulse-dot" />
                       )}
@@ -84,7 +84,7 @@ export function Sidebar() {
                     <span className="hidden xl:block">{item.label}</span>
                   </Link>
                 </TooltipTrigger>
-                <TooltipContent side="right" className="xl:hidden bg-[#1A1D23] border-[#30363D] text-[#F0F6FC] text-xs">
+                <TooltipContent side="right" className="xl:hidden bg-[#1E2118] border-[#454B39] text-[#EEF0E4] text-xs">
                   {item.label}
                 </TooltipContent>
               </Tooltip>
@@ -93,7 +93,7 @@ export function Sidebar() {
         </nav>
 
         <div className="w-full px-3 mb-3">
-          <div className="h-px bg-[#30363D]" />
+          <div className="h-px bg-[#454B39]" />
         </div>
 
         <div className="flex flex-col items-center gap-2 px-2.5 xl:items-start w-full">
@@ -106,7 +106,7 @@ export function Sidebar() {
                     "flex items-center justify-center xl:justify-start gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all duration-150 w-full",
                     isActive("/perfil", false, pathname)
                       ? "border-mint/30 text-mint bg-mint/10"
-                      : "border-[#30363D] text-[#8B949E] hover:border-mint/25 hover:text-mint"
+                      : "border-[#454B39] text-[#BDC3AE] hover:border-mint/25 hover:text-mint"
                   )}
                 >
                   <div className="size-5 rounded-full bg-mint/20 border border-mint/30 flex items-center justify-center shrink-0">
@@ -117,7 +117,7 @@ export function Sidebar() {
                   </span>
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right" className="xl:hidden bg-[#1A1D23] border-[#30363D] text-[#F0F6FC] text-xs">
+              <TooltipContent side="right" className="xl:hidden bg-[#1E2118] border-[#454B39] text-[#EEF0E4] text-xs">
                 Perfil
               </TooltipContent>
             </Tooltip>
@@ -126,13 +126,13 @@ export function Sidebar() {
               <TooltipTrigger asChild>
                 <Link
                   href="/login"
-                  className="flex items-center justify-center xl:justify-start gap-2 rounded-lg border border-[#30363D] px-2.5 py-2 text-xs text-[#8B949E] hover:border-mint/25 hover:text-mint transition-all duration-150 w-full"
+                  className="flex items-center justify-center xl:justify-start gap-2 rounded-lg border border-[#454B39] px-2.5 py-2 text-xs text-[#BDC3AE] hover:border-mint/25 hover:text-mint transition-all duration-150 w-full"
                 >
                   <LogIn className="size-3.5 shrink-0" />
                   <span className="hidden xl:block font-medium tracking-wide">Entrar</span>
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right" className="xl:hidden bg-[#1A1D23] border-[#30363D] text-[#F0F6FC] text-xs">
+              <TooltipContent side="right" className="xl:hidden bg-[#1E2118] border-[#454B39] text-[#EEF0E4] text-xs">
                 Entrar
               </TooltipContent>
             </Tooltip>
@@ -142,7 +142,7 @@ export function Sidebar() {
             href="https://www.linkedin.com/company/qa-lab-oficial/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center xl:justify-start gap-2 rounded-lg border border-[#30363D] px-2.5 py-2 text-xs text-[#8B949E] hover:border-mint/25 hover:text-mint transition-all duration-150 w-full"
+            className="flex items-center justify-center xl:justify-start gap-2 rounded-lg border border-[#454B39] px-2.5 py-2 text-xs text-[#BDC3AE] hover:border-mint/25 hover:text-mint transition-all duration-150 w-full"
           >
             <Linkedin className="size-3.5 shrink-0" />
             <span className="hidden xl:block font-medium tracking-wide">Siga no LinkedIn</span>
@@ -156,7 +156,7 @@ export function Sidebar() {
         </div>
       </aside>
 
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 h-14 border-b border-[#30363D] bg-[#0D1117]/95 backdrop-blur-md">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 h-14 border-b border-[#454B39] bg-[#14160F]/95 backdrop-blur-md">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex items-center justify-center size-7 rounded-lg bg-mint/10 border border-mint/20">
             <FlaskConical className="size-3.5 text-mint" />
@@ -170,7 +170,7 @@ export function Sidebar() {
         </Link>
         <Link
           href={user ? "/perfil" : "/login"}
-          className="flex items-center gap-1.5 rounded-lg border border-[#30363D] px-2.5 py-1.5 text-[#8B949E] hover:text-mint hover:border-mint/25 transition-all duration-150"
+          className="flex items-center gap-1.5 rounded-lg border border-[#454B39] px-2.5 py-1.5 text-[#BDC3AE] hover:text-mint hover:border-mint/25 transition-all duration-150"
         >
           {user ? (
             <>
@@ -188,7 +188,7 @@ export function Sidebar() {
         </Link>
       </header>
 
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[#30363D] bg-[#0D1117]/95 backdrop-blur-md">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[#454B39] bg-[#14160F]/95 backdrop-blur-md">
         <div className="grid grid-cols-6 h-16">
           {navItems.map((item) => {
             const active = isActive(item.href, item.exact, pathname);
@@ -198,7 +198,7 @@ export function Sidebar() {
                 href={item.href}
                 className={cn(
                   "relative flex flex-col items-center justify-center gap-1 transition-all duration-150 active:scale-95",
-                  active ? "text-mint" : "text-[#8B949E] hover:text-[#F0F6FC]"
+                  active ? "text-mint" : "text-[#BDC3AE] hover:text-[#EEF0E4]"
                 )}
               >
                 {active && (

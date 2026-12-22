@@ -25,15 +25,15 @@ export type BarDatum = {
   note?: string;
 };
 
-/** Tom único das barras nominais. Validado contra a superfície #181B1F. */
-export const nominalHue = "#41A16A";
+/** Tom único das barras nominais. Validado contra a superfície #1E2118. */
+export const nominalHue = "#7F8C6B";
 
 /**
  * Rampa ordinal do funil, do estágio inicial ao final. Um tom só, com passos
  * de luminosidade monótonos — a ordem das etapas se lê na própria cor.
  * Validada com `--ordinal` na superfície escura.
  */
-export const funnelRamp = ["#2C7049", "#41A16A", "#5CBB86", "#85CFA4"];
+export const funnelRamp = ["#7F8C6B", "#7F8C6B", "#B7C4A1", "#B7C4A1"];
 
 export function BarList({ id: sectionId, title, description, data, format, total, emptyMessage }: {
   id?: string;

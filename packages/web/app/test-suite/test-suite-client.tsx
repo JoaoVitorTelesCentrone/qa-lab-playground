@@ -65,11 +65,11 @@ export function TestSuiteClient({ initialSnapshot }: { initialSnapshot: TestSuit
     } catch (error) { toast.error(error instanceof Error ? error.message : "Não foi possível arquivar."); }
   }
 
-  return <main className="min-h-[calc(100vh-5rem)] bg-[#0D1117]">
-    <header className="border-b border-white/10 bg-[#12161C] px-5 py-4 sm:px-8">
+  return <main className="min-h-[calc(100vh-5rem)] bg-[#14160F]">
+    <header className="border-b border-white/10 bg-[#1E2118] px-5 py-4 sm:px-8">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-neon text-[#101319]"><TestTube2 className="size-5" /></span>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-neon text-[#14160F]"><TestTube2 className="size-5" /></span>
           <div className="min-w-0">
             <p className="text-[10px] font-black uppercase tracking-[.18em] text-neon">Workspace pessoal</p>
             <button onClick={() => setRenamingSuite(true)} className="mt-0.5 max-w-full truncate text-left text-lg font-black text-off-white hover:text-mint">{suite.name}</button>
@@ -83,12 +83,12 @@ export function TestSuiteClient({ initialSnapshot }: { initialSnapshot: TestSuit
     </header>
 
     <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100vh-10rem)] lg:grid-cols-[320px_1fr]">
-      <aside className="border-b border-white/10 bg-[#101319] p-4 lg:border-b-0 lg:border-r">
+      <aside className="border-b border-white/10 bg-[#14160F] p-4 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-2 pb-3">
-          <p className="text-xs font-black uppercase tracking-[.15em] text-[#69737E]">Arquivos</p>
-          <span className="text-[10px] text-[#69737E]">{folders.length} pastas · {files.length} arquivos</span>
+          <p className="text-xs font-black uppercase tracking-[.15em] text-[#7F8C6B]">Arquivos</p>
+          <span className="text-[10px] text-[#7F8C6B]">{folders.length} pastas · {files.length} arquivos</span>
         </div>
-        {tree.length ? <ul className="space-y-0.5"><Tree entries={tree} selectedId={selectedId} expanded={expanded} onSelect={setSelectedId} onToggle={(id) => setExpanded((current) => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; })} onCreate={openCreate} /></ul> : <div className="rounded-xl border border-dashed border-white/15 p-5 text-center"><FolderOpen className="mx-auto size-6 text-[#69737E]" /><p className="mt-3 text-sm font-bold text-off-white">Sua suíte está vazia</p><p className="mt-2 text-xs leading-5 text-[#8B949E]">Crie uma pasta ou comece por um arquivo de teste.</p></div>}
+        {tree.length ? <ul className="space-y-0.5"><Tree entries={tree} selectedId={selectedId} expanded={expanded} onSelect={setSelectedId} onToggle={(id) => setExpanded((current) => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; })} onCreate={openCreate} /></ul> : <div className="rounded-xl border border-dashed border-white/15 p-5 text-center"><FolderOpen className="mx-auto size-6 text-[#7F8C6B]" /><p className="mt-3 text-sm font-bold text-off-white">Sua suíte está vazia</p><p className="mt-2 text-xs leading-5 text-[#BDC3AE]">Crie uma pasta ou comece por um arquivo de teste.</p></div>}
       </aside>
 
       <section className="min-w-0 p-5 sm:p-8">
@@ -108,10 +108,10 @@ function Tree({ entries, selectedId, expanded, onSelect, onToggle, onCreate, dep
   return entries.map((entry) => {
     const open = expanded.has(entry.id);
     return <li key={entry.id}>
-      <div className={`group flex items-center rounded-lg transition ${selectedId === entry.id ? "bg-neon/10 text-neon" : "text-[#AAB2BC] hover:bg-white/5 hover:text-off-white"}`} style={{ paddingLeft: `${depth * 14 + 4}px` }}>
+      <div className={`group flex items-center rounded-lg transition ${selectedId === entry.id ? "bg-neon/10 text-neon" : "text-[#BDC3AE] hover:bg-white/5 hover:text-off-white"}`} style={{ paddingLeft: `${depth * 14 + 4}px` }}>
         {entry.nodeType === "folder" ? <button className="p-1" onClick={() => onToggle(entry.id)} aria-label={open ? `Fechar ${entry.name}` : `Abrir ${entry.name}`}>{open ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}</button> : <span className="w-[22px]" />}
         <button onClick={() => onSelect(entry.id)} className="flex min-w-0 flex-1 items-center gap-2 px-1 py-2 text-left text-xs font-semibold">
-          {entry.nodeType === "folder" ? open ? <FolderOpen className="size-4 shrink-0 text-mint" /> : <Folder className="size-4 shrink-0 text-mint" /> : <FileCode2 className="size-4 shrink-0 text-[#9BC0F5]" />}
+          {entry.nodeType === "folder" ? open ? <FolderOpen className="size-4 shrink-0 text-mint" /> : <Folder className="size-4 shrink-0 text-mint" /> : <FileCode2 className="size-4 shrink-0 text-[#B7C4A1]" />}
           <span className="truncate">{entry.name}</span>
         </button>
         {entry.nodeType === "folder" && <button onClick={() => onCreate("file", entry.id)} className="mr-1 rounded p-1 opacity-0 hover:bg-white/10 group-hover:opacity-100" aria-label={`Criar arquivo em ${entry.name}`}><Plus className="size-3.5" /></button>}
@@ -150,7 +150,7 @@ function NodeEditor({ node, nodes, onSaved, onArchive }: { node: TestSuiteNode; 
 
   return <div className="mx-auto max-w-5xl">
     <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
-      <div><p className="text-[10px] font-black uppercase tracking-[.16em] text-neon">{node.nodeType === "folder" ? "Pasta" : fileTypeLabels[node.fileType ?? "other"]}</p><h1 className="mt-2 break-all text-2xl font-black text-off-white">{node.name}</h1><p className="mt-1 text-xs text-[#69737E]">versão {node.version} · atualizado em {new Date(node.updatedAt).toLocaleString("pt-BR")}</p></div>
+      <div><p className="text-[10px] font-black uppercase tracking-[.16em] text-neon">{node.nodeType === "folder" ? "Pasta" : fileTypeLabels[node.fileType ?? "other"]}</p><h1 className="mt-2 break-all text-2xl font-black text-off-white">{node.name}</h1><p className="mt-1 text-xs text-[#7F8C6B]">versão {node.version} · atualizado em {new Date(node.updatedAt).toLocaleString("pt-BR")}</p></div>
       <Button variant="ghost" className="text-coral hover:text-coral" onClick={() => void onArchive(node)}><Archive /> Arquivar</Button>
     </header>
 
@@ -159,11 +159,11 @@ function NodeEditor({ node, nodes, onSaved, onArchive }: { node: TestSuiteNode; 
         <div className="space-y-2 sm:col-span-2"><Label htmlFor="node-name">Nome</Label><Input id="node-name" name="name" defaultValue={node.name} required maxLength={120} /></div>
         {node.nodeType === "file" && <><div className="space-y-2"><Label htmlFor="node-language">Linguagem</Label><select id="node-language" name="language" defaultValue={node.language ?? "typescript"} className="field w-full">{testSuiteLanguages.map((language) => <option key={language} value={language}>{languageLabels[language]}</option>)}</select></div><div className="space-y-2"><Label htmlFor="node-file-type">Tipo</Label><select id="node-file-type" name="fileType" defaultValue={node.fileType ?? "spec"} className="field w-full">{testSuiteFileTypes.map((type) => <option key={type} value={type}>{fileTypeLabels[type]}</option>)}</select></div></>}
       </div>
-      {node.nodeType === "file" && <div className="space-y-2"><div className="flex items-center justify-between"><Label htmlFor="node-content">Conteúdo</Label><span className="text-[10px] uppercase tracking-wider text-[#69737E]">{languageLabels[node.language ?? "text"]}</span></div><textarea id="node-content" name="content" defaultValue={node.content} maxLength={500000} spellCheck={false} className="min-h-[460px] w-full resize-y rounded-xl border border-white/10 bg-[#080B0F] p-4 font-mono text-sm leading-6 text-[#D9DEE4] outline-none transition focus:border-mint/45" /></div>}
+      {node.nodeType === "file" && <div className="space-y-2"><div className="flex items-center justify-between"><Label htmlFor="node-content">Conteúdo</Label><span className="text-[10px] uppercase tracking-wider text-[#7F8C6B]">{languageLabels[node.language ?? "text"]}</span></div><textarea id="node-content" name="content" defaultValue={node.content} maxLength={500000} spellCheck={false} className="min-h-[460px] w-full resize-y rounded-xl border border-white/10 bg-[#14160F] p-4 font-mono text-sm leading-6 text-[#EEF0E4] outline-none transition focus:border-mint/45" /></div>}
       <Button disabled={saving}>{saving ? <Loader2 className="animate-spin" /> : <Save />} Salvar alterações</Button>
     </form>
 
-    <form onSubmit={move} className="mt-8 flex flex-col gap-3 rounded-xl border border-white/10 bg-[#171B21] p-4 sm:flex-row sm:items-end">
+    <form onSubmit={move} className="mt-8 flex flex-col gap-3 rounded-xl border border-white/10 bg-[#1E2118] p-4 sm:flex-row sm:items-end">
       <div className="min-w-0 flex-1 space-y-2"><Label htmlFor="move-parent">Mover para</Label><select id="move-parent" name="parentId" defaultValue={node.parentId ?? ""} className="field w-full"><option value="">Raiz da suíte</option>{folders.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}</select></div>
       <Button variant="outline" disabled={saving}>Mover</Button>
     </form>
@@ -184,5 +184,5 @@ function CreateNodeSheet({ state, folders, onClose, onCreated }: { state: { open
 }
 
 function EmptyEditor({ onCreate }: { onCreate: () => void }) {
-  return <div className="flex min-h-[60vh] items-center justify-center"><div className="max-w-md text-center"><span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-neon/10 text-neon"><Code2 className="size-7" /></span><h1 className="mt-5 text-2xl font-black text-off-white">Crie seu primeiro arquivo de teste</h1><p className="mt-3 text-sm leading-7 text-[#8B949E]">Organize specs, fixtures, page objects, helpers e massas de dados em uma árvore privada vinculada à sua conta.</p><Button className="mt-6" onClick={onCreate}><Plus /> Novo arquivo</Button></div></div>;
+  return <div className="flex min-h-[60vh] items-center justify-center"><div className="max-w-md text-center"><span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-neon/10 text-neon"><Code2 className="size-7" /></span><h1 className="mt-5 text-2xl font-black text-off-white">Crie seu primeiro arquivo de teste</h1><p className="mt-3 text-sm leading-7 text-[#BDC3AE]">Organize specs, fixtures, page objects, helpers e massas de dados em uma árvore privada vinculada à sua conta.</p><Button className="mt-6" onClick={onCreate}><Plus /> Novo arquivo</Button></div></div>;
 }
