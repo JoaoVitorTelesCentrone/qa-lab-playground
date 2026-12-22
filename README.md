@@ -6,7 +6,7 @@ Plataforma de prática de QA com aplicações que simulam produtos reais, Labs g
 
 O lançamento público apresenta artigos e projetos do QA Lab. Labs, desafios e ambientes de prática estão fora da versão pública.
 
-O estado do produto, decisões e pendências estão em [`docs/PRODUCTIZATION_PLAN.md`](docs/PRODUCTIZATION_PLAN.md), [`docs/QA_LAB_DECISIONS.md`](docs/QA_LAB_DECISIONS.md) e [`docs/QA_LAB_PRODUCT_PLAN.md`](docs/QA_LAB_PRODUCT_PLAN.md).
+O estado do produto, as decisões e as pendências ficam em documentos internos, fora deste repositório.
 
 No lançamento público, login, cadastro, perfil, mentoria e Labs ficam desativados por padrão. `FEATURE_ACCOUNTS=true` e `FEATURE_LABS=true` reativam esses recursos em um novo build.
 

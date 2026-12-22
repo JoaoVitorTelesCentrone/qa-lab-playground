@@ -1,9 +1,0 @@
-Página 1: QADev: construir para melhorar a qualidade. Ideias de soluções técnicas que ajudam a verificar e investigar.    — João Centrone · QA Lab.
-
-Página 2: Preparar dados com confiança. Criar uma ferramenta que valida a massa e facilita reproduzir as condições do teste.    — João Centrone · QA Lab.
-
-Página 3: Tornar o cenário reproduzível. Construir uma API ou integração para preparar o ambiente necessário à investigação.    — João Centrone · QA Lab.
-
-Página 4: Reunir os sinais de uma falha. Conectar logs, dados e contexto para que a equipe consiga testar suas hipóteses.    — João Centrone · QA Lab.
-
-Página 5: Qual dificuldade você pode reduzir? No artigo, conecto essa capacidade técnica à visão de negócio e à investigação do produto.   Conheça a proposta de QADev — João Centrone · QA Lab.

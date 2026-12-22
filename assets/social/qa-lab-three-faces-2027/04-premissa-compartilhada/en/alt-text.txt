@@ -1,9 +1,0 @@
-Page 1: The tests passed. The rule was wrong. A mistaken interpretation can travel through requirements, code, tests and review.    — João Centrone · QA Lab.
-
-Page 2: A daily transfer limit. The rule considers the customer's cumulative total throughout the day.    — João Centrone · QA Lab.
-
-Page 3: The agent checks each transaction. Implementation and tests inherit a per-operation limit. The cumulative amount never enters the scenarios.    — João Centrone · QA Lab.
-
-Page 4: What happens when the transfers add up? A business example can reveal what tests derived from the same assumption never questioned.    — João Centrone · QA Lab.
-
-Page 5: Question the rule before confirming it. In the article, I discuss human verification in an AI-assisted development lifecycle.   Read the discussion — João Centrone · QA Lab.

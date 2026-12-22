@@ -1,9 +1,0 @@
-Página 1: As três faces de QA. O que esperar de 2027? Uma hipótese sobre a evolução do trabalho de qualidade.    — João Centrone · QA Lab.
-
-Página 2: Construir ficou mais acessível. Gerar uma aplicação exige cada vez menos barreiras. Entender seus riscos continua sendo uma tarefa importante.    — João Centrone · QA Lab.
-
-Página 3: Quem questiona a premissa? Quando requisitos, código e testes partem da mesma interpretação, uma regra mal entendida pode atravessar o processo.    — João Centrone · QA Lab.
-
-Página 4: Três dimensões conectadas.  Investigar como quem testa; Pensar como quem analisa o negócio; Construir como quem desenvolve.   — João Centrone · QA Lab.
-
-Página 5: Como QA pode evoluir em 2027? Verificação humana, visão de produto e engenharia de qualidade na era da IA.   Leia o artigo completo — João Centrone · QA Lab.

@@ -1,9 +1,0 @@
-Página 1: O que sustenta essa decisão? Referências para estudar qualidade de software e examinar suas escolhas.    — João Centrone · QA Lab.
-
-Página 2: Livros, artigos, normas e guias. Busque pelo tema que você precisa entender e veja como ele é tratado em diferentes tipos de fonte.    — João Centrone · QA Lab.
-
-Página 3: Leia a ideia. Observe os limites. As referências curadas incluem resumo, ideias principais, aplicação e ressalvas.    — João Centrone · QA Lab.
-
-Página 4: Volte à fonte quando precisar. Citações em ABNT, APA e BibTeX ajudam a registrar a obra e localizar sua origem. ABNT; APA; BibTeX.   — João Centrone · QA Lab.
-
-Página 5: Encontre uma trilha para sua pergunta. Comece pelos fundamentos, aprofunde automação ou examine métricas e IA nos testes.   Explore a biblioteca — João Centrone · QA Lab.

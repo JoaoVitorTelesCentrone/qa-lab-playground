@@ -1,9 +1,0 @@
-Página 1: Os testes passaram. A regra estava errada. Uma interpretação equivocada pode atravessar requisitos, código, testes e revisão.    — João Centrone · QA Lab.
-
-Página 2: Limite diário de transferência. A regra considera o total acumulado pelo cliente ao longo do dia.    — João Centrone · QA Lab.
-
-Página 3: O agente verifica cada transação. A implementação e os testes herdam o limite por operação. O valor acumulado não entra nos cenários.    — João Centrone · QA Lab.
-
-Página 4: E quando as transferências somam? Um exemplo de negócio pode revelar o que os testes derivados da mesma premissa deixaram de perguntar.    — João Centrone · QA Lab.
-
-Página 5: Questione a regra antes de confirmá-la. No artigo, discuto o papel da verificação humana em um ciclo de desenvolvimento com IA.   Leia a discussão — João Centrone · QA Lab.

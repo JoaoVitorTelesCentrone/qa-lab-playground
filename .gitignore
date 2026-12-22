@@ -36,6 +36,7 @@ packages/api/src/data/system-state.json
 # env files
 .env*
 !packages/web/.env.example
+!/examples/**/.env.example
 
 # vercel
 .vercel
@@ -43,3 +44,31 @@ packages/api/src/data/system-state.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# markdown: notas, guias e textos ficam só no computador (.mdx do blog continua no git)
+*.md
+!/README.md
+!/QA_Lab_Roadmap_Completo_Desafios.md
+!/examples/**/*.md
+!/packages/performance/README.md
+!/packages/web/AGENTS.md
+!/packages/web/public/**/*.md
+
+# material de marketing, curso e design
+/assets/
+/carrosseis/
+/carrosseis.json
+/curso-videos/
+/docs/
+/identidade-visual.json
+/packages/content/
+/qa-lab-handoff/
+/qa lab posts reference/
+/*.pdf
+/*.docx
+/*.txt
+
+# ferramentas de IA e capturas de tela
+.claude/
+.impeccable/
+.taste-skill/

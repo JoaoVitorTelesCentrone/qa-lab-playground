@@ -1,9 +1,0 @@
-Page 1: QADev: building for better quality. Technical solutions that support verification and investigation.    — João Centrone · QA Lab.
-
-Page 2: Prepare data with confidence. Build a tool that validates test data and makes test conditions easier to reproduce.    — João Centrone · QA Lab.
-
-Page 3: Make the scenario reproducible. Build an API or integration that prepares the environment needed for investigation.    — João Centrone · QA Lab.
-
-Page 4: Connect the signals behind a failure. Bring together logs, data and context so the team can test its hypotheses.    — João Centrone · QA Lab.
-
-Page 5: Which difficulty could you reduce? The article connects this technical capability with business understanding and product investigation.   Explore the QADev proposal — João Centrone · QA Lab.

@@ -1,1 +1,0 @@
-Página 1: A qualidade começa no entendimento da regra. “Limite” por transação ou acumulado no dia? Esclareça o período; Peça exemplos; Confirme a expectativa.  Veja o exemplo no artigo — João Centrone · QA Lab.
