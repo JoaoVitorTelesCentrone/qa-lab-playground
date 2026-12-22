@@ -1,0 +1,296 @@
+{
+  "reviewedAt": "2026-12-08T02:33:00.200Z",
+  "themes": 15,
+  "variants": 30,
+  "pngs": 70,
+  "pdfs": 10,
+  "maximumCaptionCharacters": 1181,
+  "files": [
+    {
+      "id": 1,
+      "lang": "pt",
+      "captionChars": 1025,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 1,
+      "lang": "en",
+      "captionChars": 950,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 2,
+      "lang": "pt",
+      "captionChars": 1167,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 2,
+      "lang": "en",
+      "captionChars": 1174,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 3,
+      "lang": "pt",
+      "captionChars": 1059,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "captionChars": 999,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 4,
+      "lang": "pt",
+      "captionChars": 1181,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "captionChars": 1177,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 5,
+      "lang": "pt",
+      "captionChars": 1131,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 5,
+      "lang": "en",
+      "captionChars": 1044,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 6,
+      "lang": "pt",
+      "captionChars": 1119,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 6,
+      "lang": "en",
+      "captionChars": 1072,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 7,
+      "lang": "pt",
+      "captionChars": 1119,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 7,
+      "lang": "en",
+      "captionChars": 1003,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 8,
+      "lang": "pt",
+      "captionChars": 1080,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 8,
+      "lang": "en",
+      "captionChars": 999,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 9,
+      "lang": "pt",
+      "captionChars": 1038,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 9,
+      "lang": "en",
+      "captionChars": 988,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 10,
+      "lang": "pt",
+      "captionChars": 1035,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 10,
+      "lang": "en",
+      "captionChars": 959,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 11,
+      "lang": "pt",
+      "captionChars": 1042,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "captionChars": 932,
+      "pngPages": 5,
+      "pdfPages": 5,
+      "filesOK": true
+    },
+    {
+      "id": 12,
+      "lang": "pt",
+      "captionChars": 998,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "captionChars": 908,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 13,
+      "lang": "pt",
+      "captionChars": 1020,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 13,
+      "lang": "en",
+      "captionChars": 930,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 14,
+      "lang": "pt",
+      "captionChars": 963,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 14,
+      "lang": "en",
+      "captionChars": 954,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 15,
+      "lang": "pt",
+      "captionChars": 1120,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    },
+    {
+      "id": 15,
+      "lang": "en",
+      "captionChars": 1081,
+      "pngPages": 1,
+      "pdfPages": 0,
+      "filesOK": true
+    }
+  ],
+  "publicLinks": [
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/",
+      "status": 200,
+      "title": "QA Lab: conteúdo sobre qualidade de software",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027",
+      "status": 200,
+      "title": "As três faces de QA: o que esperar de 2027",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027/en",
+      "status": 200,
+      "title": "The Three Faces of QA: What to Expect in 2027",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/ferramentas",
+      "status": 200,
+      "title": "Ferramentas de QA | QA Lab",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/biblioteca",
+      "status": 200,
+      "title": "Biblioteca de QA | QA Lab",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/explorar/comparar",
+      "status": 200,
+      "title": "Comparar ferramentas de QA | QA Lab",
+      "ok": true
+    },
+    {
+      "url": "https://qa-lab-playground-web.vercel.app/explorar/caderno",
+      "status": 200,
+      "title": "Meu caderno de QA | QA Lab",
+      "ok": true
+    }
+  ],
+  "galleryLinksOK": true,
+  "mobileGalleryOK": true
+}

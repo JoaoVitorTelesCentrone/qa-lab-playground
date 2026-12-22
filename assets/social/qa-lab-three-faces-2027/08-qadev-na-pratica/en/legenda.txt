@@ -1,0 +1,16 @@
+In my article, I use QADev to describe the dimension of QA that applies software development to quality problems.
+
+It might take the form of a test-data validator, an API for preparing environments or an integration that helps investigate production failures.
+
+Test automation belongs in this toolkit. Technical quality work can also improve observability, reduce the effort needed to reproduce a defect or improve the information available to the team.
+
+Look for a recurring difficulty: where does the team lose context, repeat work or struggle to verify a hypothesis?
+
+From there, build a small solution and assess whether it improves investigation or decision-making.
+
+This is one of the three faces I propose for discussing the evolution of QA.
+
+Read the full article:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027/en?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=08-qadev-na-pratica-en
+
+#QADev #QA #QualityEngineering

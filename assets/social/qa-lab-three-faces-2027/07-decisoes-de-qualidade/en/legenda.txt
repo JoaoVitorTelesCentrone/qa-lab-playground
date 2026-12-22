@@ -1,0 +1,16 @@
+One way to reflect on QA work is to ask: which decision did I help the team make?
+
+Perhaps you clarified a limit before implementation, investigated a failure under specific conditions or showed that more evidence was needed before releasing a change.
+
+Tools contribute to those decisions. The work also depends on identifying meaningful risks, showing what was observed and communicating limitations.
+
+In my article about 2027, I discuss connecting critical thinking, business understanding and technical capability.
+
+To review a recent delivery, record three things: the risk you considered, the evidence you found and the decision that information supported.
+
+That record can help explain your contribution to quality.
+
+The full discussion is on the QA Lab blog:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027/en?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=07-decisoes-de-qualidade-en
+
+#QA #QualityEngineering #TechCareers

@@ -1,0 +1,14 @@
+A reference can broaden a quality discussion when we understand what it says and the context in which it applies.
+
+The QA Lab library brings together books, papers, standards, guides and recent software quality research.
+
+Curated references include summaries, key ideas, practical applications and caveats. ABNT, APA and BibTeX citations help you record and locate the source.
+
+Search by topic or follow a reading path. There are paths for people entering QA, studying automation, discussing metrics or examining AI in testing.
+
+Try this: choose a decision from your work and find a reference that helps you examine it. Then record what applies to your context and what remains uncertain.
+
+Explore the library:
+https://qa-lab-playground-web.vercel.app/biblioteca?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=11-biblioteca-com-evidencias-en
+
+#QA #SoftwareQuality #ContinuousLearning

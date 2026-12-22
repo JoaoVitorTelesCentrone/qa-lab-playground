@@ -1,0 +1,9 @@
+Page 1: What supports that decision? References for studying software quality and examining your choices.    — João Centrone · QA Lab.
+
+Page 2: Books, papers, standards and guides. Search for a topic you need to understand and examine how different sources address it.    — João Centrone · QA Lab.
+
+Page 3: Read the idea. Consider its limits. Curated references include summaries, key ideas, applications and caveats.    — João Centrone · QA Lab.
+
+Page 4: Return to the source when you need it. ABNT, APA and BibTeX citations help you record a work and locate its origin. ABNT; APA; BibTeX.   — João Centrone · QA Lab.
+
+Page 5: Find a reading path for your question. Start with foundations, explore automation or examine metrics and AI in testing.   Explore the library — João Centrone · QA Lab.

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Lab, home do blog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#EEF0E4}a:hover{color:#B7C4A1}
+:focus-visible{outline:3px solid #F2A93B;outline-offset:0;box-shadow:0 0 0 6px #14160F}
+.grito{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-kerning:none;letter-spacing:0;white-space:nowrap!important}
+.fita{display:block;width:120%;margin-left:-10%;padding:12px 0 13px;background:#14160F;color:#F2A93B;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;text-align:center;white-space:nowrap;transform:rotate(-4deg)}
+@keyframes treme{0%,100%{transform:none}15%{transform:translateX(-14px) rotate(-1.5deg)}35%{transform:translateX(12px) rotate(1.2deg)}55%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+@keyframes carimba{from{transform:scale(2.4) rotate(-14deg)}}
+.treme{animation:treme .45s ease-out}.carimba{animation:carimba .28s cubic-bezier(.2,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){.treme,.carimba{animation:none}}
+.cx{container-type:inline-size}.cx *{box-sizing:border-box}
+.topo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);max-width:1440px;margin:0 auto}
+.b1,.b2,.pn{--w:500px;position:relative;isolation:isolate;overflow:hidden}.b1{padding:48px 64px 32px;background:#B7C4A1;color:#14160F}.b2{padding:32px 64px 52px;background:#14160F;color:#EEF0E4}
+.pn{--w:calc(100cqw * .4545 - 112px);padding:48px 56px;background:#F2A93B;color:#14160F;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.tit{--w:min(100cqw - 40px,620px)}
+@container (max-width:860px){.topo{display:block}.b1,.b2,.pn{--w:calc(100cqw - 40px);padding-left:20px;padding-right:20px}.b1{padding-top:20px}.pn{padding-top:36px;padding-bottom:40px}}
+@container (max-width:860px){#projetos ul{display:none}#projetos .pim{max-width:240px!important}}
+.cx *{box-sizing:border-box}.cx p,.cx ul{margin:0}.cx img{display:block}
+.dn{max-width:1280px;margin:0 auto;padding:0 64px}.bl{position:relative;isolation:isolate;overflow:hidden}
+.pt{position:absolute;left:0;bottom:0;width:100%;height:45%;object-fit:cover;object-position:bottom;z-index:-2;opacity:.6}
+.an{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 28px;border:0;border-radius:4px;background:#14160F;color:#EEF0E4;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.bt:hover{background:#1E2118;color:#EEF0E4}.bt.cl{background:#EEF0E4;color:#14160F}.bt.cl:hover{background:#B7C4A1}
+.nv a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase}.nv a[aria-current]{color:#F2A93B}
+.cp input{width:100%;height:64px;padding:0 16px;border:3px solid #14160F;border-radius:4px;background:#EEF0E4;color:#14160F;font:600 19px 'Plus Jakarta Sans',sans-serif}
+.rg{--w:520px}.nw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}.nwg{--w:590px}.pj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;align-items:center}.pi>div:first-child{order:2}.pg{--w:540px}.pi .pg{--w:500px}.gr{display:grid;grid-template-columns:1fr 1fr}.ct{--w:390px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:690px;padding:40px 48px 44px;text-decoration:none}
+.ct .grito{width:var(--w)}.ci{position:absolute;right:-34px;top:-14px;width:310px;height:310px;z-index:-1}.ct:hover .ci{transform:rotate(-8deg) scale(1.06)}
+.cg{grid-column:1/-1;--w:620px;min-height:700px;justify-content:center}.cg .ci{width:760px;height:760px;right:-190px;top:-20px;transform:rotate(24deg)}.cg:hover .ci{transform:rotate(16deg) scale(1.04)}
+
+@container (max-width:860px){.dn{padding:0 20px}.rg{--w:calc(100cqw - 40px)}.rb{width:142px!important;height:142px!important;right:-26px!important;top:auto!important;bottom:104px}.nw{display:block}.nwg{--w:calc(100cqw - 40px)}.nwi{width:200px!important;height:200px!important;margin-top:28px}.pj{display:block}.pg,.pi .pg{--w:calc(100cqw - 40px)}.pim{margin-top:36px!important;max-width:300px!important}.gr{display:block}.ct,.cg{--w:calc(100cqw - 40px);min-height:0;padding:236px 20px 32px}.ci{width:240px;height:240px;right:-22px;top:-16px}
+.cg{padding-top:306px}.cg .ci{width:340px;height:340px;right:-56px;top:-46px}}
+.pn{align-items:center;min-height:780px}
+.esp{position:absolute;width:300px;height:300px;right:10px;top:-64px;transform:rotate(18deg);z-index:-1}
+.sexta{--w:calc(100cqw * .4545 - 198px);width:calc(100% - 10px);padding:32px 32px 34px;border:6px solid #14160F;border-radius:4px;background:#EEF0E4;color:#14160F;text-align:left;cursor:pointer;box-shadow:0 22px 0 #14160F;transition:transform .08s,box-shadow .08s}
+.sexta:hover{background:#B7C4A1}.sexta:active{transform:translateY(18px);box-shadow:0 4px 0 #14160F}
+.sexta:focus-visible{outline:6px solid #EEF0E4;outline-offset:6px;box-shadow:0 22px 0 #14160F}
+.berro{--w:600px;position:absolute;inset:0;z-index:5;isolation:isolate;overflow:hidden;padding:40px 64px;background:#EEF0E4;color:#14160F;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;animation:berra .6s ease-out}
+@keyframes berra{0%{transform:scale(.2) rotate(-9deg)}30%{transform:scale(1.14) rotate(3deg)}45%{transform:scale(1.05) translateX(-22px) rotate(-2deg)}60%{transform:scale(1.05) translateX(20px) rotate(2deg)}75%{transform:scale(1.03) translateX(-12px)}88%{transform:scale(1.01) translateX(7px)}100%{transform:none}}
+.bb{position:absolute;right:-165px;top:40px;width:720px;height:720px;rotate:24deg;z-index:-1}
+.sai{margin-top:28px;min-height:64px;padding:0 28px;border:0;border-radius:4px;background:#14160F;color:#EEF0E4;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.berro{animation:none}.sexta{transition:none}}
+@container (max-width:860px){.pn{min-height:690px}.esp{width:220px;height:220px;right:-14px;top:-14px}.sexta{--w:calc(100cqw - 98px);width:100%;padding:24px 20px 26px;margin-top:120px}
+.berro{--w:calc(100cqw - 40px);inset:auto 0 0 0;height:690px;padding:0 20px 24px;justify-content:flex-start;padding-top:26px}.bb{right:-60px;top:auto;bottom:-70px;width:270px;height:270px}}
+</style>
+</helmet>
+<div class="cx" style="background: #14160F; color: #EEF0E4; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header class="dn" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px">
+<a href="Main.dc.html" class="an" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-size: 30px; line-height: 1; text-transform: none"><svg width="30" height="34" viewBox="0 0 26 30" aria-hidden="true"><path d="M8 0h10v3h-2v8l9 15a2.6 2.6 0 0 1-2.3 4H3.3A2.6 2.6 0 0 1 1 26l9-15V3H8z" fill="#B7C4A1"></path></svg><span>QA Lab</span></a>
+<nav class="nv" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 26px"><a href="Artigos.dc.html">Artigos</a><a href="Projetos.dc.html">Projetos</a><a href="Newsletter.dc.html">Newsletter</a></nav>
+</header>
+
+<main>
+<section class="topo" style="position: relative; overflow: hidden">
+<div style="display: flex; flex-direction: column; background: #14160F">
+<h1 class="grito">
+<span class="b1" style="display: block"><img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; object-fit: cover; object-position: bottom; z-index: -1; opacity: .45"><span style="display: block; font-size: calc(var(--w) * 0.2112); line-height: .95">Ferramenta </span><span style="display: block; font-size: calc(var(--w) * 0.1957); line-height: .95">qualquer um </span><span style="display: block; font-size: calc(var(--w) * 0.2918); line-height: .95">aprende.</span></span>
+<span class="b2" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.1959); line-height: .95">QA que pensa </span><span style="display: block; font-size: calc(var(--w) * 0.1934); line-height: .95">criticamente </span><span style="display: block; font-size: calc(var(--w) * 0.3637); line-height: .95; margin-top: 0.20em">é raro.</span></span>
+</h1>
+</div>
+<div class="pn">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; object-fit: cover; object-position: bottom; z-index: -2; opacity: .6">
+<img class="esp" src="icones/besouro-escuro.svg" alt="">
+<button type="button" class="sexta" ref="{{ refBotao }}" onClick="{{ gritar }}"><span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.2304); line-height: .95">Clique aqui </span><span style="display: block; font-size: calc(var(--w) * 0.1910); line-height: .95; margin-top: 0.20em">se você odeia </span><span style="display: block; font-size: calc(var(--w) * 0.2634); line-height: .95">deploy de </span><span style="display: block; font-size: calc(var(--w) * 0.4571); line-height: .95">sexta</span></span></button>
+</div>
+<sc-if value="{{ gritou }}" hint-placeholder-val="{{ false }}">
+<div class="berro" role="alert" onKeyDown="{{ tecla }}">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 55%; object-fit: cover; object-position: bottom; z-index: -2; opacity: .6">
+<img class="carimba bb" src="icones/besouro-escuro.svg" alt="">
+<p class="grito"><span style="display: block; font-size: calc(var(--w) * 0.1963); line-height: .95">Pior que isso </span><span style="display: block; font-size: calc(var(--w) * 0.2685); line-height: .95; margin-top: 0.20em">só QA que </span><span style="display: block; font-size: calc(var(--w) * 0.1994); line-height: .95">tem medo de </span><span style="display: block; font-size: calc(var(--w) * 0.2520); line-height: .95">testar em </span><span style="display: block; font-size: calc(var(--w) * 0.2633); line-height: .95; margin-top: 0.20em">produção</span></p>
+<button type="button" class="sai" ref="{{ refSai }}" onClick="{{ calar }}">Tá, confesso</button>
+</div>
+</sc-if>
+</section>
+
+<section id="artigos" style="position: relative; background: #1E2118">
+<svg aria-hidden="true" width="100%" height="22" style="position: absolute; left: 0; top: 0; display: block"><defs><pattern id="regua" width="100" height="22" patternUnits="userSpaceOnUse"><path d="M1 0V22" stroke="#B7C4A1" stroke-width="2"></path><path d="M11 0V9M21 0V9M31 0V9M41 0V9M51 0V15M61 0V9M71 0V9M81 0V9M91 0V9" stroke="#7F8C6B" stroke-width="1.5"></path></pattern></defs><rect width="100%" height="22" fill="url(#regua)"></rect></svg>
+<div class="dn" style="padding-top: 72px; padding-bottom: 40px"><h2 class="grito" style="--w: min(100cqw - 40px, 820px)"><span style="display: block; font-size: calc(var(--w) * 0.2527); line-height: .95">Leia antes </span><span style="display: block; font-size: calc(var(--w) * 0.2583); line-height: .95">do deploy</span></h2></div>
+<div class="gr">
+<a href="Artigo.dc.html" class="bl ct cg" style="background: #F2A93B; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 50%; opacity: 0.6"><img class="ci" src="icones/besouro-escuro.svg" alt="">
+<span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.3401); line-height: .95">18 anos </span><span style="display: block; font-size: calc(var(--w) * 0.2931); line-height: .95">entra ou </span><span style="display: block; font-size: calc(var(--w) * 0.2266); line-height: .95; margin-top: 0.20em">não entra?</span></span>
+<span style="display: inline-block; margin-top: 18px; padding: 6px 12px; background: #14160F; color: #EEF0E4; font-size: 16px; font-weight: 700">Fundamentos, 6 min</span>
+</a>
+<a href="Artigo.dc.html" class="bl ct" style="background: #7F8C6B; color: #14160F">
+<img class="ci" src="icones/tubo-quebrado.svg" alt="">
+<span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.2695); line-height: .95">O seletor </span><span style="display: block; font-size: calc(var(--w) * 0.2571); line-height: .95">quebrou e </span><span style="display: block; font-size: calc(var(--w) * 0.1632); line-height: .95; margin-top: 0.20em">ninguém avisou</span></span>
+<span style="display: inline-block; margin-top: 18px; padding: 6px 12px; background: #14160F; color: #EEF0E4; font-size: 16px; font-weight: 700">Automação, 7 min</span>
+</a>
+<a href="Artigo.dc.html" class="bl ct" style="background: #1E2118; color: #EEF0E4">
+<img class="ci" src="icones/ampulheta.svg" alt="">
+<span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.2344); line-height: .95">Sobrou um </span><span style="display: block; font-size: calc(var(--w) * 0.3022); line-height: .95">dia para </span><span style="display: block; font-size: calc(var(--w) * 0.3882); line-height: .95">testar</span></span>
+<span style="display: inline-block; margin-top: 18px; padding: 6px 12px; background: #EEF0E4; color: #14160F; font-size: 16px; font-weight: 700">Ágil, 5 min</span>
+</a>
+</div>
+<div class="dn" style="padding-top: 40px; padding-bottom: 56px"><a class="bt cl" href="Artigos.dc.html" style="width: 100%; min-height: 96px; font-size: clamp(32px, 5cqw, 56px)">Ver todos os artigos</a></div>
+</section>
+
+<div id="projetos">
+<section id="playground" class="bl" style="background: #7F8C6B; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 13%; opacity: 0.6">
+<div class="dn pj" style="padding-top: 72px; padding-bottom: 80px">
+<div><h2 class="grito pg"><span style="display: block; font-size: calc(var(--w) * 0.3961); line-height: .95">QA Lab </span><span style="display: block; font-size: calc(var(--w) * 0.2144); line-height: .95">Playground</span></h2>
+<p style="margin: 26px 0 0; max-width: 46ch; font-size: 20px; font-weight: 600">Um lugar para testar software quebrado de propósito. Você acha o bug, escreve o relatório e exporta.</p>
+<div style="margin-top: 28px"><a class="bt" href="Newsletter.dc.html">Me avisa quando abrir</a></div></div>
+<div><img src="icones/estante.svg" alt="" class="pim" style="width: 430px; max-width: 100%; height: auto; margin: 0 auto">
+<ul class="an" style="padding: 0; list-style: none; margin-top: 24px"><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Login quebrado</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Esperas que mentem</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">API de reservas</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Teste exploratório</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Só com o teclado</li></ul></div>
+</div>
+</section>
+<section id="bist" class="bl" style="background: #14160F; color: #EEF0E4">
+
+<div class="dn pj pi" style="padding-top: 72px; padding-bottom: 80px">
+<div><h2 class="grito pg"><span style="display: block; font-size: calc(var(--w) * 0.6614); line-height: .95">BIST</span></h2>
+<p style="margin: 26px 0 0; max-width: 46ch; font-size: 20px; font-weight: 600">Agente open source que usa IA para escrever e rodar testes em BDD.</p>
+<div style="margin-top: 28px"><a class="bt cl" href="#bist">Ver o código</a></div></div>
+<div><img src="icones/pipeta.svg" alt="" class="pim" style="width: 380px; max-width: 100%; height: auto; margin: 0 auto">
+<ul class="an" style="padding: 0; list-style: none; margin-top: 24px"><li style="padding: 10px 0; border-top: 3px solid #EEF0E4; font-size: 28px; line-height: 1.2">Lê o cenário</li><li style="padding: 10px 0; border-top: 3px solid #EEF0E4; font-size: 28px; line-height: 1.2">Escreve o teste</li><li style="padding: 10px 0; border-top: 3px solid #EEF0E4; font-size: 28px; line-height: 1.2">Roda e mostra</li></ul></div>
+</div>
+</section>
+<section id="qualoop" class="bl" style="background: #B7C4A1; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 13%; opacity: 0.6">
+<div class="dn pj" style="padding-top: 72px; padding-bottom: 80px">
+<div><h2 class="grito pg"><span style="display: block; font-size: calc(var(--w) * 0.3082); line-height: .95">Qualoop</span></h2>
+<p style="margin: 26px 0 0; max-width: 46ch; font-size: 20px; font-weight: 600">Gestão da qualidade em ciclos de PDCA, para o time parar de repetir o mesmo erro.</p>
+<div style="margin-top: 28px"><a class="bt" href="#qualoop">Conhecer o Qualoop</a></div></div>
+<div><img src="icones/ciclo.svg" alt="" class="pim" style="width: 360px; max-width: 100%; height: auto; margin: 0 auto">
+<ul class="an" style="padding: 0; list-style: none; margin-top: 24px"><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Planeja</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Faz</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Checa</li><li style="padding: 10px 0; border-top: 3px solid #14160F; font-size: 28px; line-height: 1.2">Corrige</li></ul></div>
+</div>
+</section>
+</div>
+
+<section id="newsletter" class="bl" style="background: #EEF0E4; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 18%; opacity: 0.4">
+<div class="dn nw" style="padding-top: 64px; padding-bottom: 72px">
+<div><h2 class="grito nwg"><span style="display: block; font-size: calc(var(--w) * 0.3520); line-height: .95">Um bug </span><span style="display: block; font-size: calc(var(--w) * 0.2124); line-height: .95">por semana </span><span style="display: block; font-size: calc(var(--w) * 0.1877); line-height: .95">no seu e-mail</span></h2></div>
+<div><img src="icones/especime.svg" alt="" class="nwi" style="width: 250px; height: 250px; transform: rotate(-5deg)">
+<p style="margin: 26px 0 18px; font-weight: 600; max-width: 44ch">Assine e receba também o e-book “Como se Destacar como QA (Mesmo Começando Agora)”.</p>
+<form class="cp" onSubmit="{{ assinar }}" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px"><div style="flex: 1 1 200px"><label for="email" style="display: block; margin-bottom: 6px; font-weight: 700">Seu e-mail</label><input id="email" type="email" required autocomplete="email"></div><button class="bt" type="submit">{{ botao }}</button></form></div>
+</div>
+</section>
+</main>
+
+<footer class="bl" style="background: #F2A93B; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 35%; opacity: 0.6">
+<img src="icones/besouro-escuro.svg" alt="" class="rb" style="position: absolute; right: -70px; top: -50px; width: 460px; height: 460px; transform: rotate(-32deg); z-index: -1">
+<div class="dn" style="padding-top: 56px; padding-bottom: 40px">
+<h2 class="grito rg"><span style="display: block; font-size: calc(var(--w) * 0.2616); line-height: .95">Achou um </span><span style="display: block; font-size: calc(var(--w) * 0.2637); line-height: .95">bug aqui?</span></h2>
+<div style="margin-top: 28px"><a class="bt" href="#linkedin">Conta pra gente</a></div>
+</div>
+<div style="background: #14160F; color: #BDC3AE"><div class="dn" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 18px; padding-bottom: 18px; font-size: 15px"><span>QA Lab, por João Centrone e Gustavo Alves</span><span style="display: flex; gap: 24px"><a href="#linkedin" style="display: flex; align-items: center; min-height: 44px">LinkedIn</a><a href="#youtube" style="display: flex; align-items: center; min-height: 44px">YouTube</a></span></div></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grita":{"editor":null},"$preview":{"width":1280,"height":6429}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { assinou: false, gritou: !!props.grita };
+this.el = {};
+this.refs2 = { refBotao: (e) => { if (e) this.el.botao = e; }, refSai: (e) => { if (e) this.el.sai = e; } };
+}
+focar(n) { clearTimeout(this.t); this.t = setTimeout(() => { if (this.el[n]) this.el[n].focus({ preventScroll: true }); }, 80); }
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+const s = this.state;
+const calar = () => { this.setState({ gritou: false }); this.focar('botao'); };
+return {
+...this.refs2,
+gritou: s.gritou,
+gritar: () => { this.setState({ gritou: true }); this.focar('sai'); },
+calar,
+tecla: (e) => { if (e.key === 'Escape') calar(); },
+assinar: (e) => { e.preventDefault(); this.setState({ assinou: true }); },
+botao: s.assinou ? 'Assinado' : 'Assinar'
+};
+}
+}
+</script>
+</body>
+</html>

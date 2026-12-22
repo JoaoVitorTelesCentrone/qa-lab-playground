@@ -1,0 +1,709 @@
+{
+  "generatedAt": "2026-12-07T23:47:31.221Z",
+  "themes": 15,
+  "languageVersions": 30,
+  "pngs": 70,
+  "pdfs": 10,
+  "report": [
+    {
+      "id": 1,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 94,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 94,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 94,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 94,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 110,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 2,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 3,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 4,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "slide": 5,
+          "headingSize": 104,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 100,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "lang": "pt",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 114,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "lang": "en",
+      "fonts": true,
+      "slides": [
+        {
+          "slide": 1,
+          "headingSize": 114,
+          "overflow": false,
+          "width": 1080,
+          "height": 1350
+        }
+      ]
+    }
+  ]
+}

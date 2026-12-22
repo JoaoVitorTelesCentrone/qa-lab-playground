@@ -1,0 +1,14 @@
+Comparar ferramentas fica mais útil quando existe uma tarefa concreta para orientar a conversa.
+
+O comparador do QA Lab permite colocar duas ou três ferramentas lado a lado usando as informações dos guias: área de uso, proposta, tópicos de estudo, documentação e materiais disponíveis.
+
+Ele ajuda a organizar a investigação. A quantidade de links ou vídeos no guia representa o material de estudo reunido no acervo; não é uma nota de qualidade da ferramenta.
+
+Depois de consultar o quadro, escolha uma tarefa pequena e tente realizá-la com as candidatas. Registre o que conseguiu verificar, as limitações encontradas e o que precisaria estudar antes de adotar uma delas.
+
+Uma comparação pode terminar com uma escolha ou com uma pergunta melhor para o time.
+
+Abra o comparador:
+https://qa-lab-playground-web.vercel.app/explorar/comparar?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=12-comparar-ferramentas-pt
+
+#QA #FerramentasDeQA #TestesDeSoftware

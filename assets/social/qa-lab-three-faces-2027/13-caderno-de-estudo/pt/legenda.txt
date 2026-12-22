@@ -1,0 +1,16 @@
+Depois de ler um material de QA, tento responder: o que eu faria diferente no meu projeto a partir dessa ideia?
+
+O caderno do QA Lab foi pensado para organizar essa passagem entre leitura e aplicação.
+
+Você pode abrir um material pelo acervo e registrar uma pergunta de análise, a evidência ou fonte, uma aplicação no projeto e o próximo passo. Também pode retomar os percursos de estudo e criar uma ficha para avaliar um projeto.
+
+As notas ficam salvas no navegador. A exportação em Markdown permite guardar uma cópia ou compartilhar seu raciocínio.
+
+Para começar, escolha uma leitura e escreva uma pergunta específica. Depois anote o que ainda precisaria observar para responder com segurança.
+
+O objetivo é dar continuidade ao estudo com uma ação que você consiga explicar.
+
+Abra seu caderno:
+https://qa-lab-playground-web.vercel.app/explorar/caderno?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=13-caderno-de-estudo-pt
+
+#QA #AprendizadoContinuo #QualidadeDeSoftware

@@ -1,6 +1,8 @@
 # Posts do LinkedIn — lançamento do QA Lab (dezembro de 2026)
 
-Dez posts para começar a divulgar o site. Todos partem de conteúdo que já está publicado.
+> Material histórico. Parte dos artigos citados abaixo foi retirada do blog. Para divulgar a versão atual do projeto, use a [nova campanha com 15 temas em português e inglês](../assets/social/qa-lab-three-faces-2027/README.md), com links atuais e peças prontas.
+
+Dez posts do planejamento inicial de divulgação do site.
 
 ## Como usar
 

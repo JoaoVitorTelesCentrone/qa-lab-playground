@@ -1,0 +1,1 @@
+Página 1: Antes da ferramenta, o problema. Escolha uma pergunta de trabalho para orientar o estudo. Interface → Playwright; API → Postman; Dados → SQL. Exemplos de caminhos de estudo. Explore os guias — João Centrone · QA Lab.

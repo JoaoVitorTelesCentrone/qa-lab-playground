@@ -1,0 +1,1 @@
+Page 1: Start with the problem. Choose a work-related question to guide your learning. UI → Playwright; API → Postman; Data → SQL. Examples of study directions. Explore the guides — João Centrone · QA Lab.

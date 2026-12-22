@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Lab, newsletter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#EEF0E4}a:hover{color:#B7C4A1}
+:focus-visible{outline:3px solid #F2A93B;outline-offset:0;box-shadow:0 0 0 6px #14160F}
+.grito{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-kerning:none;letter-spacing:0;white-space:nowrap!important}
+.fita{display:block;width:120%;margin-left:-10%;padding:12px 0 13px;background:#14160F;color:#F2A93B;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;text-align:center;white-space:nowrap;transform:rotate(-4deg)}
+@keyframes treme{0%,100%{transform:none}15%{transform:translateX(-14px) rotate(-1.5deg)}35%{transform:translateX(12px) rotate(1.2deg)}55%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+@keyframes carimba{from{transform:scale(2.4) rotate(-14deg)}}
+.treme{animation:treme .45s ease-out}.carimba{animation:carimba .28s cubic-bezier(.2,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){.treme,.carimba{animation:none}}
+.cx{container-type:inline-size;background:#14160F;color:#EEF0E4;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:18px;line-height:1.6}
+.cx *{box-sizing:border-box}.cx p,.cx ul{margin:0}.cx img{display:block}
+.dn{max-width:1280px;margin:0 auto;padding:0 64px}.bl{position:relative;isolation:isolate;overflow:hidden}
+.pt{position:absolute;left:0;bottom:0;width:100%;height:45%;object-fit:cover;object-position:bottom;z-index:-2;opacity:.6}
+.an{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 28px;border:0;border-radius:4px;background:#14160F;color:#EEF0E4;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.bt:hover{background:#1E2118;color:#EEF0E4}.bt.cl{background:#EEF0E4;color:#14160F}.bt.cl:hover{background:#B7C4A1}
+.nv a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:400 21px/1 Anton,sans-serif;text-transform:uppercase}.nv a[aria-current]{color:#F2A93B}
+.cp input{width:100%;height:64px;padding:0 16px;border:3px solid #14160F;border-radius:4px;background:#EEF0E4;color:#14160F;font:600 19px 'Plus Jakarta Sans',sans-serif}
+.rg{--w:520px}.nw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}.nwg{--w:590px}
+.nh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:center}.ng{--w:600px}.sg{--w:min(100cqw - 128px,900px)}
+.tr{display:grid;grid-template-columns:repeat(3,1fr)}.tr>div{--w:310px;padding:48px 40px 52px}.eb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}.eg{--w:560px}
+@container (max-width:860px){.dn{padding:0 20px}.rg{--w:calc(100cqw - 40px)}.rb{width:142px!important;height:142px!important;right:-26px!important;top:auto!important;bottom:104px}.nw{display:block}.nwg{--w:calc(100cqw - 40px)}.nwi{width:200px!important;height:200px!important;margin-top:28px}.nh,.tr,.eb{display:block}.ng,.sg,.eg{--w:calc(100cqw - 40px)}.tr>div{--w:calc(100cqw - 40px);padding:40px 20px 44px}.ni{width:290px!important;height:290px!important;margin:0 auto 34px!important}.nf{margin-top:34px}.cap{margin:0 auto 40px!important}}
+</style>
+</helmet>
+<div class="cx">
+<header class="dn" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px">
+<a href="Main.dc.html" class="an" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-size: 30px; line-height: 1; text-transform: none"><svg width="30" height="34" viewBox="0 0 26 30" aria-hidden="true"><path d="M8 0h10v3h-2v8l9 15a2.6 2.6 0 0 1-2.3 4H3.3A2.6 2.6 0 0 1 1 26l9-15V3H8z" fill="#B7C4A1"></path></svg><span>QA Lab</span></a>
+<nav class="nv" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 0 26px"><a href="Artigos.dc.html">Artigos</a><a href="Projetos.dc.html">Projetos</a><a href="Newsletter.dc.html" aria-current="page">Newsletter</a></nav>
+</header>
+<main>
+<section class="bl" style="background: #B7C4A1; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 35%; opacity: 0.45">
+<div class="dn nh" style="padding-top: 48px; padding-bottom: 72px">
+<div><h1 class="grito ng"><span style="display: block; font-size: calc(var(--w) * 0.3520); line-height: .95">Um bug </span><span style="display: block; font-size: calc(var(--w) * 0.2124); line-height: .95">por semana </span><span style="display: block; font-size: calc(var(--w) * 0.3975); line-height: .95">no seu </span><span style="display: block; font-size: calc(var(--w) * 0.3956); line-height: .95">e-mail</span></h1></div>
+<div class="nf">
+<img class="ni" src="icones/especime.svg" alt="" style="width: 400px; height: 400px; margin-bottom: 34px; transform: rotate(-5deg)">
+<sc-if value="{{ faltaAssinar }}" hint-placeholder-val="{{ true }}">
+<form class="cp" onSubmit="{{ assinar }}" style="display: flex; flex-direction: column; gap: 14px"><div><label for="email" style="display: block; margin-bottom: 6px; font-weight: 700">Seu e-mail</label><input id="email" type="email" required autocomplete="email"></div><button class="bt" type="submit">Quero o bug</button></form>
+</sc-if>
+<sc-if value="{{ assinou }}" hint-placeholder-val="{{ false }}">
+<div class="treme" role="status" style="padding: 24px; background: #14160F; color: #EEF0E4"><span class="an" style="display: block; font-size: 84px; line-height: 1.1; color: #B7C4A1">Fechou!</span><p style="margin-top: 6px; font-weight: 600">Olha seu e-mail e confirma a inscrição.</p></div>
+</sc-if>
+</div>
+</div>
+</section>
+<section class="tr" aria-label="O que chega">
+<div style="background: #F2A93B; color: #14160F"><h2 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.3520); line-height: .95">Um bug </span><span style="display: block; font-size: calc(var(--w) * 0.2310); line-height: .95">de verdade</span></h2><p style="margin-top: 18px; font-weight: 600">Tirado do dia a dia, com o contexto que faltou na história.</p></div>
+<div style="background: #EEF0E4; color: #14160F"><h2 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.4667); line-height: .95">Como </span><span style="display: block; font-size: calc(var(--w) * 0.4219); line-height: .95">achar</span></h2><p style="margin-top: 18px; font-weight: 600">A técnica por trás e os valores que você testaria.</p></div>
+<div style="background: #7F8C6B; color: #14160F"><h2 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.4879); line-height: .95">O que </span><span style="display: block; font-size: calc(var(--w) * 0.2425); line-height: .95">perguntar</span></h2><p style="margin-top: 18px; font-weight: 600">A pergunta de refinamento que teria evitado tudo.</p></div>
+</section>
+<section class="bl" style="background: #14160F">
+<img src="texturas/cultura.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1">
+<div class="dn eb" style="padding-top: 80px; padding-bottom: 88px">
+<div class="cap bl" style="width: 340px; height: 470px; margin: 0 auto; padding: 28px; background: #F2A93B; color: #14160F; transform: rotate(-4deg); --w: 284px"><img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 50%; opacity: 0.6"><img src="icones/besouro-escuro.svg" alt="" style="position: absolute; right: -50px; bottom: -34px; width: 270px; height: 270px; transform: rotate(-24deg); z-index: -1"><span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.3077); line-height: .95">Como se </span><span style="display: block; font-size: calc(var(--w) * 0.2752); line-height: .95">destacar </span><span style="display: block; font-size: calc(var(--w) * 0.2980); line-height: .95">como QA</span></span><span style="display: inline-block; margin-top: 14px; padding: 4px 10px; background: #14160F; color: #EEF0E4; font-size: 15px; font-weight: 700">Mesmo começando agora</span></div>
+<div><h2 class="grito eg"><span style="display: block; font-size: calc(var(--w) * 0.3246); line-height: .95">E leva o </span><span style="display: block; font-size: calc(var(--w) * 0.1942); line-height: .95">e-book junto</span></h2><p style="margin-top: 24px; font-size: 20px">Escrito por Gustavo Alves e João Centrone. Chega no primeiro e-mail, de graça.</p></div>
+</div>
+</section>
+</main>
+<footer class="bl" style="background: #F2A93B; color: #14160F">
+<img class="pt" src="texturas/pontilhado-escuro.svg" alt="" style="height: 35%; opacity: 0.6">
+<img src="icones/besouro-escuro.svg" alt="" class="rb" style="position: absolute; right: -70px; top: -50px; width: 460px; height: 460px; transform: rotate(-32deg); z-index: -1">
+<div class="dn" style="padding-top: 56px; padding-bottom: 40px">
+<h2 class="grito rg"><span style="display: block; font-size: calc(var(--w) * 0.2616); line-height: .95">Achou um </span><span style="display: block; font-size: calc(var(--w) * 0.2637); line-height: .95">bug aqui?</span></h2>
+<div style="margin-top: 28px"><a class="bt" href="#linkedin">Conta pra gente</a></div>
+</div>
+<div style="background: #14160F; color: #BDC3AE"><div class="dn" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 18px; padding-bottom: 18px; font-size: 15px"><span>QA Lab, por João Centrone e Gustavo Alves</span><span style="display: flex; gap: 24px"><a href="#linkedin" style="display: flex; align-items: center; min-height: 44px">LinkedIn</a><a href="#youtube" style="display: flex; align-items: center; min-height: 44px">YouTube</a></span></div></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2572}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { assinou: false };
+}
+renderVals() {
+const s = this.state;
+return {
+assinar: (e) => { e.preventDefault(); this.setState({ assinou: true }); },
+botao: this.state.assinou ? 'Assinado' : 'Assinar',
+assinou: this.state.assinou, faltaAssinar: !this.state.assinou
+};
+}
+}
+</script>
+</body>
+</html>

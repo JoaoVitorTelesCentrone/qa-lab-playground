@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Lab, artigo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.lt{--f:#14160F;--fe:#1E2118;--t:#EEF0E4;--ts:#BDC3AE;--l:#454B39;--m:#B7C4A1;container-type:inline-size;position:relative;overflow:hidden;background:var(--f);color:var(--t);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.lt>*{--w:460px}
+.lt.papel{--f:#EEF0E4;--fe:#DFE4D0;--t:#14160F;--ts:#4A513C;--l:#B2BB9D;--m:#4F5B3A}
+.lt.salvia{--f:#B7C4A1;--fe:#A8B691;--t:#14160F;--ts:#2F3524;--l:#84946E;--m:#14160F}
+.lt *{box-sizing:border-box}
+.lt a{color:inherit}
+.lt button{font:700 15px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer;border-radius:4px}
+.lt button[aria-disabled=true]{opacity:.55;cursor:default}
+.lt :focus-visible{outline:3px solid #F2A93B;outline-offset:0;box-shadow:0 0 0 6px #14160F}
+.lt h1,.lt h2,.lt h3{margin:0;font-family:Anton,sans-serif;font-weight:400;text-wrap:balance}
+.lt p{margin:0;text-wrap:pretty}
+.txt{display:flex;flex-direction:column;gap:1.25em;line-height:1.68;width:100%;max-width:680px}
+.txt h2{margin-top:44px;scroll-margin-top:100px}
+.lt .barra{display:none}.so-largo{display:block}.so-cel{display:none}
+.corpo{display:grid;grid-template-columns:240px minmax(0,680px);gap:88px;max-width:1280px;margin:0 auto;padding:72px 64px 88px}
+.lado{position:sticky;top:112px;align-self:start}
+.capa{position:relative;height:850px;overflow:hidden;isolation:isolate;background:#F2A93B;color:#14160F}
+.capa-in{position:relative;max-width:1280px;height:100%;margin:0 auto;padding:44px 64px 0;--w:610px}.capa-b{position:absolute;right:-190px;top:10px;width:720px;height:720px;transform:rotate(24deg);z-index:-1}
+.capa .fita{position:absolute;left:0;bottom:36px;font-size:70px}.capa-m{position:relative;display:inline-block;padding:8px 14px 9px;background:#14160F;color:#EEF0E4;margin-top:26px;font-size:17px;line-height:1.4}
+.txt{--w:480px}
+.sangra{margin:12px 0;border-radius:4px}
+.icb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:60px;border:0;background:none;color:#EEF0E4;flex:1}
+.lt .icb{font-size:13px;font-weight:600}.icb[aria-pressed=true]{color:#B7C4A1}
+.folha{animation:sobe .22s ease-out}@keyframes sobe{from{transform:translateY(40%)}}
+@media (prefers-reduced-motion:reduce){.folha{animation:none}}
+@container (max-width:760px){
+.so-largo{display:none}.so-cel{display:block}.lt>*{--w:calc(100cqw - 40px)}.lt .barra{display:flex}
+.corpo{display:block;padding:32px 20px 56px}
+.capa{height:698px}.capa-in{padding:24px 20px 0;--w:calc(100cqw - 40px)}.capa-b{right:-26px;top:auto;bottom:62px;width:312px;height:312px;transform:rotate(28deg)}
+.capa .fita{bottom:16px;font-size:10.6cqw}.capa-m{margin-top:18px;font-size:16px}.txt{--w:calc(100cqw - 40px)}
+.sangra{margin:12px -20px;border-radius:0}
+}
+.grito{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-kerning:none;letter-spacing:0;white-space:nowrap!important}
+.fita{display:block;width:120%;margin-left:-10%;padding:12px 0 13px;background:#14160F;color:#F2A93B;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;text-align:center;white-space:nowrap;transform:rotate(-4deg)}
+@keyframes treme{0%,100%{transform:none}15%{transform:translateX(-14px) rotate(-1.5deg)}35%{transform:translateX(12px) rotate(1.2deg)}55%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+@keyframes carimba{from{transform:scale(2.4) rotate(-14deg)}}
+.treme{animation:treme .45s ease-out}.carimba{animation:carimba .28s cubic-bezier(.2,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){.treme,.carimba{animation:none}}
+</style>
+</helmet>
+<div class="{{ classe }}" style="height: {{ altura }}">
+
+<div ref="{{ refRolagem }}" onScroll="{{ rolou }}" style="height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain">
+
+<header style="position: sticky; top: 0; z-index: 3; background: #14160F; color: #EEF0E4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(8px, 5cqw, 64px); height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Artigos.dc.html" aria-label="Voltar para os artigos" style="display: flex; align-items: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 0 8px; text-decoration: none; font-family: Anton, sans-serif; font-size: 22px">
+<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10L10 18" stroke="#B7C4A1" stroke-width="3" fill="none"></path></svg>
+<svg width="21" height="24" viewBox="0 0 26 30" aria-hidden="true"><path d="M8 0h10v3h-2v8l9 15a2.6 2.6 0 0 1-2.3 4H3.3A2.6 2.6 0 0 1 1 26l9-15V3H8z" fill="#B7C4A1"></path></svg>
+<span>QA Lab</span></a>
+<span ref="{{ refFalta }}" style="padding: 0 12px; font-size: 15px; font-weight: 600; color: #BDC3AE">6 min de leitura</span>
+</div>
+<div role="progressbar" aria-label="Quanto você já leu" aria-valuemin="0" aria-valuemax="100" ref="{{ refBarra }}" style="position: relative; height: 16px; background: #1E2118">
+<svg aria-hidden="true" width="100%" height="16" style="position: absolute; inset: 0"><defs><pattern id="reguaLeitura" width="50" height="16" patternUnits="userSpaceOnUse"><path d="M1 16V4" stroke="#B7C4A1" stroke-width="2"></path><path d="M11 16V10M21 16V10M31 16V10M41 16V10" stroke="#7F8C6B" stroke-width="1.5"></path></pattern></defs><rect width="100%" height="16" fill="url(#reguaLeitura)"></rect></svg>
+<div ref="{{ refLido }}" style="position: absolute; left: 0; bottom: 0; height: 4px; width: 0%; background: #B7C4A1"></div>
+<img ref="{{ refBesouro }}" src="icones/besouro.svg" alt="" style="position: absolute; left: 0%; top: -9px; width: 34px; height: 34px; transform: translateX(0%) rotate(90deg)">
+</div>
+</header>
+
+<main>
+<div class="capa">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 60%; object-fit: cover; object-position: bottom; z-index: -2">
+<div class="capa-in">
+<img class="capa-b" src="icones/besouro-escuro.svg" alt="">
+<h1 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.3401); line-height: .95">18 anos </span><span style="display: block; font-size: calc(var(--w) * 0.2931); line-height: .95">entra ou </span><span style="display: block; font-size: calc(var(--w) * 0.2266); line-height: .95; margin-top: 0.20em">não entra?</span><span class="fita">O bug mora no limite</span></h1>
+<div class="capa-m"><strong style="display: block">João Centrone</strong>Fundamentos</div>
+</div>
+</div>
+
+<div class="corpo">
+<aside class="lado so-largo">
+<nav aria-label="Neste artigo" style="display: flex; flex-direction: column">
+<sc-for list="{{ secoes }}" as="s" hint-placeholder-count="5">
+<a href="{{ s.href }}" onClick="{{ s.ir }}" aria-current="{{ s.atual }}" style="display: flex; align-items: center; min-height: 44px; padding-left: 16px; border-left: 3px solid {{ s.borda }}; color: {{ s.cor }}; font-size: 16px; line-height: 1.35; font-weight: 600; text-decoration: none">{{ s.nome }}</a>
+</sc-for>
+</nav>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px">
+<div role="group" aria-label="Tamanho do texto" style="display: flex; gap: 8px">
+<button type="button" onClick="{{ menor }}" aria-disabled="{{ noMinimo }}" aria-label="Diminuir o texto" style="flex: 1; height: 44px; border: 1px solid var(--ts); background: none; color: var(--t)">A−</button>
+<button type="button" onClick="{{ maior }}" aria-disabled="{{ noMaximo }}" aria-label="Aumentar o texto" style="flex: 1; height: 44px; border: 1px solid var(--ts); background: none; color: var(--t); font-size: 20px">A+</button>
+</div>
+<div role="group" aria-label="Fundo da página" style="display: flex; gap: 8px">
+<sc-for list="{{ temas }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.usar }}" aria-pressed="{{ t.ativo }}" style="flex: 1; height: 44px; border: {{ t.borda }}; background: {{ t.fundo }}; color: {{ t.cor }}">{{ t.nome }}</button>
+</sc-for>
+</div>
+</div>
+</aside>
+
+<article class="txt" style="font-size: {{ corpo }}">
+<div id="resumo" style="padding: 20px; background: var(--fe); border-radius: 4px; display: flex; flex-direction: column; gap: .7em; font-size: .92em; line-height: 1.5">
+<h3 style="font-size: 1.9em; line-height: 1.1; text-transform: uppercase">Só tem 20 segundos?</h3>
+<p>Quando a regra tem um limite, teste o valor <strong>antes</strong>, o valor <strong>exato</strong> e o valor <strong>depois</strong>. O erro quase sempre está no exato.</p>
+</div>
+
+<p style="font-size: 1.2em; line-height: 1.5; font-weight: 500">A história dizia: “a partir de 18 anos, o usuário pode se cadastrar”.</p>
+<div class="sangra" style="overflow: hidden">
+<p class="grito" style="padding: 4px 20px 22px"><span style="display: block; font-size: calc(var(--w) * 0.1558); line-height: .95">Com 25, passou. </span><span style="display: block; font-size: calc(var(--w) * 0.1589); line-height: .95; margin-top: 0.16em">Com 10, barrou.</span></p>
+<p class="grito" style="padding: 22px 20px 34px; background: #EEF0E4; color: #14160F"><span style="display: block; font-size: calc(var(--w) * 0.2371); line-height: .95">Subiu para </span><span style="display: block; font-size: calc(var(--w) * 0.2484); line-height: .95; margin-top: 0.20em">produção.</span></p>
+</div>
+<p>Aí alguém que fez aniversário ontem tentou criar a conta e recebeu “você precisa ser maior de idade”.</p>
+<p>O sistema estava errado, e os dois testes estavam certos. Eles só não olharam para o lugar onde esse tipo de erro acontece.</p>
+
+<h2 id="sinal" class="grito" style="color: var(--t)"><span style="display: block; font-size: calc(var(--w) * 0.2879); line-height: .95">Um sinal </span><span style="display: block; font-size: calc(var(--w) * 0.3598); line-height: .95">errado</span></h2>
+<p>A regra pede “maior ou igual a 18”. O código dizia “maior que 18”. É um caractere de diferença, e só uma idade mostra o problema: 18.</p>
+<div class="sangra" role="img" aria-label="O código usa maior que 18. A regra pede maior ou igual a 18." style="overflow: hidden; color: #14160F; text-align: center; font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1">
+<div style="position: relative; padding: 22px 20px 48px; background: #F2A93B"><span style="display: block; font-size: 24px">O código</span><span style="display: block; font-size: 168px; line-height: 1.05">&gt; 18</span></div>
+<span class="fita" style="position: relative; margin-top: -26px; margin-bottom: -26px; font-size: 30px; color: #EEF0E4">Um caractere de diferença</span>
+<div style="padding: 50px 20px 26px; background: #B7C4A1"><span style="display: block; font-size: 24px">A regra</span><span style="display: block; font-size: 168px; line-height: 1.05"><span style="display: inline-block; line-height: .82; border-bottom: 15px solid #14160F">&gt;</span> 18</span></div>
+</div>
+<p>Qualquer valor longe do limite passa nas duas versões. Você pode testar 30, 45 e 60 e ganhar três resultados verdes que não provam nada novo.</p>
+
+<h2 id="tres" class="grito" style="color: var(--t)"><span style="display: block; font-size: calc(var(--w) * 0.1770); line-height: .95; padding-top: .16em">Os três testes </span><span style="display: block; font-size: calc(var(--w) * 0.2167); line-height: .95">que bastam</span></h2>
+<p>Análise de valor limite é isso: testar o limite e os vizinhos dele. Rode os três e veja qual quebra.</p>
+<div class="sangra" style="background: #1E2118; color: #EEF0E4; overflow: hidden; font-size: 17px; line-height: 1.35">
+<sc-for list="{{ casos }}" as="c" hint-placeholder-count="3">
+<div aria-live="polite" style="border-bottom: 2px solid #14160F">
+<sc-if value="{{ c.calmo }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 18px; min-height: 136px; padding: 12px 20px">
+<span style="flex: none; width: 118px; font-family: Anton, sans-serif; font-size: 112px; line-height: 1.05">{{ c.valor }}</span>
+<span style="flex: 1; min-width: 0; font-weight: 600; font-size: 18px">{{ c.texto }}</span>
+<sc-if value="{{ c.falta }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.rodar }}" aria-label="{{ c.rotulo }}" style="flex: none; height: 60px; padding: 0 20px; border: 0; background: #EEF0E4; color: #14160F; font: 400 24px Anton, sans-serif; text-transform: uppercase">Testar</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ c.bug }}" hint-placeholder-val="{{ false }}">
+<div class="treme" style="position: relative; overflow: hidden; isolation: isolate; padding: 16px 20px 24px; background: #F2A93B; color: #14160F">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 70%; object-fit: cover; object-position: bottom; z-index: -2; opacity: .55">
+<img class="carimba" src="icones/besouro-escuro.svg" alt="" style="position: absolute; right: -18px; top: -30px; width: 200px; height: 200px; rotate: 24deg; z-index: -1">
+<span style="display: block; font-family: Anton, sans-serif; font-size: 150px; line-height: 1.05">18</span>
+<span class="grito" style="display: block"><span style="display: block; font-size: calc(var(--w) * 0.3083); line-height: .95">Quebrou</span></span>
+<span style="display: inline-block; margin-top: 14px; padding: 8px 12px; background: #14160F; color: #EEF0E4; font-weight: 700">Devia aceitar. Recusou.</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<h2 id="codigo" class="grito" style="color: var(--t)"><span style="display: block; font-size: calc(var(--w) * 0.1662); line-height: .95">Automatizando </span><span style="display: block; font-size: calc(var(--w) * 0.1963); line-height: .95">com Cypress</span></h2>
+<p>Coloque os casos em uma lista. Quando a regra mudar, você muda a lista e não o teste.</p>
+<div class="sangra" style="background: #1E2118; color: #EEF0E4; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid #454B39; font-size: 15px; font-weight: 600"><span>cadastro.cy.js</span><button type="button" onClick="{{ copiarCodigo }}" style="height: 44px; padding: 0 16px; border: 0; background: #14160F; color: #EEF0E4">Copiar</button></div>
+<pre ref="{{ refCodigo }}" tabindex="0" aria-label="Exemplo de código em Cypress" style="margin: 0; padding: 16px 0; overflow-x: auto; font: 400 14px/1.75 'JetBrains Mono', monospace"><code style="display: block; width: max-content; min-width: 100%; font: inherit"><span style="display: block; white-space: pre; padding: 0 20px">const casos = [</span><span style="display: block; white-space: pre; padding: 0 20px">  [17, 'Idade mínima: 18 anos'],</span><span style="display: block; white-space: pre; padding: 0 20px; background: #F2A93B; color: #14160F">  [18, 'Conta criada'],</span><span style="display: block; white-space: pre; padding: 0 20px">  [19, 'Conta criada'],</span><span style="display: block; white-space: pre; padding: 0 20px">]</span><span style="display: block; padding: 0 20px"> </span><span style="display: block; white-space: pre; padding: 0 20px">casos.forEach(([idade, aviso]) =&gt; {</span><span style="display: block; white-space: pre; padding: 0 20px">  it('cadastro com ' + idade, () =&gt; {</span><span style="display: block; white-space: pre; padding: 0 20px">    cy.visit('/cadastro')</span><span style="display: block; white-space: pre; padding: 0 20px">    cy.get('[data-cy=idade]')</span><span style="display: block; white-space: pre; padding: 0 20px">      .type(idade)</span><span style="display: block; white-space: pre; padding: 0 20px">    cy.get('[data-cy=enviar]').click()</span><span style="display: block; white-space: pre; padding: 0 20px">    cy.contains(aviso)</span><span style="display: block; white-space: pre; padding: 0 20px">      .should('be.visible')</span><span style="display: block; white-space: pre; padding: 0 20px">  })</span><span style="display: block; white-space: pre; padding: 0 20px">})</span></code></pre>
+</div>
+
+<h2 id="pergunta" class="grito" style="color: var(--t)"><span style="display: block; font-size: calc(var(--w) * 0.1790); line-height: .95">A pergunta no </span><span style="display: block; font-size: calc(var(--w) * 0.2006); line-height: .95">refinamento</span></h2>
+<p>O teste acha o bug. A pergunta evita que ele nasça. Quando ler “a partir de”, “até”, “no máximo” ou “entre” em uma história, pergunte em voz alta:</p>
+<figure class="sangra" style="position: relative; isolation: isolate; overflow: hidden; padding: 40px 20px 36px; background: #B7C4A1; color: #14160F">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; object-fit: cover; object-position: bottom; z-index: -1; opacity: .5">
+<blockquote class="grito"><span style="display: block; font-size: calc(var(--w) * 0.1729); line-height: .95">“E exatamente </span><span style="display: block; font-size: calc(var(--w) * 0.2625); line-height: .95">no limite, </span><span style="display: block; font-size: calc(var(--w) * 0.4879); line-height: .95; margin-top: 0.16em">o que </span><span style="display: block; font-size: calc(var(--w) * 0.2202); line-height: .95">acontece?”</span></blockquote>
+<button type="button" onClick="{{ copiarFrase }}" style="margin-top: 30px; height: 60px; padding: 0 24px; border: 0; background: #14160F; color: #EEF0E4; font: 400 24px Anton, sans-serif; text-transform: uppercase">Copiar frase</button>
+</figure>
+<p>Leva dez segundos e costuma revelar que cada pessoa na sala tinha uma resposta diferente.</p>
+
+<h2 id="treino" class="grito" style="color: var(--t)"><span style="display: block; font-size: calc(var(--w) * 0.3317); line-height: .95; padding-top: .16em">Agora é </span><span style="display: block; font-size: calc(var(--w) * 0.2679); line-height: .95; margin-top: 0.20em">com você</span></h2>
+<p>A regra diz: “no máximo 5 itens no carrinho”. Quais quantidades você testa?</p>
+<div role="group" aria-label="Escolha uma resposta" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ respostas }}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{ r.escolher }}" aria-pressed="{{ r.marcada }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 92px; padding: 0 20px; border: 3px solid {{ r.borda }}; background: {{ r.fundo }}; color: {{ r.cor }}; font: 400 46px/1.1 Anton, sans-serif; text-align: left"><span>{{ r.nome }}</span><span style="font-size: 26px; text-transform: uppercase">{{ r.marca }}</span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="min-height: 1.7em; font-weight: 600">{{ retorno }}</p>
+</article>
+</div>
+
+<section style="background: #1E2118; color: #EEF0E4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px clamp(20px, 5cqw, 64px) 56px">
+<h2 class="grito" style="margin-bottom: 28px; max-width: 560px"><span style="display: block; font-size: calc(var(--w) * 0.2929); line-height: .95">Continue </span><span style="display: block; font-size: calc(var(--w) * 0.4471); line-height: .95">lendo</span></h2>
+<a href="Artigo.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px; background: #7F8C6B; color: #14160F; border-radius: 4px; text-decoration: none"><img src="icones/tubo-quebrado.svg" alt="" style="width: 230px; height: 230px; margin-left: -34px"><span style="flex: 1 1 260px"><strong style="display: block; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 12.5cqw, 76px); line-height: 1.16; text-transform: uppercase">O seletor quebrou e ninguém avisou</strong><span style="display: block; margin-top: 8px; font-size: 16px; font-weight: 500">Automação, 7 min de leitura</span></span></a>
+<a href="Artigo.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #454B39; text-decoration: none"><img src="icones/placa.svg" alt="" style="flex: none; width: 76px; height: 76px"><span><strong style="display: block; font: 400 27px/1.2 Anton, sans-serif; text-transform: uppercase">Você ficou de fora do refinamento. E agora?</strong><span style="font-size: 15px; color: #BDC3AE">Ágil, 4 min de leitura</span></span></a>
+<a href="Artigo.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; text-decoration: none"><img src="icones/termometro.svg" alt="" style="flex: none; width: 76px; height: 76px"><span><strong style="display: block; font: 400 27px/1.2 Anton, sans-serif; text-transform: uppercase">Troque o sleep por uma condição</strong><span style="font-size: 15px; color: #BDC3AE">Automação, 5 min de leitura</span></span></a>
+</div>
+</section>
+
+<section style="position: relative; isolation: isolate; overflow: hidden; background: #B7C4A1; color: #14160F">
+<img src="texturas/pontilhado.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 48%; object-fit: cover; object-position: bottom; z-index: -1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px clamp(20px, 5cqw, 64px) 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px">
+<img src="icones/especime.svg" alt="" style="width: 240px; height: 240px; transform: rotate(-5deg)">
+<div style="flex: 1 1 280px"><h2 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.3520); line-height: .95">Um bug </span><span style="display: block; font-size: calc(var(--w) * 0.2124); line-height: .95">por semana </span><span style="display: block; font-size: calc(var(--w) * 0.1877); line-height: .95">no seu e-mail</span></h2><p style="margin-top: 10px; font-size: 17px; line-height: 1.55; font-weight: 500">Assine e receba também o e-book “Como se Destacar como QA (Mesmo Começando Agora)”.</p></div>
+<form onSubmit="{{ assinar }}" style="flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div style="flex: 1 1 190px"><label for="email-artigo" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700">Seu e-mail</label><input id="email-artigo" type="email" required autocomplete="email" style="width: 100%; height: 52px; padding: 0 14px; border: 2px solid #14160F; border-radius: 4px; background: #EEF0E4; color: #14160F; font: 500 17px 'Plus Jakarta Sans', sans-serif"></div>
+<button type="submit" style="height: 52px; padding: 0 24px; border: 0; background: #14160F; color: #EEF0E4; font-size: 17px">{{ botao }}</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="bl" style="position: relative; isolation: isolate; overflow: hidden; background: #F2A93B; color: #14160F">
+<img src="texturas/pontilhado-escuro.svg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 40%; object-fit: cover; object-position: bottom; z-index: -2; opacity: .6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px clamp(20px, 5cqw, 64px) 40px"><h2 class="grito"><span style="display: block; font-size: calc(var(--w) * 0.2616); line-height: .95">Achou um </span><span style="display: block; font-size: calc(var(--w) * 0.2637); line-height: .95">bug aqui?</span></h2><a href="#linkedin" style="display: inline-flex; align-items: center; min-height: 64px; margin-top: 26px; padding: 0 28px; background: #14160F; color: #EEF0E4; border-radius: 4px; font: 400 26px/1 Anton, sans-serif; text-transform: uppercase; text-decoration: none">Conta pra gente</a></div>
+<div style="background: #14160F; color: #BDC3AE; font-size: 15px"><div style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(20px, 5cqw, 64px)">QA Lab, por João Centrone e Gustavo Alves</div><div class="so-cel" style="height: 72px"></div></div>
+</footer>
+</div>
+
+<div class="barra" ref="{{ refAcoes }}" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 4px 8px 8px; background: #14160F; border-top: 1px solid #454B39; transition: transform .2s">
+<button class="icb" type="button" onClick="{{ abrirIndice }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM10 5h11v2H10zM10 11h11v2H10zM10 17h11v2H10z" fill="currentColor"></path></svg>Índice</button>
+<button class="icb" type="button" onClick="{{ abrirAjustes }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3h3L17 21h-3.200l-1.500-4.300H5.700L4.200 21H1zM6.600 14h4.800L9 7zM18 8h2v3h3v2h-3v3h-2v-3h-3v-2h3z" fill="currentColor"></path></svg>Texto</button>
+<button class="icb" type="button" onClick="{{ salvar }}" aria-pressed="{{ salvo }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20l-7-5.500L5 22z" fill="{{ marcador }}" stroke="currentColor" stroke-width="2.200"></path></svg>{{ textoSalvar }}</button>
+<button class="icb" type="button" onClick="{{ enviar }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 6-1.700 1.700-3.100-3.100V16h-2.400V6.600L7.700 9.700 6 8zM3 13h2.500v6.500h13V13H21v9H3z" fill="currentColor"></path></svg>Enviar</button>
+</div>
+
+<sc-if value="{{ temFolha }}" hint-placeholder-val="{{ false }}">
+<div onKeyDown="{{ teclaFolha }}" style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end">
+<button type="button" onClick="{{ fechar }}" aria-label="Fechar painel" tabindex="-1" style="position: absolute; inset: 0; border: 0; border-radius: 0; background: rgba(20, 22, 15, .72)"></button>
+<div class="folha" ref="{{ refFolha }}" role="dialog" aria-modal="true" aria-label="{{ nomeFolha }}" tabindex="-1" style="position: relative; max-height: 84%; overflow-y: auto; padding: 12px 20px 28px; background: #1E2118; color: #EEF0E4; border-top: 4px solid #B7C4A1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px"><h2 style="font-size: 44px; line-height: 1.1; text-transform: uppercase">{{ nomeFolha }}</h2><button type="button" onClick="{{ fechar }}" aria-label="Fechar" style="width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; color: #EEF0E4"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2L18 18M18 2L2 18" stroke="currentColor" stroke-width="3"></path></svg></button></div>
+<sc-if value="{{ folhaIndice }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Neste artigo">
+<sc-for list="{{ secoes }}" as="s" hint-placeholder-count="5">
+<a href="{{ s.href }}" onClick="{{ s.ir }}" aria-current="{{ s.atual }}" style="display: flex; align-items: center; gap: 14px; min-height: 60px; border-top: 1px solid #454B39; font-size: 18px; line-height: 1.3; font-weight: 600; color: {{ s.corFolha }}; text-decoration: none"><svg width="16" height="22" viewBox="0 0 16 22" aria-hidden="true" style="flex: none"><path d="M1 1h14v3h-1v11a6 6 0 0 1-12 0V4H1z" fill="#454B39"></path><path d="{{ s.nivel }}" fill="#B7C4A1"></path></svg><span style="flex: 1">{{ s.nome }}</span><span style="font-size: 15px; color: #BDC3AE">{{ s.estado }}</span></a>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{ folhaAjustes }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px; padding-top: 8px">
+<div style="padding: 18px 20px; background: {{ amostraFundo }}; color: {{ amostraCor }}; border-radius: 4px; min-height: 118px; font-size: {{ corpo }}; line-height: 1.6">Testaram com 25, passou. Testaram com 10, barrou.</div>
+<div role="group" aria-label="Tamanho do texto" style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{ menor }}" aria-disabled="{{ noMinimo }}" aria-label="Diminuir o texto" style="flex: 1; height: 56px; border: 1px solid #7F8C6B; background: #14160F; color: #EEF0E4; font-size: 17px">A−</button>
+<span aria-live="polite" style="flex: 1; text-align: center; font-size: 17px; font-weight: 600">{{ nomeTamanho }}</span>
+<button type="button" onClick="{{ maior }}" aria-disabled="{{ noMaximo }}" aria-label="Aumentar o texto" style="flex: 1; height: 56px; border: 1px solid #7F8C6B; background: #14160F; color: #EEF0E4; font-size: 25px">A+</button>
+</div>
+<div role="group" aria-label="Fundo da página" style="display: flex; gap: 12px">
+<sc-for list="{{ temas }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.usar }}" aria-pressed="{{ t.ativo }}" style="flex: 1; height: 64px; border: {{ t.borda }}; background: {{ t.fundo }}; color: {{ t.cor }}; font-size: 16px">{{ t.nome }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 92px; z-index: 6; display: flex; justify-content: center; pointer-events: none">
+<sc-if value="{{ aviso }}" hint-placeholder-val="{{ false }}"><span style="padding: 14px 20px; background: #EEF0E4; color: #14160F; border: 2px solid #14160F; border-radius: 4px; font-size: 16px; font-weight: 700">{{ aviso }}</span></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["escuro","papel","salvia"],"default":"escuro"},"altura":{"editor":null},"secao":{"editor":null},"abre":{"editor":null},"$preview":{"width":1280,"height":8000}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { tema: null, tam: 1, abre: props.abre || '', secao: 'resumo', salvo: false, assinou: false, aviso: '', rodados: props.rodados ? [17, 18] : [], resposta: null };
+this.el = {};
+this.ult = 0;
+const guarda = (n) => (e) => { if (e) this.el[n] = e; };
+this.refs2 = { refRolagem: guarda('rol'), refFalta: guarda('falta'), refBarra: guarda('barra'), refLido: guarda('lido'), refBesouro: guarda('bes'), refCodigo: guarda('cod'), refAcoes: guarda('acoes'), refFolha: guarda('folha') };
+}
+componentDidMount() {
+if (this.props.secao) this.t1 = setTimeout(() => this.irPara(this.props.secao, true), 500);
+}
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+irPara(id, direto) {
+const r = this.el.rol, alvo = r && r.querySelector('#' + id);
+if (!alvo) return;
+this.travado = Date.now() + 900;
+const y = id === 'resumo' ? 0 : r.scrollTop + alvo.getBoundingClientRect().top / this.zoom() - r.getBoundingClientRect().top / this.zoom() - 96;
+const calmo = direto || matchMedia('(prefers-reduced-motion: reduce)').matches;
+r.scrollTo({ top: y, behavior: calmo ? 'auto' : 'smooth' });
+}
+zoom() { const r = this.el.rol; return r.offsetWidth ? r.getBoundingClientRect().width / r.offsetWidth : 1; }
+mediu() {
+const r = this.el.rol, art = r.querySelector('article');
+const z = this.zoom(), topo = r.getBoundingClientRect().top;
+const a = art.getBoundingClientRect();
+const total = a.height / z - r.clientHeight * 0.6;
+const p = r.scrollTop < 8 ? 0 : Math.max(0, Math.min(1, ((topo - a.top) / z + r.clientHeight * 0.4) / Math.max(1, total)));
+const pc = Math.round(p * 100);
+this.el.lido.style.width = pc + '%';
+this.el.bes.style.left = pc + '%';
+this.el.bes.style.transform = 'translateX(-' + pc + '%) rotate(90deg)';
+this.el.barra.setAttribute('aria-valuenow', pc);
+const falta = Math.ceil((1 - p) * 6);
+this.el.falta.textContent = p === 0 ? '6 min de leitura' : p >= 0.99 ? 'Você chegou ao fim' : falta <= 1 ? 'Falta 1 min' : 'Faltam ' + falta + ' min';
+let atual = 'resumo';
+['sinal', 'tres', 'codigo', 'pergunta', 'treino'].forEach((id) => { const e = r.querySelector('#' + id); if (e && (e.getBoundingClientRect().top - topo) / z < 180) atual = id; });
+if (atual !== this.state.secao) this.setState({ secao: atual });
+}
+avisar(t) { this.setState({ aviso: t }); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ aviso: '' }), 2200); }
+copiar(texto, ok) {
+const falhou = () => this.avisar('Não deu para copiar. Selecione o texto.');
+try { navigator.clipboard.writeText(texto).then(() => this.avisar(ok), falhou); } catch (e) { falhou(); }
+}
+abrir(q) { return (e) => { this.volta = e.currentTarget; this.setState({ abre: q }); setTimeout(() => { if (this.el.folha) this.el.folha.focus({ preventScroll: true }); }, 80); }; }
+renderVals() {
+const s = this.state, tema = s.tema || this.props.tema || 'escuro';
+const ordem = [['resumo', 'Começo'], ['sinal', 'Um sinal errado'], ['tres', 'Os três testes que bastam'], ['codigo', 'Automatizando com Cypress'], ['pergunta', 'A pergunta no refinamento'], ['treino', 'Agora é com você']];
+const onde = ordem.findIndex((o) => o[0] === s.secao);
+const cores = { escuro: ['Escuro', '#14160F', '#EEF0E4'], papel: ['Papel', '#EEF0E4', '#14160F'], salvia: ['Sálvia', '#B7C4A1', '#14160F'] };
+const fechar = () => { this.setState({ abre: '' }); setTimeout(() => { if (this.volta) this.volta.focus({ preventScroll: true }); }, 80); };
+const caso = (valor, espera, saiu, bug) => {
+const feito = s.rodados.includes(valor), quebrou = feito && bug;
+return { valor, texto: feito ? espera + ' ' + saiu : espera, falta: !feito, bug: quebrou, calmo: !quebrou, fundo: quebrou ? '#F2A93B' : '#1E2118', cor: quebrou ? '#14160F' : '#EEF0E4', rotulo: 'Testar com ' + valor + ' anos', rodar: () => this.setState({ rodados: [...s.rodados, valor] }) };
+};
+const resp = (id, nome) => {
+const m = s.resposta === id, certa = id === 'b';
+return { nome, marcada: m, marca: m ? (certa ? 'Isso' : 'Quase') : '', borda: m ? 'var(--t)' : 'var(--ts)', fundo: m ? (certa ? '#B7C4A1' : 'var(--fe)') : 'transparent', cor: m && certa ? '#14160F' : 'var(--t)', escolher: () => this.setState({ resposta: id }) };
+};
+return {
+...this.refs2,
+classe: 'lt ' + tema,
+altura: this.props.altura || '100vh',
+corpo: [17, 19, 21, 24][s.tam] + 'px',
+nomeTamanho: ['Menor', 'Normal', 'Maior', 'Bem maior'][s.tam],
+noMinimo: s.tam === 0, noMaximo: s.tam === 3,
+menor: () => this.setState({ tam: Math.max(0, s.tam - 1) }),
+maior: () => this.setState({ tam: Math.min(3, s.tam + 1) }),
+temas: Object.keys(cores).map((k) => ({ nome: cores[k][0], fundo: cores[k][1], cor: cores[k][2], ativo: k === tema, borda: k === tema ? '3px solid #7F8C6B' : '1px solid #7F8C6B', usar: () => this.setState({ tema: k }) })),
+amostraFundo: cores[tema][1], amostraCor: cores[tema][2],
+secoes: ordem.map((o, i) => ({ nome: o[1], href: '#' + o[0], atual: i === onde ? 'true' : undefined, borda: i === onde ? 'var(--m)' : 'transparent', cor: i === onde ? 'var(--t)' : 'var(--ts)', corFolha: i === onde ? '#B7C4A1' : '#EEF0E4', estado: i < onde ? 'Lido' : i === onde ? 'Aqui' : '', nivel: i < onde ? 'M2 4h12v11a6 6 0 0 1-12 0z' : i === onde ? 'M2 11h12v4a6 6 0 0 1-12 0z' : 'M0 0', ir: (e) => { e.preventDefault(); this.setState({ abre: '' }); this.irPara(o[0]); } })),
+rolou: () => {
+const r = this.el.rol, y = r.scrollTop;
+this.mediu();
+const some = Date.now() > (this.travado || 0) && y > this.ult + 4 && y > 200, volta = y < this.ult - 4 || y < 200;
+if (some) this.el.acoes.style.transform = 'translateY(110%)'; else if (volta) this.el.acoes.style.transform = 'none';
+this.ult = y;
+},
+casos: [caso(17, 'Deve recusar.', 'Recusou.', false), caso(18, 'Deve aceitar.', 'Recusou.', true), caso(19, 'Deve aceitar.', 'Aceitou.', false)],
+respostas: [resp('a', '1, 3 e 5'), resp('b', '4, 5 e 6'), resp('c', '5, 10 e 100')],
+retorno: !s.resposta ? '' : s.resposta === 'b' ? 'Um antes, o exato e um depois. Se o 6 passar ou o 5 travar, você achou.' : s.resposta === 'a' ? 'Faltou passar do limite: ninguém testou o 6.' : 'O 10 e o 100 contam a mesma história. Teste o 4 e o 6, colados no limite.',
+abrirIndice: this.abrir('indice'), abrirAjustes: this.abrir('ajustes'), fechar,
+teclaFolha: (e) => {
+if (e.key === 'Escape') { fechar(); return; }
+if (e.key !== 'Tab') return;
+const f = [...this.el.folha.querySelectorAll('a,button:not([disabled])')], a = document.activeElement;
+if (e.shiftKey && (a === f[0] || a === this.el.folha)) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+},
+temFolha: !!s.abre, folhaIndice: s.abre === 'indice', folhaAjustes: s.abre === 'ajustes',
+nomeFolha: s.abre === 'indice' ? 'Neste artigo' : 'Do seu jeito',
+salvo: s.salvo, textoSalvar: s.salvo ? 'Salvo' : 'Salvar', marcador: s.salvo ? '#B7C4A1' : 'none',
+salvar: () => { this.setState({ salvo: !s.salvo }); this.avisar(s.salvo ? 'Tirado dos salvos' : 'Salvo para ler depois'); },
+enviar: () => this.copiar(location.href.split('#')[0], 'Link copiado'),
+copiarCodigo: () => this.copiar(this.el.cod.innerText, 'Código copiado'),
+copiarFrase: () => this.copiar('“E exatamente no limite, o que acontece?” QA Lab', 'Frase copiada'),
+aviso: s.aviso,
+assinar: (e) => { e.preventDefault(); this.setState({ assinou: true }); },
+botao: s.assinou ? 'Assinado' : 'Assinar'
+};
+}
+}
+</script>
+</body>
+</html>

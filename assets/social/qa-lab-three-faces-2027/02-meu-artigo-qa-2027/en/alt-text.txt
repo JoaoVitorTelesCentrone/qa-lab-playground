@@ -1,0 +1,9 @@
+Page 1: The three faces of QA. What should we expect in 2027? A hypothesis about the evolution of quality work.    — João Centrone · QA Lab.
+
+Page 2: Building software is more accessible. Generating an application faces fewer barriers. Understanding its risks remains important.    — João Centrone · QA Lab.
+
+Page 3: Who questions the assumption? When requirements, code and tests share one interpretation, a misunderstood rule can travel through the process.    — João Centrone · QA Lab.
+
+Page 4: Three connected dimensions.  Investigate like a tester; Think like a business analyst; Build like a developer.   — João Centrone · QA Lab.
+
+Page 5: How might QA evolve in 2027? Human verification, product thinking and quality engineering in the AI era.   Read the full article — João Centrone · QA Lab.

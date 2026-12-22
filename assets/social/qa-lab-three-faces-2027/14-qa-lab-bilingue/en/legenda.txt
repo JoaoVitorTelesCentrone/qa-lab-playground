@@ -1,0 +1,16 @@
+The public QA Lab site is now available in English and Portuguese.
+
+The language selector is in the header, including on mobile. Choose a language and your preference stays with you as you navigate.
+
+The update includes the blog, the complete article, tool guides, the library and pages for exploring resources and recording analyses.
+
+Original publication titles and tool names are preserved. External videos and pages remain in the language identified by their source.
+
+For me, this makes it easier to share the project and the discussion in “The Three Faces of QA: What to Expect in 2027.”
+
+If you study in Portuguese and work with an English-speaking team, you can choose the version that fits your reading.
+
+Explore the site and choose your language:
+https://qa-lab-playground-web.vercel.app/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=14-qa-lab-bilingue-en
+
+#QA #SoftwareQuality #SoftwareTesting

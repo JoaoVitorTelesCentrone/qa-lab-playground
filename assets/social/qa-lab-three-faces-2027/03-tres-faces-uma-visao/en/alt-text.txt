@@ -1,0 +1,9 @@
+Page 1: Test. Understand. Build. Three perspectives to guide quality work. The tester; Product and business; QADev.   — João Centrone · QA Lab.
+
+Page 2: Does the product work as it should? Investigate, explore and question behavior the acceptance criteria may not have anticipated.    — João Centrone · QA Lab.
+
+Page 3: Are we building the right thing? Understand the business problem and discuss the assumptions behind requirements.    — João Centrone · QA Lab.
+
+Page 4: How can we engineer better quality? Build tools, integrations and technical solutions that help teams verify and decide.    — João Centrone · QA Lab.
+
+Page 5: One quality vision. The balance depends on context. Connecting the three perspectives is the heart of the proposal.   Explore the article — João Centrone · QA Lab.

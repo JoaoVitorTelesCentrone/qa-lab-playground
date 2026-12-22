@@ -1,0 +1,14 @@
+Uma referência pode ampliar uma discussão de qualidade quando entendemos o que ela diz e em qual contexto se aplica.
+
+A biblioteca do QA Lab reúne livros, artigos, normas, guias e pesquisa recente sobre qualidade de software.
+
+As referências curadas têm resumo, ideias principais, sugestões de aplicação e ressalvas. Também há citações em ABNT, APA e BibTeX para ajudar a localizar e registrar a fonte.
+
+Você pode pesquisar por tema e seguir trilhas de leitura. Há caminhos para quem está entrando em QA, para quem quer estudar automação e para quem precisa discutir métricas ou o uso de IA nos testes.
+
+Uma prática que proponho: escolha uma decisão do seu trabalho e procure uma referência que ajude a examiná-la. Depois registre o que é aplicável ao seu contexto e o que permanece em aberto.
+
+Conheça a biblioteca:
+https://qa-lab-playground-web.vercel.app/biblioteca?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=11-biblioteca-com-evidencias-pt
+
+#QA #QualidadeDeSoftware #EstudoEmTecnologia

@@ -1,0 +1,20 @@
+Each of the three QA faces I propose starts with a question.
+
+The tester: does the product actually work as it should?
+
+Product and business analysis: are we building the right thing?
+
+The QADev: how can we use engineering to improve quality?
+
+These perspectives can meet in one conversation. A question about a bank's transfer limit may require understanding the rule, investigating behavior and building a tool to verify the data.
+
+This does not require every QA professional to master every skill or suggest that specializations will disappear. The balance depends on the product, team and risks.
+
+The value I see is in connecting these perspectives and helping the team make better decisions.
+
+I develop this hypothesis in my QA Lab article.
+
+Explore the three faces:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027/en?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=03-tres-faces-uma-visao-en
+
+#QA #QADev #SoftwareQuality

@@ -1,0 +1,16 @@
+Gerar uma aplicação é uma etapa. Construir confiança no que ela faz exige outras.
+
+Precisamos entender a regra, investigar os riscos, observar o comportamento e decidir se a evidência é suficiente para entregar.
+
+No meu artigo sobre QA em 2027, uso a expressão “lacuna de verificação” para descrever uma possibilidade: a capacidade de produzir software crescer mais rápido que a capacidade de entendê-lo e validá-lo.
+
+É um conceito que proponho para a discussão. O desenho deste post não representa uma medição nem uma previsão numérica.
+
+A pergunta prática para o time é: o que precisa mudar na nossa forma de verificar quando passamos a construir mais rápido?
+
+Talvez seja necessário esclarecer melhor as regras, criar ferramentas de investigação ou reservar tempo para explorar comportamentos inesperados. A resposta depende do contexto.
+
+Desenvolvi essa ideia no artigo completo:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=05-lacuna-de-verificacao-pt
+
+#QA #EngenhariaDeSoftware #InteligenciaArtificial

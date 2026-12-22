@@ -1,0 +1,9 @@
+Página 1: Testar. Entender. Construir. Três perspectivas para orientar o trabalho de qualidade. Quem testa; Produto e negócio; QADev.   — João Centrone · QA Lab.
+
+Página 2: O produto funciona como deveria? Investigar, explorar e questionar comportamentos que os critérios talvez não tenham previsto.    — João Centrone · QA Lab.
+
+Página 3: Estamos construindo a coisa certa? Entender o problema de negócio e discutir as premissas por trás dos requisitos.    — João Centrone · QA Lab.
+
+Página 4: Como construir mais qualidade? Criar ferramentas, integrações e soluções técnicas que ajudem o time a verificar e decidir.    — João Centrone · QA Lab.
+
+Página 5: Uma visão de qualidade. O equilíbrio entre as três faces depende do contexto. A conexão entre elas é o centro da proposta.   Conheça o artigo — João Centrone · QA Lab.

@@ -1,0 +1,18 @@
+“O cliente não pode ultrapassar o limite.”
+
+Antes de escolher os casos de teste, algumas perguntas precisam entrar na conversa.
+
+Limite por operação ou acumulado? Em qual período? O que acontece quando uma operação é cancelada? Quem confirma o comportamento esperado?
+
+Essas perguntas influenciam requisitos, implementação e testes. Uma resposta presumida em silêncio pode se espalhar por todos os artefatos.
+
+É por isso que incluo análise de produto e negócio entre as três faces de QA.
+
+A pessoa de QA pode contribuir trazendo exemplos, discutindo ambiguidades e relacionando uma regra ao problema que o usuário precisa resolver.
+
+No artigo, uso um exemplo bancário hipotético para mostrar o que acontece quando uma interpretação equivocada é herdada por diferentes agentes de IA.
+
+Leia a discussão completa:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=09-entender-a-regra-pt
+
+#QA #Requisitos #AnaliseDeNegocios

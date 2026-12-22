@@ -1,0 +1,16 @@
+When I explore an application, I pay attention to what I learn during the investigation itself.
+
+An action changes the screen's state. That state suggests another scenario. The new scenario reveals a question about the rule. The session follows a path I could not have fully scripted beforehand.
+
+This ability to adapt an investigation is one reason I highlight exploratory testing in my article on the three faces of QA.
+
+AI can suggest variations and help organize scenarios. The tester still needs to assess which questions matter for that product in that context.
+
+Try this in your next session: choose a rule and vary the data, action sequence and timing. Record what each variation taught you.
+
+The result might be a defect, a business question or a decision supported by better evidence.
+
+Read this perspective in the article:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027/en?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=06-teste-exploratorio-en
+
+#QA #ExploratoryTesting #SoftwareQuality

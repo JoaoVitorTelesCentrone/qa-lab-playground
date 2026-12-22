@@ -1,0 +1,16 @@
+Imagine este requisito: bloquear transferências quando o limite diário do cliente for ultrapassado.
+
+A IA interpreta “limite diário” como um limite por transação. Gera os critérios de aceite com essa interpretação. Outro agente implementa. Outro cria os testes. A revisão não encontra o problema.
+
+Cada transferência isolada passa na validação. A soma das transferências do dia fica fora da verificação.
+
+Esse exemplo hipotético está no meu artigo sobre as três faces de QA. Ele ilustra um risco: agentes diferentes podem herdar a mesma premissa da especificação inicial.
+
+A independência de verificação precisa alcançar a regra de negócio. Podemos começar pedindo exemplos concretos: duas transferências permitidas individualmente deveriam ser bloqueadas quando somadas?
+
+IA pode participar desse trabalho. O time ainda precisa definir como questionar as premissas e qual evidência sustenta a decisão.
+
+Leia o exemplo e a discussão completa:
+https://qa-lab-playground-web.vercel.app/blog/the-three-faces-of-qa-2027?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=04-premissa-compartilhada-pt
+
+#QA #InteligenciaArtificial #Requisitos

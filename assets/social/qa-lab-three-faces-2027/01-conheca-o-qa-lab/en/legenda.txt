@@ -1,0 +1,14 @@
+I built QA Lab to bring together resources that help us think more carefully about software quality.
+
+The project includes a blog, tool guides, a reference library and study paths. They share a question: how can this material help someone working on quality?
+
+Start with a problem, find a related tool and consult a reference. There is also a notebook for recording questions, evidence and next steps.
+
+Gustavo Alves and I work on the project together. The article introducing the blog, “The Three Faces of QA: What to Expect in 2027,” is my perspective on human verification, product thinking and quality engineering.
+
+The public site is available in Portuguese and English. You can browse the resources without creating an account.
+
+Explore QA Lab:
+https://qa-lab-playground-web.vercel.app/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=qa_lab_three_faces_2027&utm_content=01-conheca-o-qa-lab-en
+
+#QA #SoftwareQuality #SoftwareTesting
