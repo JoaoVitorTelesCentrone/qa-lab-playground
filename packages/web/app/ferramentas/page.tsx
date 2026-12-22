@@ -3,9 +3,11 @@ import { message, translateMetadata } from "@/lib/i18n/translate";
 import Link from "next/link";
 import { ArrowUpRight, Bug, Code2, FileCode2, FolderKanban, ListChecks, SearchCode, Sparkles, TestTube2, WandSparkles } from "lucide-react";
 import { toolGuideCategories, toolGuides, type ToolGuideCategory } from "@/lib/tool-guides";
-import { FeaturedList } from "@/components/pesquisa/featured-list";
+import { Icone, Pontilhado } from "@/components/blog/qa-lab/arte";
+import { Grito } from "@/components/blog/qa-lab/grito";
+import "@/app/blog/qa-lab.css";
 import { ACCOUNTS_ENABLED, LABS_ENABLED } from "@/lib/product/features";
-import { ArrowLink, PageHero, SectionHeading, container } from "@/components/site/page-kit";
+import { container } from "@/components/site/page-kit";
 import { cn } from "@/lib/utils";
 
 const baseMetadata = {
@@ -37,34 +39,43 @@ const guideGroups = (Object.keys(toolGuideCategories) as ToolGuideCategory[])
 
 // Ferramentas que mais aparecem em vaga e rotina de QA, na ordem em que eu estudaria.
 const startHere = ["playwright", "postman", "git", "sql", "k6"]
-  .flatMap((slug) => toolGuides.filter((guide) => guide.slug === slug))
-  .map((guide) => ({
-    title: `${guide.name}: ${guide.tagline}`,
-    meta: toolGuideCategories[guide.category].title,
-    href: `/ferramentas/${guide.slug}`,
-  }));
+  .flatMap((slug) => toolGuides.filter((guide) => guide.slug === slug));
+
+const TONS = ["bug", "salvia", "papel", "salvia-escura"] as const;
 
 export default async function ToolsPage() {
   const t = await getT();
-  return <main className={cn("qa-tools pb-16 sm:pb-24", container)}>
-    <PageHero title={t("Ferramentas de QA")} lead={message(t, "{0} guias de estudo com documentação oficial, cursos gratuitos e vídeos selecionados. Escolha o que precisa para planejar, testar ou investigar.", toolGuides.length)}>
-      <div className="mt-6 flex flex-wrap gap-x-6">
-        <ArrowLink href="#por-onde-comecar">{t("Por onde começar")}</ArrowLink>
-        <ArrowLink href="/explorar/comparar">{t("Comparar duas ferramentas")}</ArrowLink>
+  return <main className="qa-tools qa-lab pb-16 sm:pb-24">
+    <header className="abertura">
+      <div className="bloco tom-salvia fe-abre">
+        <Pontilhado />
+        <h1><Grito as="span" linhas={t.locale === "en" ? ["QA", "Tools"] : ["Ferramentas", "de QA"]} /></h1>
+        <p>{message(t, "{0} guias de estudo com documentação oficial, cursos gratuitos e vídeos selecionados. Escolha o que precisa para planejar, testar ou investigar.", toolGuides.length)}</p>
+        <Link href="/explorar/comparar" className="botao">{t("Comparar duas ferramentas")}</Link>
       </div>
-    </PageHero>
+      <section id="por-onde-comecar" aria-labelledby="fila-title" className="bloco tom-bug fe-fila">
+        <Pontilhado />
+        <Icone nome="besouro-escuro" className="fe-besouro" />
+        <div className="fe-cartao">
+          <h2 id="fila-title">{t("Por onde começar")}</h2>
+          <p>{t("Cinco guias para abrir primeiro, na ordem em que a gente estudaria: as ferramentas que mais aparecem em vaga e na rotina de QA.")}</p>
+          <ol>{startHere.map((guide, index) => <li key={guide.slug}>
+            <Link href={`/ferramentas/${guide.slug}`}>
+              <span className="fe-ordem" aria-hidden="true">{index + 1}</span>
+              <span><span className="fe-nome">{t(guide.name)}</span><span className="fe-meta">{t(toolGuideCategories[guide.category].title)}</span></span>
+            </Link>
+          </li>)}</ol>
+        </div>
+      </section>
+    </header>
 
-    <nav aria-label={t("Categorias de ferramentas")} className="-mx-5 overflow-x-auto border-b border-border px-5 sm:mx-0 sm:px-0">
-      <ul className="flex w-max gap-1 py-3 sm:w-auto sm:flex-wrap">
-        {guideGroups.map(([category, guides]) => <li key={category}>
-          <a href={`#${category}`} className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-brand-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-            {t(toolGuideCategories[category].title)}<span className="text-xs tabular-nums opacity-70">{guides.length}</span>
-          </a>
-        </li>)}
-      </ul>
+    <nav aria-label={t("Categorias de ferramentas")} className="fe-categorias">
+      <ul>{guideGroups.map(([category, guides]) => <li key={category}>
+        <a href={`#${category}`}>{t(toolGuideCategories[category].title)}<span>{guides.length}</span></a>
+      </li>)}</ul>
     </nav>
 
-    {LABS_ENABLED && <section aria-labelledby="tools-main-title" className="mt-10">
+    {LABS_ENABLED && <section aria-labelledby="tools-main-title" className={cn(container, "mt-10")}>
       <h2 id="tools-main-title" className="text-lg font-semibold">{t("BDD e board")}</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {featured.map((item) => <Link key={item.href} href={item.href} className="group flex min-h-40 flex-col border border-border bg-card p-5 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
@@ -76,7 +87,7 @@ export default async function ToolsPage() {
       </div>
     </section>}
 
-    {LABS_ENABLED && <section aria-labelledby="tools-other-title" className="mt-12">
+    {LABS_ENABLED && <section aria-labelledby="tools-other-title" className={cn(container, "mt-12")}>
       <h2 id="tools-other-title" className="text-lg font-semibold">{t("Mais ferramentas")}</h2>
       <div className="mt-4 divide-y divide-border border-y border-border">
         {available.map((item) => <Link key={item.href} href={item.href} className="group grid min-h-24 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-2 py-4 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-6 sm:px-4">
@@ -87,29 +98,28 @@ export default async function ToolsPage() {
       </div>
     </section>}
 
-    <section id="por-onde-comecar" aria-labelledby="fila-title" className="mt-14 scroll-mt-24">
-      <SectionHeading id="fila-title" title={t("Por onde começar")} description={t("Cinco guias para abrir primeiro, na ordem em que a gente estudaria: as ferramentas que mais aparecem em vaga e na rotina de QA.")} />
-      <div className="mt-6"><FeaturedList items={startHere} linkLabel={t("Ver guia")} /></div>
-    </section>
-
-    <section id="guias" aria-labelledby="tools-guides-title" className="mt-20 scroll-mt-24">
-      <SectionHeading id="tools-guides-title" title={t("Guias de estudo das ferramentas do mercado")} description={t("Documentação oficial, cursos gratuitos e vídeos selecionados para estudar ferramentas de QA.")} />
-      <div className="mt-8 divide-y divide-border border-y border-border">
-        {guideGroups.map(([category, guides]) => <div key={category} id={category} className="grid scroll-mt-24 gap-5 py-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <h3 className="text-base font-semibold">{t(toolGuideCategories[category].title)}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{t(toolGuideCategories[category].description)}</p>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {guides.map((guide) => <li key={guide.slug}>
-              <Link href={`/ferramentas/${guide.slug}`} className="group flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                <span className="flex items-center justify-between gap-2"><span className="font-semibold">{t(guide.name)}</span><ArrowUpRight className="size-4 shrink-0 text-brand-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></span>
-                <span className="mt-1.5 text-sm leading-6 text-muted-foreground">{t(guide.tagline)}</span>
-              </Link>
-            </li>)}
-          </ul>
-        </div>)}
+    <section id="guias" aria-labelledby="tools-guides-title" className="scroll-mt-24">
+      <div className="miolo lp-titulo">
+        <h2 id="tools-guides-title">{t("Guias de estudo das ferramentas do mercado")}</h2>
+        <p>{t("Documentação oficial, cursos gratuitos e vídeos selecionados para estudar ferramentas de QA.")}</p>
       </div>
+      {guideGroups.map(([category, guides], index) => {
+        const tom = TONS[index % TONS.length];
+        return <div key={category} id={category} className={`fe-categoria fe-${tom}`}>
+          <div className={`bloco tom-${tom} fe-faixa`}>
+            <Pontilhado />
+            <h3>{t(toolGuideCategories[category].title)}</h3>
+            <p>{t(toolGuideCategories[category].description)}</p>
+            <span className="fe-total" aria-hidden="true">{guides.length}</span>
+          </div>
+          <ul className="fe-guias">{guides.map((guide) => <li key={guide.slug}>
+            <Link href={`/ferramentas/${guide.slug}`}>
+              <span className="fe-nome">{t(guide.name)}</span>
+              <span className="fe-meta">{t(guide.tagline)}</span>
+            </Link>
+          </li>)}</ul>
+        </div>;
+      })}
     </section>
   </main>;
 }
