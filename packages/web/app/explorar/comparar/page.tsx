@@ -59,7 +59,7 @@ export default async function CompareToolsPage({ searchParams }: { searchParams:
       <GuideSelect label={t("Primeira ferramenta")} name="a" value={selected[0]} />
       <GuideSelect label={t("Segunda ferramenta")} name="b" value={selected[1]} />
       <GuideSelect label={t("Terceira ferramenta (opcional)")} name="c" value={selected[2]} optional />
-      <button type="submit" className="min-h-12 bg-brand-accent px-5 text-sm font-semibold text-[#14160F] hover:bg-brand-accent/90 sm:col-span-3 sm:justify-self-start">{t("Atualizar comparação")}</button>
+      <button type="submit" className="min-h-12 bg-brand-accent px-5 text-sm font-semibold text-primary-foreground hover:bg-brand-accent/90 sm:col-span-3 sm:justify-self-start">{t("Atualizar comparação")}</button>
     </form>
     {hasDuplicate && <p role="status" className="mt-3 text-sm text-amber-300">{t("A mesma ferramenta foi escolhida mais de uma vez; cada uma aparece em uma coluna.")}</p>}
 

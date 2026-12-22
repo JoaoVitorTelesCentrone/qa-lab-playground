@@ -890,7 +890,7 @@ a { text-underline-offset: 0.22em; }
   background: url(/texturas/pontilhado-escuro.svg) bottom / 400px 120px repeat-x, #B7C4A1;
 }
 /* Cartões dentro do bloco continuam escuros, para os números coloridos terem contraste. */
-.qa-bloco-sangra .bg-card {
+.qa-bloco-sangra .bg-card:not(input, select, textarea) {
   --foreground: #EEF0E4;
   --muted-foreground: #BDC3AE;
   --brand-accent: #B7C4A1;
@@ -902,3 +902,7 @@ a { text-underline-offset: 0.22em; }
   background-color: #14160F;
   color: #EEF0E4;
 }
+/* Select, menu e painel do Radix travam a rolagem com overflow:hidden no body. Como o
+   html já tem overflow-x, isso transforma o body em área de rolagem e solta o
+   cabeçalho fixo: o menu abria fora da tela. `clip` não cria área de rolagem. */
+html body[data-scroll-locked] { overflow-x: clip !important; overflow-y: visible !important; }

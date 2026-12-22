@@ -12,12 +12,17 @@ import { allPosts, getLocalizedPosts } from "@/lib/blog/all-posts";
 import { getLibraryStats } from "@/lib/reference-library";
 import { toolGuides } from "@/lib/tool-guides";
 import { LinkedInCta } from "@/components/authority/linkedin-cta";
-import { SectionHeading, buttonPrimary, buttonSecondary, container, displayTitle, focusRing } from "@/components/site/page-kit";
+import { SectionHeading, container, focusRing } from "@/components/site/page-kit";
 import { cn } from "@/lib/utils";
+import { Icone, Pontilhado } from "@/components/blog/qa-lab/arte";
+import { Grito } from "@/components/blog/qa-lab/grito";
+import "@/app/blog/qa-lab.css";
 
 // Home do site de autoridade: o que há no acervo, quem faz e onde acompanhar.
 // Todo o conteúdo vem de content/ (site.ts, featured-labs.json, challenge.json,
 // projects.json) e dos posts do blog.
+
+const TONS = ["bug", "salvia", "papel", "salvia-escura"] as const;
 
 const external = (href: string) => /^https?:\/\//.test(href);
 
@@ -31,57 +36,74 @@ const contents = () => [
 
 async function AuthorsCard() {
   const t = await getT();
-  return <div className="rounded border-[6px] border-[#14160F] bg-[#F2A93B] p-6 shadow-[0_18px_0_#14160F] [--card:#F2A93B]">
-    <Link href={author.aboutHref} data-testid="author-byline" className={cn("group block rounded-md", focusRing)}>
-      <span className="flex -space-x-4">{projectAuthors.map((person) => <Image key={person.name} src={person.photo} alt={message(t, "Foto de {0}", t(person.name))} width={160} height={160} priority unoptimized className="size-20 rounded-full border-2 border-brand-accent bg-card object-cover ring-4 ring-card" />)}</span>
-      <span className="mt-5 block text-sm text-muted-foreground">{t("Feito por")}</span>
-      <span className="mt-1 block text-2xl font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-brand-accent">{t(authorNames)}</span>
-      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground group-hover:text-brand-accent">{t("Conheça quem faz o QA Lab ")}<ArrowRight className="size-4" aria-hidden="true" /></span>
+  return <div className="lp-autores">
+    <Link href={author.aboutHref} data-testid="author-byline" className="lp-autores-quem">
+      <span className="lp-fotos">{projectAuthors.map((person) => <Image key={person.name} src={person.photo} alt={message(t, "Foto de {0}", t(person.name))} width={160} height={160} priority unoptimized />)}</span>
+      <span className="lp-feito">{t("Feito por")}</span>
+      <span className="lp-nomes">{t(authorNames)}</span>
+      <span className="lp-conheca">{t("Conheça quem faz o QA Lab ")}<ArrowRight className="size-4" aria-hidden="true" /></span>
     </Link>
-    <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className={cn("mt-5 flex min-h-11 items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-foreground hover:text-brand-accent", focusRing)}><Linkedin className="size-4" aria-hidden="true" />{t("Siga o QA Lab no LinkedIn ")}<ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only">{t("(abre em nova aba)")}</span></a>
+    <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className="lp-linkedin"><Linkedin className="size-4" aria-hidden="true" />{t("Siga o QA Lab no LinkedIn ")}<ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only">{t("(abre em nova aba)")}</span></a>
   </div>;
 }
+
+/** Linhas do grito da abertura, em cima (sálvia) e embaixo (fundo). */
+const HERO = {
+  content: { pt: [["Qualidade", "de software,"], ["do teste ao", "processo."]], en: [["Software", "quality,"], ["from testing", "to process."]] },
+  labs: { pt: [["Labs práticos", "de QA"], ["com bugs", "reais."]], en: [["Hands-on", "QA labs"], ["with real", "bugs."]] },
+} as const;
 
 export async function AuthorityHome() {
   const t = await getT();
   const post = latestPost(getLocalizedPosts(t.locale));
   const released = isSolutionReleased(challenge);
 
+  const [cima, baixo] = HERO[LABS_ENABLED ? "labs" : "content"][t.locale === "en" ? "en" : "pt"];
+
   return <main>
-    <section aria-labelledby="hero-title" className="qa-bloco">
-      <div className={cn(container, "grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:items-end")}>
-        <div className="min-w-0">
-          <h1 id="hero-title" className={displayTitle}>
-            {LABS_ENABLED ? <>{t("Labs práticos de QA com ")}<span className="text-brand-accent">{t("bugs reais")}</span>{t(", feitos por um ")}{t(author.title)}</> : <>{t("Qualidade de software, ")}<span className="text-brand-accent">{t("do teste ao processo")}</span></>}
+    <div className="qa-lab">
+      <section aria-labelledby="hero-title" className="abertura">
+        <div className="lp-texto">
+          <h1 id="hero-title">
+            <span className="bloco tom-salvia abertura-cima"><Pontilhado /><Grito as="span" linhas={[...cima]} /></span>{" "}
+            <span className="bloco tom-fundo abertura-baixo"><Grito as="span" linhas={[...baixo]} /></span>
           </h1>
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-muted-foreground">{t(LABS_ENABLED ? "Todo lab tem um modo correto e um modo com bug. Ligue o bug, encontre, prove e escreva o relatório." : "Artigos, guias de ferramentas e referências científicas para estudar QA com base em evidência e discutir qualidade com o time.")}</p>
-          <div data-onboarding="home-cta" className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {LABS_ENABLED ? <>
-              <Link href="/labs" data-event="start_lab" className={buttonPrimary}>{t("Começar um lab ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
-              <Link href="/desafio" className={buttonSecondary}><Bug className="size-4" aria-hidden="true" />{t("Desafio da semana")}</Link>
-            </> : <>
-              <Link href="/explorar" className={buttonPrimary}>{t("Explorar o acervo ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
-              <Link href="/ferramentas" className={buttonSecondary}>{t("Ver os guias de ferramentas")}</Link>
-            </>}
+          <div className="lp-chamada">
+            <p>{t(LABS_ENABLED ? "Todo lab tem um modo correto e um modo com bug. Ligue o bug, encontre, prove e escreva o relatório." : "Artigos, guias de ferramentas e referências científicas para estudar QA com base em evidência e discutir qualidade com o time.")}</p>
+            <div data-onboarding="home-cta" className="lp-botoes">
+              {LABS_ENABLED ? <>
+                <Link href="/labs" data-event="start_lab" className="botao botao-claro">{t("Começar um lab ")}</Link>
+                <Link href="/desafio" className="botao lp-contorno">{t("Desafio da semana")}</Link>
+              </> : <>
+                <Link href="/explorar" className="botao botao-claro">{t("Explorar o acervo ")}</Link>
+                <Link href="/ferramentas" className="botao lp-contorno">{t("Ver os guias de ferramentas")}</Link>
+              </>}
+            </div>
           </div>
         </div>
-        <AuthorsCard />
-      </div>
-    </section>
+        <div className="bloco tom-bug sexta-painel lp-painel">
+          <Pontilhado />
+          <Icone nome="besouro-escuro" className="sexta-besouro" urgente />
+          <AuthorsCard />
+        </div>
+      </section>
 
-    <div className={cn(container, "grid gap-20 py-16 sm:py-24")}>
-      {!LABS_ENABLED && <section aria-labelledby="contents-title">
-        <SectionHeading id="contents-title" title={t("O que você encontra aqui")} description={t("Qualidade de software é mais que executar testes: é fazer boas perguntas, escolher o que vale verificar e comunicar riscos.")} />
-        <ul className="mt-8 border-t border-border">{contents().map((item) => <li key={item.href} className="border-b border-border">
-          <Link href={item.href} className={cn("group grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 py-6 sm:grid-cols-[6rem_14rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-8", focusRing)}>
-            <span className="row-span-2 font-display text-5xl leading-none text-brand-accent tabular-nums sm:row-span-1 sm:text-6xl">{item.count}</span>
-            <span className="text-lg font-semibold leading-snug transition-colors group-hover:text-brand-accent">{t(item.title)}</span>
-            <ArrowRight className="col-start-3 row-start-1 mt-1 size-5 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-brand-accent sm:col-start-4 sm:mt-0" aria-hidden="true" />
-            <span className="col-span-2 col-start-2 text-sm leading-6 text-muted-foreground sm:col-span-1 sm:col-start-3 sm:row-start-1">{t(item.text)}</span>
+      {!LABS_ENABLED && <section aria-labelledby="contents-title" className="leituras">
+        <div className="miolo lp-titulo">
+          <h2 id="contents-title">{t("O que você encontra aqui")}</h2>
+          <p>{t("Qualidade de software é mais que executar testes: é fazer boas perguntas, escolher o que vale verificar e comunicar riscos.")}</p>
+        </div>
+        <ul className="cartazes">{contents().map((item, index) => <li key={item.href} className="contents">
+          <Link href={item.href} className={`bloco cartaz lp-cartaz tom-${TONS[index % TONS.length]}`}>
+            <span className="lp-numero">{item.count}</span>
+            <span className="lp-nome">{t(item.title)}</span>
+            <span className="lp-resumo">{t(item.text)}</span>
           </Link>
         </li>)}</ul>
       </section>}
+    </div>
 
+    <div className={cn(container, "grid gap-20 py-16 sm:py-24")}>
       {LABS_ENABLED && <section aria-labelledby="featured-title">
         <SectionHeading id="featured-title" title={t("Escolha um bug para caçar")} href="/labs" linkLabel={t("Todos os labs")} />
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">{featuredLabs.map((lab) => <li key={lab.href} className="flex flex-col rounded-lg border border-border bg-card p-5">
@@ -100,7 +122,7 @@ export async function AuthorityHome() {
         <h2 id="challenge-title" className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{t(challenge.title)}</h2>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{t(challenge.summary)}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/desafio" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-[#14160F] hover:bg-brand-accent/90">{t("Encarar o desafio ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <Link href="/desafio" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-5 text-sm font-bold text-primary-foreground hover:bg-brand-accent/90">{t("Encarar o desafio ")}<ArrowRight className="size-4" aria-hidden="true" /></Link>
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><CalendarClock className="size-4" aria-hidden="true" />{t(released ? "Solução publicada" : message(t, "Solução em {0}", t(formatRelease(challenge.solutionReleaseAt))))}</span>
         </div>
       </section>}

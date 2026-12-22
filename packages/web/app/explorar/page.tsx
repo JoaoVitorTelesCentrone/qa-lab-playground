@@ -51,7 +51,7 @@ export default async function ExplorarPage({ searchParams }: { searchParams: Sea
           <input type="search" name="q" defaultValue={query} placeholder={t("Busque por tema, ferramenta ou problema")} maxLength={120} className="min-h-12 w-full rounded-md border border-border bg-card py-3 pl-12 pr-4 text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
         </label>
         {kind && <input type="hidden" name="tipo" value={kind} />}
-        <button type="submit" className="min-h-12 rounded-md bg-brand-accent px-7 font-semibold text-[#14160F] hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t("Buscar")}</button>
+        <button type="submit" className="min-h-12 rounded-md bg-brand-accent px-7 font-semibold text-primary-foreground hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t("Buscar")}</button>
       </form>
       <div className="mt-5 flex flex-wrap gap-x-6">
         <ArrowLink href="/explorar/comparar">{t("Comparar ferramentas")}</ArrowLink>

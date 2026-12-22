@@ -13,7 +13,7 @@ export async function LinkedInCta() {
           <p className="mt-2 text-pretty leading-7 text-muted-foreground">{t("Acompanhe a página do QA Lab para receber novos conteúdos, projetos e discussões sobre qualidade de software.")}</p>
         </div>
       </div>
-      <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-brand-accent px-6 text-sm font-bold text-[#14160F] transition-colors hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t("Seguir QA Lab no LinkedIn ")}<ArrowUpRight aria-hidden="true" className="size-4" /><span className="sr-only">{t("(abre em nova aba)")}</span></a>
+      <a href={qaLab.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-brand-accent px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-brand-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t("Seguir QA Lab no LinkedIn ")}<ArrowUpRight aria-hidden="true" className="size-4" /><span className="sr-only">{t("(abre em nova aba)")}</span></a>
     </div>
   </section>;
 }

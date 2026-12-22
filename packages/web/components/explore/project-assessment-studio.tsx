@@ -76,7 +76,7 @@ export function ProjectAssessmentStudio({ initialId }: { initialId?: string }) {
 
   return <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
     <aside aria-label={t("Projetos analisados")}>
-      <button type="button" onClick={create} className="min-h-11 w-full bg-brand-accent px-4 text-sm font-semibold text-[#14160F] hover:bg-brand-accent/90">{t("Nova análise de projeto")}</button>
+      <button type="button" onClick={create} className="min-h-11 w-full bg-brand-accent px-4 text-sm font-semibold text-primary-foreground hover:bg-brand-accent/90">{t("Nova análise de projeto")}</button>
       {items.length > 0 && <ul className="mt-4 divide-y divide-border border-y border-border">{items.map((item) => <li key={item.id}>
         <button type="button" onClick={() => { setActiveId(item.id); setMessage(""); }} aria-current={item.id === activeId ? "true" : undefined} className={`w-full min-h-14 px-3 py-3 text-left text-sm hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${item.id === activeId ? "border-l-2 border-brand-accent text-brand-accent" : "text-foreground"}`}>{item.name.trim() || t("Projeto sem título")}</button>
       </li>)}</ul>}
