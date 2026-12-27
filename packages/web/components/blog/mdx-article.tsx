@@ -64,9 +64,9 @@ export async function MdxArticle({ post, lang }: { post: MdxPost; lang: BlogLang
   return <main lang={HTML_LANG[lang]} className="qa-blog">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <article className="mx-auto max-w-3xl px-5 pb-16 pt-8 sm:px-8 lg:pb-24 lg:pt-12">
-      <Link href="/blog" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" />{t("Blog")}</Link>
+      <Link href="/blog" className="qa-voltar"><ArrowLeft aria-hidden="true" />{t("Voltar ao blog")}</Link>
       {post.draft && <p role="note" className="mt-4 rounded-md border border-brand-accent/50 bg-brand-accent/10 px-4 py-2 text-sm font-semibold text-brand-accent">{t("Draft: unlisted and not indexed. Set ")}<code>{t("draft: false")}</code> {t(" to publish.")}</p>}
-      <header className="mt-6">
+      <header className="mt-12">
         <ul aria-label={t("Tags")} className="flex flex-wrap gap-2">{version.tags.map((tag) => <li key={tag} className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted-foreground">#{t(tag)}</li>)}</ul>
         <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">{t(version.title)}</h1>
         <p className="mt-4 text-lg leading-8 text-muted-foreground">{t(version.summary)}</p>
