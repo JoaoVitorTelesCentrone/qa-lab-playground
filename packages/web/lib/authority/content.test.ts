@@ -5,7 +5,10 @@ import { featuredLabs, latestPost, projects } from "./content";
 describe("conteúdo da home", () => {
   test("rascunhos de projeto não aparecem", () => {
     expect(projects.every((project) => !project.draft)).toBe(true);
-    expect(projects.some((project) => project.slug === "qa-lab-playground")).toBe(true);
+  });
+
+  test("o próprio site não aparece como projeto", () => {
+    expect(projects.some((project) => project.slug === "qa-lab-playground")).toBe(false);
   });
 
   test("labs em destaque apontam para rotas internas e o modo bugado usa ?bug=", () => {

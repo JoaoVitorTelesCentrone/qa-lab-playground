@@ -15,7 +15,7 @@ export type StudyPath = {
   steps: StudyStep[];
 };
 
-/** Percursos que misturam leitura, referência, ferramenta e análise de projeto. */
+/** Percursos que misturam leitura, referência e ferramenta. */
 export const studyPaths: StudyPath[] = [
   {
     slug: "fundamentos-e-risco",
@@ -27,7 +27,7 @@ export const studyPaths: StudyPath[] = [
       { itemId: "artigo:the-three-faces-of-qa-2027", reason: "Comece pelo problema e pelas perguntas que antecedem a execução.", activity: "Escolha um fluxo e escreva três riscos que podem afetar o usuário." },
       { itemId: "referencia:the-art-of-software-testing", reason: "Use uma referência clássica para examinar como os casos podem revelar defeitos.", activity: "Identifique uma partição de equivalência e um valor limite no fluxo escolhido." },
       { itemId: "referencia:specification-by-example", reason: "Transforme uma regra do produto em situações verificáveis.", activity: "Escreva dois casos de teste com resultado esperado claro." },
-      { itemId: "projeto:qa-lab-playground", reason: "Observe um projeto de prática e relacione as perguntas aos sistemas disponíveis.", activity: "Descreva qual evidência confirmaria um defeito em um dos sistemas do projeto." },
+      { itemId: "ferramenta:devtools", reason: "Reveja os sinais do navegador que podem confirmar ou descartar cada risco.", activity: "Descreva qual evidência confirmaria um defeito no fluxo escolhido." },
     ],
   },
   {

@@ -21,6 +21,7 @@ export type Project = {
 
 export const featuredLabs: FeaturedLab[] = featuredLabsData;
 
+/** Projetos além do próprio QA Lab (o site não se lista). Vazio: as seções de projeto somem. */
 export const projects: Project[] = (projectsData as Project[]).filter((project) => !project.draft);
 
 /** Post mais recente pela data de publicação; posts sem data ficam por último. */

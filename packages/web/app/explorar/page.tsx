@@ -18,7 +18,7 @@ const isKind = (value?: string): value is ExploreKind => exploreKinds.some((kind
 
 const baseMetadata: Metadata = {
   title: "Explorar QA",
-  description: "Encontre artigos, referências, ferramentas e projetos de QA em um só lugar e use perguntas para orientar sua análise.",
+  description: "Encontre artigos, referências e ferramentas de QA em um só lugar e use perguntas para orientar sua análise.",
   alternates: { canonical: "/explorar" },
 };
 
@@ -41,7 +41,8 @@ export default async function ExplorarPage({ searchParams }: { searchParams: Sea
   const kind = isKind(first(params.tipo)) ? first(params.tipo) as ExploreKind : undefined;
   const items = getExploreItems(t.locale);
   const results = searchExplore(items, query, kind);
-  const visible = query || kind ? results : exploreKinds.flatMap((value) => results.filter((item) => item.kind === value).slice(0, 6));
+  const kinds = exploreKinds.filter((value) => items.some((item) => item.kind === value));
+  const visible = query || kind ? results : kinds.flatMap((value) => results.filter((item) => item.kind === value).slice(0, 6));
   const counts = Object.fromEntries(exploreKinds.map((key) => [key, items.filter((item) => item.kind === key).length])) as Record<ExploreKind, number>;
 
   return <main className="pb-16 sm:pb-24">
@@ -56,7 +57,7 @@ export default async function ExplorarPage({ searchParams }: { searchParams: Sea
         <span><span className="fe-nome">{t(title)}</span><span className="fe-meta">{t(text)}</span></span>
       </li>)}</ol>
     </section>}>
-      <p>{message(t, "Busque em {0} materiais do QA Lab: artigos, referências, guias de ferramentas e projetos. Abra cada um com uma pergunta de análise em mente.", items.length)}</p>
+      <p>{message(t, "Busque em {0} materiais do QA Lab: artigos, referências e guias de ferramentas. Abra cada um com uma pergunta de análise em mente.", items.length)}</p>
       <form action="/explorar" role="search" className="pg-busca">
         <label>
           <span className="sr-only">{t("Buscar no acervo")}</span>
@@ -92,7 +93,7 @@ export default async function ExplorarPage({ searchParams }: { searchParams: Sea
       </div>
       <nav aria-label={t("Filtrar por tipo")} className="mt-6 flex flex-wrap gap-2">
         <Link href={filterHref(query)} aria-current={!kind ? "page" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${!kind ? "border-brand-accent bg-brand-accent/10 text-brand-accent" : "border-border text-muted-foreground hover:text-foreground"}`}>{t("Tudo ")}<span className="ml-2 text-xs opacity-70">{items.length}</span></Link>
-        {exploreKinds.map((value) => <Link key={value} href={filterHref(query, value)} aria-current={kind === value ? "page" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${kind === value ? "border-brand-accent bg-brand-accent/10 text-brand-accent" : "border-border text-muted-foreground hover:text-foreground"}`}>{t(kindNames[value])} <span className="ml-2 text-xs opacity-70">{t(counts[value])}</span></Link>)}
+        {kinds.map((value) => <Link key={value} href={filterHref(query, value)} aria-current={kind === value ? "page" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${kind === value ? "border-brand-accent bg-brand-accent/10 text-brand-accent" : "border-border text-muted-foreground hover:text-foreground"}`}>{t(kindNames[value])} <span className="ml-2 text-xs opacity-70">{t(counts[value])}</span></Link>)}
       </nav>
 
       {visible.length ? <ul className="mt-7 divide-y divide-border border-y border-border">{visible.map((item) => {

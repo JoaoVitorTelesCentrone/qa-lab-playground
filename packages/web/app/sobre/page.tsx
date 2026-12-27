@@ -21,7 +21,7 @@ const baseMetadata: Metadata = {
   alternates: { canonical: author.aboutHref },
   openGraph: {
     title: `Sobre ${authorNames}`,
-    description: `${authorNames}. A trajetória, a stack e os projetos por trás do QA Lab.`,
+    description: `${authorNames}. A trajetória e a stack por trás do QA Lab.`,
     url: author.aboutHref,
     type: "website",
     locale: "pt_BR",
@@ -143,7 +143,7 @@ export default async function AboutPage() {
           </ul>
         </section>
 
-    <section aria-labelledby="projetos-title">
+    {projects.length > 0 && <section aria-labelledby="projetos-title">
       <TituloSecao id="projetos-title" titulo={t("O que a gente construiu")} />
           <ul className="grid gap-4">
             {projects.map((project) => <li key={project.slug}>
@@ -163,7 +163,7 @@ export default async function AboutPage() {
               </article>
             </li>)}
           </ul>
-        </section>
+        </section>}
 
     <section aria-labelledby="explore-title">
       <TituloSecao id="explore-title" titulo={t("Veja o trabalho em prática")} />

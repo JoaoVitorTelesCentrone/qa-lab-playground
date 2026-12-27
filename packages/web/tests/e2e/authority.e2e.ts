@@ -21,15 +21,14 @@ test("@smoke post do blog é assinado pelo autor", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Compartilhar no LinkedIn/ })).toBeVisible();
 });
 
-test("@smoke /sobre apresenta os autores, projetos e links do QA Lab", async ({ page }) => {
+test("@smoke /sobre apresenta os autores e links do QA Lab", async ({ page }) => {
   await page.goto("/sobre");
   await expect(page.getByRole("heading", { level: 1, name: "Quem faz o QA Lab" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "João Centrone" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Gustavo Alves" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Do playground à biblioteca" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Com o que a gente trabalha" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "O que a gente construiu" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 3, name: "QA Lab Playground" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "QA Lab Playground" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Vamos conversar" })).toBeVisible();
   // O footer tem outro link "LinkedIn" (página da empresa): olhar só os perfis de cada pessoa.
   const joao = page.getByRole("navigation", { name: "Perfis de João Centrone" });

@@ -31,7 +31,7 @@ const contents = () => [
   { href: "/blog", title: "Artigos", count: allPosts.length, text: "Textos práticos sobre testes, investigação de bugs e as decisões que fazem um produto ser confiável." },
   { href: "/ferramentas", title: "Guias de ferramentas", count: toolGuides.length, text: "Documentação oficial, cursos gratuitos e vídeos selecionados das ferramentas que o mercado de QA usa." },
   { href: "/biblioteca", title: "Biblioteca de QA", count: getLibraryStats().total, text: "Livros, artigos fundamentais, normas e pesquisa recente, com trilhas de leitura e citações prontas." },
-  { href: "/explorar?tipo=projeto#resultados", title: "Projetos", count: projects.length, text: "O que foi construído, as tecnologias usadas e as perguntas que ajudam a avaliar a qualidade de cada projeto." },
+  ...(projects.length ? [{ href: "/explorar?tipo=projeto#resultados", title: "Projetos", count: projects.length, text: "O que foi construído, as tecnologias usadas e as perguntas que ajudam a avaliar a qualidade de cada projeto." }] : []),
 ];
 
 async function AuthorsCard() {
