@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:15:43.248Z",
+  "updatedAt": "2026-12-28T20:04:09.753Z",
   "items": [
     {
       "id": "doi-doi-org-10-59646-919",
@@ -4653,6 +4653,25 @@
       ],
       "query": "software quality assurance",
       "discoveredAt": "2026-09-01T14:10:27.703Z"
+    },
+    {
+      "id": "doi-doi-org-10-21203-rs-3-rs-9227068-v1",
+      "title": "The Quality Assurance Machine: A System-Level Software Quality Assurance Architecture for ML-Enabled Systems",
+      "abstract": "This paper evaluates whether a reusable assurance architecture, the Quality Assurance Machine (QAM), can provide effective product and process quality assurance for ML-enabled software platforms. The QAM is a system-level SQA architecture that turns plans and policies into versioned configurations, executes them in controlled environments, and produces preserved run evidence that supports traceability, auditability, and controlled change. The study follows Design Science Research and evaluates the instantiated artifact using eight assurance requirements (AR1-AR8) synthesized from standards-based guidance, including IEEE 730 and ISO/IEC/IEEE 15026. A four-year longitudinal evaluation combines two methods. First, operational evidence from routine regression and release-validation runs, defect linkages, environment governance artifacts, and preserved logs is analyzed to assess product assurance outcomes and process-quality monitoring outcomes (reported as documented, artifact-grounded examples). Second, Design of Experiments is used to characterize infrastructure-driven variation and dominant performance factors, which are then translated into Performance Analysis engine (PAe) baselines. Once deployed, the PAe adds detection-focused monitoring via sigma-gated checks. The results show that the QAM supports the management of assurance work by standardizing SQA workflows.",
+      "authors": [
+        "Shane Downing"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-01-01",
+      "source": "Semantic Scholar",
+      "venue": "Research Square",
+      "doi": "https://doi.org/10.21203/rs.3.rs-9227068/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-9227068/v1",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality assurance",
+      "discoveredAt": "2026-12-28T20:04:09.753Z"
     },
     {
       "id": "doi-doi-org-10-55164-ajstr-v30i1-267537",
