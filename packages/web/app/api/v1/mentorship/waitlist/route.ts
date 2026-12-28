@@ -13,6 +13,15 @@ function clientKey(request: Request) {
   return createHash("sha256").update(forwarded.split(",")[0].trim().slice(0, 128)).digest("hex");
 }
 
+/** A mesma tabela guarda quem quer a mentoria, o desafio semanal ou os dois ("mentoria+desafio"). */
+async function addToList(admin: ReturnType<typeof createAdminClient>, email: string, list: string) {
+  const { data, error } = await admin.from("mentorship_waitlist_leads").select("source").eq("email", email).single();
+  if (error) return error;
+  const lists = String(data.source).split("+");
+  if (lists.includes(list)) return null;
+  return (await admin.from("mentorship_waitlist_leads").update({ source: [...lists, list].join("+") }).eq("email", email)).error;
+}
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return fail("Origem não permitida.", 403);
@@ -41,6 +50,7 @@ export async function POST(request: Request) {
   if (fullName.length < 2 || fullName.length > 80) return fail("Informe seu nome com 2 a 80 caracteres.", 422);
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Informe um e-mail válido.", 422);
   if (body.acceptedContact !== true) return fail("Autorize o contato para entrar na lista.", 422);
+  const list = body.list === "desafio" ? "desafio" : "mentoria";
   const attribution = body.attribution && typeof body.attribution === "object" && !Array.isArray(body.attribution)
     ? body.attribution as Record<string, unknown>
     : {};
@@ -50,13 +60,14 @@ export async function POST(request: Request) {
       full_name: fullName,
       email,
       contact_consent_at: new Date().toISOString(),
-      source: "mentoria",
+      source: list,
       utm_source: normalizeWaitlistAttribution(attribution.source),
       utm_medium: normalizeWaitlistAttribution(attribution.medium),
       utm_campaign: normalizeWaitlistAttribution(attribution.campaign),
     });
-    if (error && error.code !== "23505") {
-      console.error("Falha ao registrar lead da mentoria:", error.code);
+    const failure = error?.code === "23505" ? await addToList(admin, email, list) : error;
+    if (failure) {
+      console.error("Falha ao registrar lead:", failure.code);
       return fail("Não foi possível registrar seu interesse agora. Tente novamente.", 503);
     }
     return ok({ registered: true }, error ? 200 : 201);

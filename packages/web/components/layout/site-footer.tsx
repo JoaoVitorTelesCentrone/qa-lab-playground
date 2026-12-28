@@ -62,11 +62,10 @@ export function SiteFooter() {
             <li><Link href="/ferramentas" className={linkClass}>{t("Ferramentas")}</Link></li>
             <li><Link href="/biblioteca" className={linkClass}>{t("Biblioteca")}</Link></li>
             <li><Link href="/explorar" className={linkClass}>{t("Explorar o acervo")}</Link></li>
+            <li><Link href="/desafio-da-semana" className={linkClass}>{t("Desafio da semana")}</Link></li>
             {LABS_ENABLED && <li><OnboardingLink className={linkClass}>{t("Primeiros passos")}</OnboardingLink></li>}
-            {MENTORSHIP_ENABLED && <>
-              <li><Link href="/planos" className={linkClass}>{t("Planos")}</Link></li>
-              <li><Link href="/mentoria" className={linkClass}>{t("Mentoria")}</Link></li>
-            </>}
+            {MENTORSHIP_ENABLED && <li><Link href="/planos" className={linkClass}>{t("Planos")}</Link></li>}
+            <li><Link href="/mentoria" className={linkClass}>{t("Mentoria")}</Link></li>
           </ul>
         </nav>
 

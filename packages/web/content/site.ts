@@ -60,7 +60,6 @@ export type ProjectAuthor = {
 export const coAuthors: readonly ProjectAuthor[] = [
   {
     name: "Gustavo Alves",
-    /** TODO(Gustavo): trocar pelo cargo real (ex.: "Analista de QA"). */
     title: "Coautor do QA Lab",
     /**
      * TODO(Gustavo): trocar pela foto real (ex.: /author/gustavo-alves.jpg, quadrada,
@@ -75,11 +74,20 @@ export const coAuthors: readonly ProjectAuthor[] = [
   },
 ];
 
-/** Todos os autores do projeto, na ordem de exibição. */
-export const projectAuthors: readonly ProjectAuthor[] = [
-  { name: author.name, title: author.title, photo: author.photo, linkedin: author.links.linkedin, github: author.links.github, shortBio: author.shortBio },
+const allAuthors: readonly ProjectAuthor[] = [
+  { name: author.name, title: "Coautor do QA Lab", photo: author.photo, linkedin: author.links.linkedin, github: author.links.github, shortBio: author.shortBio },
   ...coAuthors,
 ];
+
+/**
+ * Todos os autores do projeto, em pé de igualdade: mesmo título, e bio e GitHub
+ * só aparecem quando todos tiverem os seus preenchidos.
+ */
+export const projectAuthors: readonly ProjectAuthor[] = allAuthors.map((person) => ({
+  ...person,
+  shortBio: allAuthors.every((other) => other.shortBio) ? person.shortBio : null,
+  github: allAuthors.every((other) => other.github) ? person.github : null,
+}));
 
 /** Texto de abertura da /sobre, que fala pelos dois. */
 export const projectAbout = {

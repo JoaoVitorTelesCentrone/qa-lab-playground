@@ -2,6 +2,8 @@ import { getT } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock3 } from "lucide-react";
+import { MentoriaCta } from "@/components/authority/mentoria-cta";
+import { DesafioCta } from "@/components/desafio/desafio-cta";
 import { Byline } from "@/components/authority/byline";
 import { ShareOnLinkedIn } from "@/components/authority/share-on-linkedin";
 import { author, qaLabJsonLd, SITE_URL } from "@/content/site";
@@ -81,6 +83,7 @@ export async function MdxArticle({ post, lang }: { post: MdxPost; lang: BlogLang
         </div>
       </header>
       <div className="qa-article-body qa-mdx-body"><Content /></div>
+      <div className="mt-16 grid gap-6" lang={HTML_LANG[t.locale]}><DesafioCta /><MentoriaCta /></div>
     </article>
   </main>;
 }

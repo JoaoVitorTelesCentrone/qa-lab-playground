@@ -11,7 +11,8 @@ import { LABS_ENABLED } from "@/lib/product/features";
 import { allPosts, getLocalizedPosts } from "@/lib/blog/all-posts";
 import { getLibraryStats } from "@/lib/reference-library";
 import { toolGuides } from "@/lib/tool-guides";
-import { LinkedInCta } from "@/components/authority/linkedin-cta";
+import { MentoriaCta } from "@/components/authority/mentoria-cta";
+import { DesafioCta } from "@/components/desafio/desafio-cta";
 import { SectionHeading, container, focusRing } from "@/components/site/page-kit";
 import { cn } from "@/lib/utils";
 import { Icone, Pontilhado } from "@/components/blog/qa-lab/arte";
@@ -159,7 +160,8 @@ export async function AuthorityHome() {
           </div>
         </li>)}</ul>
       </section>}
-      <LinkedInCta />
+      <DesafioCta />
+      <MentoriaCta />
     </div>
   </main>;
 }

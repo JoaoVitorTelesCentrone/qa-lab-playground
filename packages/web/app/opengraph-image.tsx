@@ -1,4 +1,4 @@
-import { author } from "@/content/site";
+import { authorNames } from "@/content/site";
 import { LABS_ENABLED } from "@/lib/product/features";
 import { ogContentType, ogImage, ogSize } from "@/lib/product/og";
 
@@ -15,6 +15,6 @@ export default function Image() {
     subtitle: LABS_ENABLED
       ? "Teste sistemas, encontre falhas e transforme descobertas em evidências."
       : "Artigos, guias de ferramentas e referências científicas para entender, testar e discutir qualidade.",
-    author: `${author.name} · ${author.title}`,
+    author: authorNames,
   });
 }

@@ -18,7 +18,7 @@ export function Byline({ className, label = "Feito por", soleAuthor = false }: {
     </span>
     <span className="leading-tight">
       <span className="block text-muted-foreground">{t(label)} <span className="font-semibold text-foreground group-hover:text-brand-accent">{t(soleAuthor ? author.name : authorNames)}</span></span>
-      <span className="block text-xs text-muted-foreground">{t(author.title)}</span>
+      <span className="block text-xs text-muted-foreground">{t(soleAuthor ? author.title : "Autores do QA Lab")}</span>
     </span>
   </Link>;
 }

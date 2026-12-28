@@ -6,7 +6,7 @@ import { labsEnabled, mentorshipEnabled } from "./helpers/features";
 test.describe("mentoria desligada", () => {
   test.skip(mentorshipEnabled, "Só vale com FEATURE_MENTORSHIP desligada.");
 
-  for (const path of ["/mentoria", "/mentoria/inscricao", "/mentoria/app", "/planos", "/cursos", "/portfolio/qualquer/mentoria/abc"]) {
+  for (const path of ["/mentoria/lista-de-interesse", "/mentoria/inscricao", "/mentoria/app", "/planos", "/cursos", "/portfolio/qualquer/mentoria/abc"]) {
     test(`@smoke ${path} responde 404`, async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(404);
@@ -32,9 +32,25 @@ test.describe("mentoria desligada", () => {
     }
   });
 
-  test("@smoke navegação não oferece mentoria nem planos", async ({ page }) => {
+  test("@smoke /mentoria apresenta o pré-lançamento e quem conduz", async ({ page }) => {
+    const response = await page.goto("/mentoria");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: /O que diferencia é você/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "João Centrone" })).toBeVisible();
+    await expect(page.getByText("Mentor", { exact: true })).toHaveCount(2);
+    await expect(page.getByRole("heading", { level: 3, name: "Gustavo Alves" })).toBeVisible();
+  });
+
+  test("@smoke home, artigo e guia convidam para a mentoria", async ({ page }) => {
+    for (const path of ["/", "/blog/the-three-faces-of-qa-2027", "/ferramentas/playwright"]) {
+      await page.goto(path);
+      await expect(page.locator("main").getByRole("link", { name: "Conhecer a mentoria" }), path).toHaveAttribute("href", "/mentoria");
+    }
+  });
+
+  test("@smoke navegação leva à mentoria, mas não oferece planos", async ({ page }) => {
     await page.goto("/blog");
-    await expect(page.locator('a[href="/mentoria"]')).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Navegação principal" }).first().getByRole("link", { name: "Mentoria", exact: true })).toHaveAttribute("href", "/mentoria");
     await expect(page.locator('a[href="/planos"]')).toHaveCount(0);
   });
 });

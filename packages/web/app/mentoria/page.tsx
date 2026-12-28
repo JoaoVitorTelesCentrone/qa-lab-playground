@@ -7,12 +7,28 @@ import { BrotoInvestigation } from "./broto-investigation";
 import { getPublicMentorshipOffers, isOfferOpen } from "@/lib/mentorship/admissions";
 import { brotoSpaceSite } from "@/lib/mentorship/brotospace-track";
 import { normalizeWaitlistAttribution } from "@/lib/mentorship/waitlist-request";
+import { MENTORSHIP_ENABLED } from "@/lib/product/features";
+import { MentorshipPrelaunchPage } from "@/components/mentorship/prelaunch-page";
+import { mentoria } from "@/content/mentoria";
+import { getT } from "@/lib/i18n/server";
+import { translateMetadata } from "@/lib/i18n/translate";
 import "./mentoria.css";
 
-export const metadata = {
+const openMetadata = {
   title: "Mentoria QA Lab | Transforme prática em evidência",
   description: "Investigue o Broto Space, receba feedback de mentor e construa um case que mostra seu raciocínio.",
 };
+
+const prelaunchMetadata = {
+  title: "Mentoria de QA",
+  description: mentoria.intro,
+  alternates: { canonical: "/mentoria" },
+  openGraph: { title: mentoria.title, description: mentoria.intro, url: "/mentoria", type: "website", locale: "pt_BR" },
+};
+
+export async function generateMetadata() {
+  return MENTORSHIP_ENABLED ? openMetadata : translateMetadata(prelaunchMetadata, await getT());
+}
 
 const steps = [
   { icon: SearchCheck, title: "Investigue", detail: "Encontre o risco" },
@@ -30,6 +46,7 @@ const faq = [
 
 export default async function MentorshipLandingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
+  if (!MENTORSHIP_ENABLED) return <MentorshipPrelaunchPage query={query} />;
   const first = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
   const waitlistQuery = new URLSearchParams();
   for (const [key, value] of [["utm_source", query.utm_source], ["utm_medium", query.utm_medium], ["utm_campaign", query.utm_campaign]] as const) {

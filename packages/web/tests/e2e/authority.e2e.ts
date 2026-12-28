@@ -32,9 +32,10 @@ test("@smoke /sobre apresenta os autores e links do QA Lab", async ({ page }) =>
   await expect(page.getByRole("heading", { name: "Vamos conversar" })).toBeVisible();
   // O footer tem outro link "LinkedIn" (página da empresa): olhar só os perfis de cada pessoa.
   const joao = page.getByRole("navigation", { name: "Perfis de João Centrone" });
-  await expect(joao.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/joao-centrone");
-  await expect(joao.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /^https:\/\/github\.com\//);
   const gustavo = page.getByRole("navigation", { name: "Perfis de Gustavo Alves" });
+  await expect(joao.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/joao-centrone");
+  // Os dois aparecem com os mesmos links: GitHub só entra quando os dois tiverem.
+  await expect(joao.getByRole("link")).toHaveCount(await gustavo.getByRole("link").count());
   await expect(gustavo.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/gustavo-alves-83b621243/");
   const authors = page.getByTestId("project-authors");
   await expect(authors.getByRole("link", { name: "Gustavo Alves" })).toHaveAttribute("href", "https://www.linkedin.com/in/gustavo-alves-83b621243/");

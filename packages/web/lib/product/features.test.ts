@@ -22,7 +22,7 @@ test("contas ficam fora das rotas públicas sem fechar o Lab de login simulado",
 describe("isMentorshipPath", () => {
   test("fecha a mentoria, planos, cursos pagos e as APIs de cobrança", () => {
     for (const path of [
-      "/mentoria", "/mentoria/inscricao", "/mentoria/mentor/entregas/1", "/planos", "/planos/confirmacao",
+      "/mentoria/app", "/mentoria/lista-de-interesse", "/mentoria/inscricao", "/mentoria/mentor/entregas/1", "/planos", "/planos/confirmacao",
       "/cursos", "/cursos/playwright", "/api/v1/mentorship/checkout", "/api/billing/mercado-pago/webhook",
       "/api/cron/mentorship-emails", "/portfolio/joao/mentoria/abc",
     ]) expect(isMentorshipPath(path)).toBe(true);
@@ -32,6 +32,11 @@ describe("isMentorshipPath", () => {
     for (const path of ["/mentoria/labs/oraculo", "/mentoria/labs/requisitos", "/mentoria/performance"]) {
       expect(isMentorshipPath(path)).toBe(false);
     }
+  });
+
+  test("deixa públicas só a página de pré-lançamento e a lista de interesse", () => {
+    for (const path of ["/mentoria", "/api/v1/mentorship/waitlist"]) expect(isMentorshipPath(path)).toBe(false);
+    for (const path of ["/api/v1/mentorship/waitlist/x", "/api/v1/mentorship/applications"]) expect(isMentorshipPath(path)).toBe(true);
   });
 
   test("não confunde rotas vizinhas", () => {

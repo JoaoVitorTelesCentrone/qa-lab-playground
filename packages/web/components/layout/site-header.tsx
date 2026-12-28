@@ -12,7 +12,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { cn } from "@/lib/utils";
 import { AccountNav, signOutAndGoHome, useAccount } from "@/components/auth/account-nav";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { ACCOUNTS_ENABLED, LABS_ENABLED, MENTORSHIP_ENABLED } from "@/lib/product/features";
+import { ACCOUNTS_ENABLED, LABS_ENABLED } from "@/lib/product/features";
 
 type NavLink = { href: string; label: string; hint?: string; match: (path: string) => boolean };
 
@@ -30,10 +30,9 @@ const NAV: NavLink[] = [
   { href: "/ferramentas", label: "Ferramentas", hint: "Guias de estudo das ferramentas de QA", match: under("/ferramentas") },
   { href: "/biblioteca", label: "Biblioteca", hint: "Livros, normas e pesquisa, com citações", match: under("/biblioteca") },
   { href: "/explorar", label: "Explorar", hint: "Busque em todo o acervo e siga percursos", match: under("/explorar") },
+  { href: "/mentoria", label: "Mentoria", hint: "A parte pessoal do trabalho de QA", match: under("/mentoria") },
   { href: "/sobre", label: "Sobre", hint: "Quem faz o QA Lab", match: under("/sobre") },
 ];
-const MENTORSHIP: NavLink = { href: "/mentoria", label: "Mentoria", match: under("/mentoria") };
-const items = () => MENTORSHIP_ENABLED ? [...NAV, MENTORSHIP] : NAV;
 
 // Item ativo: sublinhado na linha de base do header (DESIGN.md), não pílula.
 const topItem = (active: boolean) => cn(
@@ -83,7 +82,7 @@ export function SiteHeader() {
           </Link>
 
           <nav className="hidden items-center lg:flex" aria-label={t("Navegação principal")}>
-            {items().map((item) => <Link key={item.href} href={item.href} aria-current={item.match(pathname) ? "page" : undefined} className={topItem(item.match(pathname))}>{t(item.label)}</Link>)}
+            {NAV.map((item) => <Link key={item.href} href={item.href} aria-current={item.match(pathname) ? "page" : undefined} className={topItem(item.match(pathname))}>{t(item.label)}</Link>)}
           </nav>
         </div>
 
@@ -106,7 +105,7 @@ export function SiteHeader() {
               <SheetDescription className="sr-only">{t("Páginas do QA Lab.")}</SheetDescription>
 
               <nav aria-label={t("Navegação principal")} className="grid gap-1">
-                {items().map((item) => <MobileLink key={item.href} item={item} pathname={pathname} onNavigate={close} />)}
+                {NAV.map((item) => <MobileLink key={item.href} item={item} pathname={pathname} onNavigate={close} />)}
               </nav>
               <SiteSearch id="site-search-mobile" onSubmit={close} />
 

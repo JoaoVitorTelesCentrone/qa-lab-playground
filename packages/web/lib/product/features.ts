@@ -60,10 +60,17 @@ const MENTORSHIP_PREFIXES = [
  */
 const PRACTICE_UNDER_MENTORSHIP = ["/mentoria/labs", "/mentoria/performance"];
 
+/**
+ * Pré-lançamento: a página da mentoria e o cadastro na lista de interesse ficam
+ * públicos mesmo com a flag desligada. Só estes dois endereços, sem os filhos.
+ */
+const MENTORSHIP_PRELAUNCH = ["/mentoria", "/api/v1/mentorship/waitlist"];
+
 const under = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
 
 /** A rota pertence à mentoria (e portanto fica fechada com a flag desligada)? */
 export function isMentorshipPath(pathname: string) {
+  if (MENTORSHIP_PRELAUNCH.includes(pathname)) return false;
   if (PRACTICE_UNDER_MENTORSHIP.some((prefix) => under(pathname, prefix))) return false;
   if (/^\/portfolio\/[^/]+\/mentoria(\/|$)/.test(pathname)) return true;
   return MENTORSHIP_PREFIXES.some((prefix) => under(pathname, prefix));

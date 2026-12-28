@@ -39,7 +39,7 @@ test("@smoke avaliação de projeto é salva, retomada e exportada", async ({ pa
 });
 
 test("@smoke CTA abre a página oficial do QA Lab no LinkedIn", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/explorar");
   const cta = page.getByRole("link", { name: /Seguir QA Lab no LinkedIn/ });
   await expect(cta).toHaveAttribute("href", "https://www.linkedin.com/company/qa-lab-oficial/");
   await expect(cta).toHaveAttribute("target", "_blank");

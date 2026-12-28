@@ -1,6 +1,7 @@
 import { getT } from "@/lib/i18n/server";
 import { translateMetadata } from "@/lib/i18n/translate";
 import Link from "next/link";
+import { MentoriaCta } from "@/components/authority/mentoria-cta";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, FlaskConical, GraduationCap, ListVideo, PlayCircle, School } from "lucide-react";
 import { findToolGuide, toolGuideCategories, toolGuides, youtubeThumb, youtubeUrl, type GuideLang, type GuideLink, type GuideVideo } from "@/lib/tool-guides";
@@ -135,5 +136,6 @@ export default async function ToolGuidePage({ params }: PageProps) {
         {others.map((item) => <Link key={item.slug} href={`/ferramentas/${item.slug}`} className="border border-border px-3 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t(item.name)}</Link>)}
       </div>
     </section>}
+    <div className="mt-16"><MentoriaCta /></div>
   </main>;
 }

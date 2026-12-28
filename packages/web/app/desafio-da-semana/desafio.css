@@ -1,0 +1,69 @@
+/* Desafio da semana. Usa as variáveis e os blocos de .qa-lab (app/blog/qa-lab.css). */
+.qa-lab {
+  .fe-abre .botao { min-height: 52px; font-size: clamp(20px, calc(22 * var(--ua)), 32px); color: var(--tinta); }
+  .fe-cartao .ds-regra { font-weight: 600; line-height: 1.45; }
+  .fe-cartao .fe-ordem { flex: none; }
+  .fe-cartao h2 + ol { margin-top: 16px; }
+
+  .ds-form { color-scheme: light; display: flex; flex-direction: column; align-items: stretch; }
+  .ds-form label { margin-top: 14px; font-weight: 700; }
+  .ds-form p { font-size: 16px; }
+  .ds-form .ds-aviso, .ds-carrinho .ds-aviso { margin: 16px 0; font-size: 14px; line-height: 1.5; }
+  .ds-form .ds-aviso a { display: inline; min-height: 0; padding: 0; line-height: inherit; text-decoration: underline; }
+  .ds-form .botao { min-height: 56px; padding: 0 24px; color: var(--tinta); font-size: 24px; }
+  .botao:disabled { cursor: not-allowed; opacity: .45; }
+  :is(.ds-form, .ds-carrinho) input { width: 100%; min-height: 48px; margin-top: 4px; padding: 0 14px; border: 3px solid var(--tinta-escura); border-radius: var(--raio-1); background: #fff; color: var(--tinta-escura); font: 500 16px var(--font-texto); }
+  :is(.ds-form, .ds-carrinho) .ds-erro { margin: 10px 0 0; color: #9B1C1C; font-weight: 700; }
+
+  .ds-loja { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); scroll-margin-top: 64px; }
+  .ds-vitrine ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; margin: 0; padding: 0; list-style: none; }
+  .ds-produto { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 500px; padding: 32px clamp(18px, 2.2cqw, 40px); }
+  .ds-icone { width: min(100%, 300px); height: auto; margin: 0 auto auto; }
+  .ds-produto h3 { margin: 24px 0 0; font: 400 clamp(28px, 3cqw, 54px)/1.05 var(--font-titulo); text-transform: uppercase; }
+  .ds-produto p { margin: 8px 0 20px; font-size: 22px; font-weight: 700; }
+  .ds-produto .botao { width: 100%; min-height: 52px; padding: 0 12px; font-size: 22px; }
+
+  .ds-carrinho { color-scheme: light; padding: 40px max(24px, calc(var(--borda) / 2)) 24px 40px; border-left: 6px solid var(--tinta-escura); background: #fff; color: var(--tinta-escura); }
+  .ds-carrinho h2 { margin: 0 0 16px; font: 400 44px/1.05 var(--font-titulo); text-transform: uppercase; }
+  .ds-itens { margin: 0; padding: 0; list-style: none; }
+  .ds-itens li { display: grid; gap: 10px; padding: 16px 0; border-top: 3px solid var(--tinta-escura); }
+  .ds-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .ds-linha strong { font-size: 18px; }
+  .ds-texto { min-height: var(--alvo); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .ds-qtd { display: flex; }
+  .ds-qtd button { display: grid; width: 44px; height: 44px; place-items: center; background: var(--tinta-escura); color: var(--tinta); cursor: pointer; }
+  .ds-qtd button:disabled { cursor: not-allowed; background: #6B7060; }
+  .ds-qtd svg { width: 18px; height: 18px; }
+  .ds-qtd input { width: 56px; min-height: 44px; margin: 0; padding: 0; border-radius: 0; text-align: center; font-weight: 700; }
+  .ds-cupom, .ds-cupom-ok { padding: 16px 0; border-top: 3px solid var(--tinta-escura); }
+  .ds-cupom label, .ds-cupom-ok span { font-weight: 700; }
+  .ds-cupom > div { display: flex; gap: 8px; margin-top: 4px; }
+  .ds-cupom input { min-width: 0; margin: 0; }
+  .ds-cupom .botao { min-height: 48px; padding: 0 20px; font-size: 20px; }
+  .ds-resumo { margin: 0; padding: 16px 0 0; border-top: 3px solid var(--tinta-escura); }
+  .ds-resumo > div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .ds-resumo dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ds-resumo .ds-total { align-items: baseline; margin-top: 8px; font: 400 36px/1.2 var(--font-titulo); text-transform: uppercase; }
+  .ds-total dd { font-weight: 400; }
+
+  .ds-proximo { display: flex; justify-content: center; padding: 72px 20px 96px; }
+}
+
+@container qa-lab (max-width: 1000px) {
+  .qa-lab {
+    .ds-loja { grid-template-columns: minmax(0, 1fr); }
+    .ds-produto { min-height: 420px; }
+    .ds-carrinho { padding: 32px 20px; border-left: 0; border-top: 6px solid var(--tinta-escura); }
+  }
+}
+
+@container qa-lab (max-width: 640px) {
+  .qa-lab {
+    .ds-vitrine ul { grid-template-columns: minmax(0, 1fr); }
+    .ds-produto { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; align-items: center; min-height: 0; padding: 20px; }
+    .ds-icone { grid-row: 1 / span 2; width: 96px; margin: 0; }
+    .ds-produto h3 { align-self: end; margin: 0; font-size: 32px; }
+    .ds-produto p { align-self: start; margin: 4px 0 0; }
+    .ds-produto .botao { grid-column: 1 / -1; margin-top: 16px; }
+  }
+}

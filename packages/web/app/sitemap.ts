@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/mentoria/labs/incidente`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/sobre`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/desafio`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/desafio-da-semana`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/blog/artigos`, changeFrequency: "weekly", priority: 0.7 },

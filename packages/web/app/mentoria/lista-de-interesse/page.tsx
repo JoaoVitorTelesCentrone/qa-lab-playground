@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { MentorshipLabVisual } from "../mentorship-lab-visual";
 import { MentorshipWaitlistForm } from "./waitlist-form";
-import { createAdminClient, hasServiceRole } from "@/lib/supabase/admin";
+import { waitlistAvailable } from "@/lib/mentorship/waitlist-availability";
 import { normalizeWaitlistAttribution } from "@/lib/mentorship/waitlist-request";
 import "../mentoria.css";
 
@@ -21,15 +21,7 @@ export default async function MentorshipWaitlistPage({ searchParams }: { searchP
     medium: normalizeWaitlistAttribution(first(query.utm_medium)),
     campaign: normalizeWaitlistAttribution(first(query.utm_campaign)),
   };
-  let available = false;
-  if (hasServiceRole()) {
-    try {
-      const { error } = await createAdminClient().from("mentorship_waitlist_leads").select("id,utm_source,utm_medium,utm_campaign", { head: true }).limit(0);
-      available = !error;
-    } catch {
-      available = false;
-    }
-  }
+  const available = await waitlistAvailable();
   return <main className="mentoria-page mentoria-list-page">
     <div className="mentoria-list-inner">
       <div className="mentoria-list-story">
