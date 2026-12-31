@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-12-30T17:03:00.358Z",
+  "updatedAt": "2026-12-31T17:15:40.201Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-71465-csb228",
+      "title": "Evaluating Software Quality Through Automated Testing and Predictive Defect Detection Using Machine Learning",
+      "abstract": "Software quality assurance increasingly depends on the ability to combine automated testing with data-driven estimates of defect risk. Conventional test suites reveal failures in executed scenarios but do not necessarily identify which untested changes are most likely to introduce faults. Machine learning models can prioritize code review and testing by learning associations between historical defect outcomes, code structure, change activity, and process characteristics. This narrative review synthesizes established research on software defect prediction and proposes a transparent evaluation framework integrating data preparation, temporal validation, calibrated prediction, risk-based test selection, and continuous monitoring. It distinguishes test effectiveness from model discrimination and emphasizes precision–recall analysis, operational cost, data leakage prevention, and human oversight. A conceptual graph illustrates how testing effort might be redistributed according to predicted risk; it does not represent measured experimental outcomes. The paper argues that machine learning should supplement rather than replace automated tests, and that deployment claims require prospective, project-specific evidence. Limitations include incomplete defect labels, shifting development practices, class imbalance, and uncertain cross-project transferability",
+      "authors": [
+        "Finale Doshi-Velez"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-12-31",
+      "source": "Crossref",
+      "venue": "Computer Science Bulletin",
+      "doi": "https://doi.org/10.71465/csb228",
+      "url": "https://doi.org/10.71465/csb228",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software maintainability reliability",
+      "discoveredAt": "2026-12-31T17:15:40.201Z"
+    },
     {
       "id": "doi-doi-org-10-58346-jowua-2026-i4-012",
       "title": "Hybrid Attention Mechanism and Adaptive Grey Wolf Optimization based Stacked Ensemble for Reliable Software Defect Prediction",
@@ -4674,6 +4693,46 @@
       ],
       "query": "software quality assurance",
       "discoveredAt": "2026-09-01T14:10:27.703Z"
+    },
+    {
+      "id": "doi-doi-org-10-21203-rs-3-rs-9867412-v1",
+      "title": "CLEM: A Behavior-Centric Software Quality Measurement Framework for Structural Change Monitoring",
+      "abstract": "Software quality management needs evidence about how systems absorb change, not only whether teams follow disciplined processes or whether architecture snapshots contain known weaknesses. This paper introduces Change Localization and Externalization Measurement (CLEM), a behavior-centric framework that makes the structural mechanism of change absorption the unit of quality-relevant observation. CLEM classiﬁes activity into Modiﬁcation, Extension, Low-code, and Conﬁguration and separates three reporting layers: ModeStrength, a neutral CLEM externalization score (CLEM-ES), and an optional context-weighted CLEM measurement index/proﬁle (CLEM-MI). We operationalize CLEM through transparent path-based heuristics over version-control histories and evaluate it on two public Huawei ModelEngine repositories (472 classiﬁable commits, 26 monthly windows). We also include an exploratory derived-data check on antisuger , a private healthcare application built with Kotlin, Ktor, and Kotlin Multiplatform (135 classiﬁable commits, 4 monthly windows), with limited evidential claims. Descriptively, the cases occupy visibly diﬀerent structural bands, covering modiﬁcation-dominant exploration, balanced extension, and externalization-dominant platform behavior. In ModelEngine, mixed-mode work accounts for 28–36% of classiﬁable commits, and the Mode-Strength vectors separate a balanced plugin/orchestration framework from an Extension-dominant platform. CLEM-ES is only moderately associated with activity volume and shows no reliable next-window association with the bug-ﬁx",
+      "authors": [
+        "Qun-Hui Zhang",
+        "Jian-Guo Yao",
+        "Yi-Fan Zhang"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-01-01",
+      "source": "Semantic Scholar",
+      "venue": "Research Square",
+      "doi": "https://doi.org/10.21203/rs.3.rs-9867412/v1",
+      "url": "https://doi.org/10.21203/rs.3.rs-9867412/v1",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality measurement",
+      "discoveredAt": "2026-12-31T17:15:40.201Z"
+    },
+    {
+      "id": "doi-doi-org-10-23939-istcmtm2026-04-189",
+      "title": "CONCEPTUAL FOUNDATIONS OF COMPREHENSIVE SOFTWARE QUALITY EVALUATION FOR INFORMATION AND MEASUREMENT SYSTEMS BASED ON THE ISO/IEC 25000 FAMILY OF STANDARDS",
+      "abstract": "This article addresses the problem of systematic software quality evaluation. In modern software projects, functional testing, static code analysis, load testing, security assessments, and data quality checks are often performed separately, making it difficult to reach a comprehensive conclusion regarding a software product’s compliance with established requirements.\n\nThe study is based on an analysis of the structure, purpose, and interrelationships of the ISO/IEC 25000 family of standards, Systems and Software Quality Requirements and Evaluation (SQuaRE). It demonstrates the role of ISO/IEC 25010 as the foundation of the software product quality model and the need for its coordinated application alongside ISO/IEC 25012, ISO/IEC 25020–25024, ISO/IEC 25030, and ISO/IEC 25040.\n\nBased on this analysis, a conceptual model is formulated that provides for comprehensive evaluation and a sequential transition from quality requirements to characteristics and subcharacteristics, measurable indicators, acceptance criteria, verification methods, and documented evidence of conformity. The practical application of this approach relies on procedures commonly used in software development.",
+      "authors": [
+        "Dmytro Yunoshev"
+      ],
+      "year": 2026,
+      "publishedAt": "2026-01-01",
+      "source": "Semantic Scholar",
+      "venue": "Measuring Equipment and Metrology",
+      "doi": "https://doi.org/10.23939/istcmtm2026.04.189",
+      "url": "https://doi.org/10.23939/istcmtm2026.04.189",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software quality measurement",
+      "discoveredAt": "2026-12-31T17:15:40.201Z"
     },
     {
       "id": "doi-doi-org-10-21203-rs-3-rs-9227068-v1",
