@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-31T17:15:40.201Z",
+  "updatedAt": "2027-01-01T17:29:51.698Z",
   "items": [
+    {
+      "id": "doi-doi-org-10-1016-j-scico-2026-103553",
+      "title": "Preface: Tools featured at the 18th IEEE International Conference on Software Testing, Verification and Validation (ICST) 2025",
+      "abstract": "Resumo nao disponivel na fonte indexada.",
+      "authors": [
+        "Phil McMinn",
+        "Domenico Bianculli",
+        "Porfirio Tramontana"
+      ],
+      "year": 2027,
+      "publishedAt": "2027-01-01",
+      "source": "Crossref",
+      "venue": "Science of Computer Programming",
+      "doi": "https://doi.org/10.1016/j.scico.2026.103553",
+      "url": "https://doi.org/10.1016/j.scico.2026.103553",
+      "topics": [
+        "unclassified"
+      ],
+      "query": "software product quality",
+      "discoveredAt": "2027-01-01T17:29:51.698Z"
+    },
     {
       "id": "doi-doi-org-10-71465-csb228",
       "title": "Evaluating Software Quality Through Automated Testing and Predictive Defect Detection Using Machine Learning",
